@@ -1,0 +1,472 @@
+00Project Foundation6 submodulesArchitecture, infrastructure and development environment00.1
+
+Repository initialization and modular folder structure
+
+00.2
+
+React + TypeScript + Vite setup
+
+00.3
+
+FastAPI backend setup
+
+00.4
+
+Docker and Docker Compose
+
+00.5
+
+Environment configuration and capability detection
+
+00.6
+
+Shared API contracts, logging and testing infrastructure
+
+Acceptance gate
+
+Frontend and backend start through Docker without credentials.
+
+[ ] Mark module approved after verification
+
+
+
+
+
+
+
+
+
+
+
+01Design System & Application Shell5 submodulesComplete light-theme visual foundation01.1
+
+Design tokens, typography and colours
+
+01.2
+
+Reusable UI components
+
+01.3
+
+Responsive navigation and application layout
+
+01.4
+
+Elder accessibility components
+
+01.5
+
+Localization infrastructure
+
+Acceptance gate
+
+Responsive, accessible application shell with consistent light-theme design.
+
+[ ] Mark module approved after verification
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+02Sessions, Identity & Security6 submodulesShared infrastructure for all protection workflows02.1
+
+Elder and guardian identities
+
+02.2
+
+Secure session management
+
+02.3
+
+Guardian pairing and permissions
+
+02.4
+
+Trusted-contact registry
+
+02.5
+
+Consent management and data lifecycle
+
+02.6
+
+SQLite models and migrations
+
+Acceptance gate
+
+Authorized users can create, join and manage isolated protection sessions.
+
+[ ] Mark module approved after verification
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+03Ruko Screen & Communication5 submodulesIncoming calls and actual browser-to-browser communication03.1
+
+WebSocket connection manager
+
+03.2
+
+WebRTC signaling server
+
+03.3
+
+Peer-to-peer audio calling
+
+03.4
+
+Incoming-call interface and contact screening
+
+03.5
+
+Protection activation, call controls and disconnect handling
+
+Acceptance gate
+
+Two clients can establish a real audio call and independently control protection.
+
+[ ] Mark module approved after verification
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+04Ruko Voice6 submodulesMultilingual audio-processing pipeline04.1
+
+AudioWorklet capture and resampling
+
+04.2
+
+Audio streaming and buffering
+
+04.3
+
+Voice activity detection
+
+04.4
+
+Faster-Whisper transcription
+
+04.5
+
+Language selection and mixed-language processing
+
+04.6
+
+Transcript streaming and voice failure handling
+
+Acceptance gate
+
+Actual spoken audio produces timestamped transcript segments with measured latency.
+
+[ ] Mark module approved after verification
+
+
+
+
+
+
+
+
+
+
+
+
+
+05Ruko Sense7 submodulesOriginal coercion intelligence engine05.1
+
+Multilingual text normalization
+
+05.2
+
+Behavioural signal extraction
+
+05.3
+
+Semantic similarity and contextual analysis
+
+05.4
+
+Local classifier and training pipeline
+
+05.5
+
+Temporal risk memory
+
+05.6
+
+Evidence-based scoring and uncertainty handling
+
+05.7
+
+Detection API and risk event streaming
+
+Acceptance gate
+
+Unseen scam and genuine examples produce explainable, testable risk decisions.
+
+[ ] Mark module approved after verification
+
+
+
+
+
+
+
+
+
+
+
+06Ruko Interrupt5 submodulesActive voice intervention and safety policies06.1
+
+Deterministic risk state machine
+
+06.2
+
+Intervention policy engine
+
+06.3
+
+Localized warning messages
+
+06.4
+
+Speech synthesis and bundled audio
+
+06.5
+
+Alert deduplication and protection controls
+
+Acceptance gate
+
+Real detection events automatically trigger appropriate spoken interventions.
+
+[ ] Mark module approved after verification
+
+
+
+
+
+
+
+
+
+
+
+
+
+07Ruko Guardian5 submodulesLive family intervention and safety confirmation07.1
+
+Authenticated real-time alert delivery
+
+07.2
+
+Guardian dashboard and incident timeline
+
+07.3
+
+Alert acknowledgement and delivery states
+
+07.4
+
+Trusted contact escalation
+
+07.5
+
+Guardian connection and safety confirmation
+
+Acceptance gate
+
+A separate connected device receives and acknowledges genuine risk alerts.
+
+[ ] Mark module approved after verification
+
+
+
+
+
+
+
+
+
+
+
+08Ruko Takeover5 submodulesAuthorized active call handling08.1
+
+Voice takeover authorization
+
+08.2
+
+Outgoing WebRTC audio-track replacement
+
+08.3
+
+Restricted assistant dialogue engine
+
+08.4
+
+Caller audio isolation and safe disengagement
+
+08.5
+
+Takeover cancellation and recovery
+
+Acceptance gate
+
+The disclosed AI assistant can replace the outgoing voice track and safely end a controlled call.
+
+[ ] Mark module approved after verification
+
+
+
+
+
+
+
+
+
+
+
+09Ruko Rescue4 submodulesIncident preparation and official reporting assistance09.1
+
+Incident metadata extraction
+
+09.2
+
+Evidence review and sensitive-data redaction
+
+09.3
+
+Structured complaint generation
+
+09.4
+
+Downloadable PDF and official reporting guidance
+
+Acceptance gate
+
+An authorized user can generate an accurate, reviewable incident report.
+
+[ ] Mark module approved after verification
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+10Ruko Evaluation Lab6 submodulesScientific testing and measurable proof10.1
+
+Labeled multilingual evaluation dataset
+
+10.2
+
+Independent holdout and negative examples
+
+10.3
+
+Transcript-level benchmark runner
+
+10.4
+
+Audio-to-intervention benchmark
+
+10.5
+
+Metrics and evaluation dashboard
+
+10.6
+
+End-to-end, security and failure-mode testing
+
+Acceptance gate
+
+Actual reproducible metrics are available without fabricated results.
+
+[ ] Mark module approved after verification
+
+
+
+
+
+
+
+
+
+
+
+11Production Packaging & Submission5 submodulesFinal integration, deployment and delivery11.1
+
+Clean Docker and no-key acceptance testing
+
+11.2
+
+Public deployment and cross-device verification
+
+11.3
+
+GitHub README, documentation and build log
+
+11.4
+
+Text-readable PDF pitch deck
+
+11.5
+
+Three-minute YouTube demo and submission verification
+
+Acceptance gate
+
+All mandatory submission requirements have been independently checked.
+
+[ ] Mark module approved after verification
