@@ -32,10 +32,12 @@
 - No session isolation between users in Module 00.
 - No rate limiting on API endpoints in Module 00.
 
-### Deployment
-- No production deployment has been made.
+### Deployment & Tooling
+- No public production deployment has been made.
 - No TLS termination is configured in Docker Compose.
 - The Docker Compose file is intended for local and hackathon demonstration use.
+- `pip_audit` is not installed in the local Python virtual environment; Python dependency CVE scanning has not been run.
+- `npm audit` reports 2 moderate advisories on `react-router-dom` (fix requires breaking upgrade to v7) and 6 dev-only advisories under `vitest`/`vite`/`esbuild`/`tinypool`.
 
 ---
 

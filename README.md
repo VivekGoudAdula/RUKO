@@ -74,7 +74,7 @@ ruko/
 
 For local development:
 - Node.js 20+
-- Python 3.11+
+- Python 3.11 (canonical runtime used in Docker and CI; host machines with newer Python versions should test final parity in Docker)
 
 ---
 

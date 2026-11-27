@@ -21,7 +21,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import ValidationError
 
@@ -101,8 +101,8 @@ def create_app() -> FastAPI:
         )
 
     @app.exception_handler(404)
-    async def handle_404(request: Request, exc: HTTPException) -> JSONResponse:
-        """Return JSON 404 for API routes; HTML fallback for SPA routes."""
+    async def handle_404(request: Request, exc: HTTPException) -> Response:
+        """Return JSON 404 for API routes; plain 404 for missing static assets."""
         if request.url.path.startswith("/api"):
             return JSONResponse(
                 status_code=404,
@@ -114,11 +114,10 @@ def create_app() -> FastAPI:
                     )
                 ).model_dump(mode="json"),
             )
-        # Non-API 404s fall through to SPA or dev handler.
-        raise exc
+        return PlainTextResponse(str(exc.detail), status_code=404)
 
     @app.exception_handler(HTTPException)
-    async def handle_http_exception(request: Request, exc: HTTPException) -> JSONResponse:
+    async def handle_http_exception(request: Request, exc: HTTPException) -> Response:
         """Handle non-404 HTTP exceptions."""
         if request.url.path.startswith("/api"):
             code = ErrorCode.BAD_REQUEST
@@ -136,7 +135,7 @@ def create_app() -> FastAPI:
                     )
                 ).model_dump(mode="json"),
             )
-        raise exc
+        return PlainTextResponse(str(exc.detail), status_code=exc.status_code)
 
     @app.exception_handler(ValidationError)
     async def handle_validation_error(request: Request, exc: ValidationError) -> JSONResponse:
@@ -194,6 +193,24 @@ def create_app() -> FastAPI:
     return app
 
 
+_STATIC_ASSET_EXTENSIONS = {
+    ".js",
+    ".mjs",
+    ".css",
+    ".map",
+    ".svg",
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".webp",
+    ".ico",
+    ".woff",
+    ".woff2",
+    ".json",
+    ".txt",
+}
+
+
 def _mount_static_frontend(app: FastAPI) -> None:
     """
     Mount the compiled React frontend for same-origin serving.
@@ -239,6 +256,13 @@ def _mount_static_frontend(app: FastAPI) -> None:
                 raise HTTPException(status_code=404, detail="Not found.") from exc
             mime, _ = mimetypes.guess_type(str(candidate))
             return FileResponse(str(candidate), media_type=mime or "application/octet-stream")
+
+        # Missing static assets should return 404, not index.html.
+        if (
+            full_path.startswith("assets/")
+            or Path(full_path).suffix.lower() in _STATIC_ASSET_EXTENSIONS
+        ):
+            raise HTTPException(status_code=404, detail="Static asset not found.")
 
         # Fall back to SPA index for client-side routing.
         return FileResponse(str(index_html), media_type="text/html")

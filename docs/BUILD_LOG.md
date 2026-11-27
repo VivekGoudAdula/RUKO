@@ -2,7 +2,7 @@
 
 ## Module 00 — Project Foundation
 
-**Status:** Implemented (awaiting external review; Docker runtime build/up blocked by inactive Docker Desktop daemon on this host)  
+**Status:** Implemented and Docker-verified (awaiting external review)  
 **Version:** `0.1.0`
 
 ---
@@ -47,14 +47,26 @@
 - **Frontend typecheck:** `npm run typecheck` — passed (0 errors).
 - **Frontend tests:** `npm run test` — 4 test files, 23 tests passed, 0 failed.
 - **Frontend production build:** `npm run build` — passed.
-- **Same-origin smoke test:** `python scripts/smoke_test.py http://127.0.0.1:3000` against live Uvicorn serving compiled `frontend/dist` — 13 passed, 0 failed.
-- **Source file size check:** `python scripts/check_file_sizes.py` — 50 files checked, largest is `backend/app/main.py` (248 lines), 0 violations of the 500-line limit.
-- **Docker Compose config:** `docker compose config -q` — passed (exit code 0).
+- **Docker Compose config & build:** `docker compose config -q` (exit 0) and `docker compose build` (exit 0, image `app-ruko:latest`, `278MB`).
+- **Docker container runtime (no `.env`, no API keys):** `docker compose up -d` reached `healthy` status on port `3000`; `python --version` = `Python 3.11.18`; `id` = `uid=1001(rukouser) gid=1001(ruko)` (non-root).
+- **Docker smoke tests:** `python scripts/smoke_test.py http://localhost:3000` — 20 passed, 0 failed before restart, and 20 passed, 0 failed after `docker compose restart`.
+- **Source file size check:** `python scripts/check_file_sizes.py` — 50 files checked, largest is `backend/app/main.py` (272 lines), 0 violations of the 500-line limit.
+- **Frontend dependency audit (`npm audit`):**
+  - Production (`npm audit --omit=dev`): 2 moderate advisories (`react-router` / `react-router-dom` `6.0.0 - 7.17.0`, fix requires breaking major upgrade to `react-router-dom@7.18.7`).
+  - All dependencies (`npm audit`): 8 vulnerabilities (5 moderate, 1 high, 2 critical) across `react-router-dom` (runtime) and dev-only tooling (`vitest`, `vite`, `esbuild`, `tinypool`, `@vitest/mocker`). No `npm audit fix --force` was run.
+- **Python dependency audit:** `pip_audit` is not installed in the local `.venv`, so automated Python CVE scanning was not executed.
+
+---
+
+## Corrections Applied During Acceptance Pass
+
+- **`backend/app/main.py`:** Fixed `handle_404` and `handle_http_exception` returning `PlainTextResponse` instead of re-raising `HTTPException` (which caused Starlette to emit HTTP 500 on non-`/api` 404s), and added missing-static-asset 404 handling in `spa_fallback` so `/assets/*` and static file extensions return HTTP 404 rather than `index.html`.
+- **`scripts/smoke_test.py`:** Expanded from 13 to 20 checks covering `X-Request-ID` generation and propagation, standardized JSON 404 error structure with `request_id`, missing static assets returning 404, and `/docs` + `/openapi.json` availability.
 
 ---
 
 ## Known Limitations & Deviations
 
-- **Docker daemon unavailable in local environment:** `docker compose build` and `docker compose up -d` could not be executed because the Docker Desktop Linux engine pipe (`//./pipe/dockerDesktopLinuxEngine`) was not running on the host machine. Same-origin serving and smoke tests were verified directly via Uvicorn serving the compiled `frontend/dist` on port 3000 instead.
 - **License:** No `LICENSE` file was created yet pending repository owner license selection.
-- **Local Python version:** Host virtual environment uses Python 3.13.1; `Dockerfile` and CI target Python 3.11.
+- **Local Python version:** Host `.venv` uses Python 3.13.1 (Python 3.11 is not installed locally on the Windows host); canonical Python 3.11 (`Python 3.11.18`) is verified inside the Docker container and targeted in CI.
+- **Remote CI:** GitHub Actions workflow `.github/workflows/ci.yml` has not been executed remotely yet.
