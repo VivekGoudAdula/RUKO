@@ -1,5 +1,21 @@
 # RUKO — Build Log
 
+## Module 01 — Design System & Application Shell
+
+**Status:** Implemented and Docker/Browser-verified (awaiting external review)  
+**Version:** `0.1.0`
+
+### Summary
+- Implemented centralized light-theme design tokens (`tokens.css`, `typography.css`, `accessibility.css`, `animations.css`), self-hosted Fontsource fonts (`Manrope`, `Inter`, `Noto Sans Devanagari/Telugu/Tamil/Bengali`), and original `ruko.` SVG brand assets (`RukoSymbol`, `RukoLogo`, `favicon.svg`).
+- Built reusable UI primitives (`ui/`), feedback states (`feedback/`), safety presentation primitives (`safety/`), elder accessibility primitives (`accessibility/`), responsive navigation (`Header`, `Footer`, `MobileMenu`, `LanguageSelector`, `SkipLink`, `GuardianSidebar`), and 3 layout shells (`PublicLayout`, `ElderLayout`, `GuardianLayout`).
+- Implemented `AccessibilityProvider` and `/settings/accessibility` (text size, enhanced light contrast, reduced motion, larger touch controls, localStorage persistence, reset).
+- Implemented 5-locale `i18next` localization (`en-IN`, `hi-IN`, `te-IN`, `ta-IN`, `bn-IN`) with 5 namespaces per locale.
+- Redesigned `/` (`LandingPage`), refactored `/system` (`SystemPage`) and `NotFoundPage`, and added `/ui-preview` (`UIPreviewPage`).
+- Fixed 5 Axe contrast findings (swatch hex opacity and `ElderActionButton` supporting text opacity).
+- Verified: 37/37 frontend tests, ESLint (0 warnings), TypeScript strict (`0` errors), production Vite build, 31/31 backend tests, Ruff lint/format, 115 handwritten source files <= 500 lines (max 272 lines), 24/24 Docker smoke tests on `http://localhost:3000`, and 0 Axe WCAG 2.2 AA violations across all 5 scanned views.
+
+---
+
 ## Module 00 — Project Foundation
 
 **Status:** Implemented and Docker-verified (awaiting external review)  

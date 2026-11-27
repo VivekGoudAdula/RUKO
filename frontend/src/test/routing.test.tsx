@@ -1,19 +1,18 @@
-/**
- * RUKO Frontend — Tests for routing (NotFoundPage and navigation).
- */
-
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import { describe, it, expect } from 'vitest';
+import { AccessibilityProvider } from '@/features/accessibility/context/AccessibilityContext';
 import { NotFoundPage } from '@/features/foundation/pages/NotFoundPage';
 
 function renderNotFound() {
   return render(
-    <MemoryRouter initialEntries={['/unknown-route']}>
-      <Routes>
-        <Route path="*" element={<NotFoundPage />} />
-      </Routes>
-    </MemoryRouter>
+    <AccessibilityProvider>
+      <MemoryRouter initialEntries={['/unknown-route']}>
+        <Routes>
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </MemoryRouter>
+    </AccessibilityProvider>,
   );
 }
 

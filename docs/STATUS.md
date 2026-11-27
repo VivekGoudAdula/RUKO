@@ -1,8 +1,8 @@
 # RUKO — Project Status
 
 **Current Version:** `0.1.0`  
-**Active Module:** Module 00 — Project Foundation  
-**Overall Readiness:** Foundation implemented and verified in Docker Compose (`http://localhost:3000`); ready for external technical review.
+**Active Module:** Module 01 — Design System & Application Shell  
+**Overall Readiness:** Module 01 implemented and verified in Docker Compose (`http://localhost:3000`); ready for external technical review.
 
 ---
 
@@ -10,8 +10,8 @@
 
 | Module | Name | Status | Notes |
 |---|---|---|---|
-| 00 | Project Foundation | Implemented | All backend, frontend, config, logging, error, test, Docker, CI, and doc deliverables complete and verified (`20/20` smoke tests, `31/31` backend tests, `23/23` frontend tests). |
-| 01 | Design System & Application Shell | Pending | — |
+| 00 | Project Foundation | Implemented | Approved baseline (`fa2c88f`). |
+| 01 | Design System & Application Shell | Implemented | Light-theme design tokens, self-hosted fonts, `ruko.` SVG branding, reusable UI/safety/elder primitives, 3 layouts, 5-locale i18n, `/settings/accessibility`, `/ui-preview`, 37/37 frontend tests, 0 Axe violations, 24/24 Docker smoke tests. |
 | 02 | Sessions, Identity & Security | Pending | — |
 | 03 | Ruko Screen & Communication | Pending | — |
 | 04 | Ruko Voice | Pending | — |
@@ -33,6 +33,8 @@
 
 ## Implemented Frontend Routes
 
-- `/` — Minimal light-theme RUKO foundation landing screen with live backend connectivity indicator.
+- `/` — Redesigned light-theme RUKO landing page with live backend status summary.
 - `/system` — System diagnostics page displaying live `/api/health` and `/api/capabilities` data.
+- `/settings/accessibility` — Local accessibility preferences (text size, enhanced light contrast, reduced motion, larger touch controls).
+- `/ui-preview` — Developer component and layout preview route (clearly labelled as sample states).
 - `*` — Accessible 404 Not Found page.

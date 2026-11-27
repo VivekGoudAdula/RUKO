@@ -1,0 +1,43 @@
+/* ============================================================
+   RUKO Design System — Typography & Regional Script Support
+   Self-hosted Fontsource fonts (no runtime Google Fonts calls).
+   ============================================================ */
+
+:root {
+  --font-display: 'Manrope', 'Inter', 'Noto Sans Devanagari', 'Noto Sans Telugu',
+    'Noto Sans Tamil', 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, sans-serif;
+
+  --font-sans: 'Inter', 'Noto Sans Devanagari', 'Noto Sans Telugu',
+    'Noto Sans Tamil', 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Explicit regional script prioritization when document lang changes */
+html[lang='hi-IN'] {
+  --font-sans: 'Noto Sans Devanagari', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Manrope', 'Noto Sans Devanagari', 'Inter', sans-serif;
+}
+
+html[lang='te-IN'] {
+  --font-sans: 'Noto Sans Telugu', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Manrope', 'Noto Sans Telugu', 'Inter', sans-serif;
+}
+
+html[lang='ta-IN'] {
+  --font-sans: 'Noto Sans Tamil', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Manrope', 'Noto Sans Tamil', 'Inter', sans-serif;
+}
+
+html[lang='bn-IN'] {
+  --font-sans: 'Noto Sans Bengali', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Manrope', 'Noto Sans Bengali', 'Inter', sans-serif;
+}
+
+/* Prevent ascender/descender clipping on Indic scripts */
+html[lang='hi-IN'] body,
+html[lang='te-IN'] body,
+html[lang='ta-IN'] body,
+html[lang='bn-IN'] body {
+  line-height: 1.7;
+}

@@ -1,12 +1,5 @@
-/**
- * RUKO Frontend — Application providers wrapper.
- *
- * Wraps the application with shared context providers.
- * Additional providers (Zustand, auth, i18n) will be added
- * in future modules as requirements emerge.
- */
-
 import type { ReactElement, ReactNode } from 'react';
+import { AccessibilityProvider } from '@/features/accessibility/context/AccessibilityContext';
 
 interface ProvidersProps {
   children: ReactNode;
@@ -14,10 +7,8 @@ interface ProvidersProps {
 
 /**
  * Root providers wrapper.
- *
- * Currently minimal — React Router is added at the router level.
- * Global state, auth and locale providers will be added in Modules 01–02.
+ * Wraps the application with AccessibilityProvider (preferences + document attributes).
  */
 export function Providers({ children }: ProvidersProps): ReactElement {
-  return <>{children}</>;
+  return <AccessibilityProvider>{children}</AccessibilityProvider>;
 }

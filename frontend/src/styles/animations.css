@@ -1,0 +1,19 @@
+/* ============================================================
+   RUKO Design System — Restrained Motion Utilities
+   ============================================================ */
+
+@keyframes ruko-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ruko-spinner {
+  animation: ruko-spin 0.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ruko-spinner {
+    animation-duration: 1.6s;
+  }
+}

@@ -98,14 +98,15 @@ def run_checks(base_url: str) -> list[CheckResult]:
         "content check",
     )
 
-    # 2. /system returns the frontend (SPA fallback).
-    status, _, body = fetch(f"{base_url}/system")
-    check("GET /system returns HTTP 200", status == 200, f"status={status}")
-    check(
-        "GET /system returns HTML (SPA routing)",
-        isinstance(body, str) and "<!doctype html" in body.lower(),
-        "content check",
-    )
+    # 2. /system, /settings/accessibility, and /ui-preview return the frontend (SPA fallback).
+    for spa_route in ("/system", "/settings/accessibility", "/ui-preview"):
+        status, _, body = fetch(f"{base_url}{spa_route}")
+        check(f"GET {spa_route} returns HTTP 200", status == 200, f"status={status}")
+        check(
+            f"GET {spa_route} returns HTML (SPA routing)",
+            isinstance(body, str) and "<!doctype html" in body.lower(),
+            "content check",
+        )
 
     # 3. Health endpoint + X-Request-ID header.
     status, resp_headers, body = fetch(f"{base_url}/api/health")

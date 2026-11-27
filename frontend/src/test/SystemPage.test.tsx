@@ -1,11 +1,8 @@
-/**
- * RUKO Frontend — Tests for the system diagnostics page.
- */
-
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { AccessibilityProvider } from '@/features/accessibility/context/AccessibilityContext';
 import { SystemPage } from '@/features/foundation/pages/SystemPage';
 
 vi.mock('@/services/systemService', () => ({
@@ -48,9 +45,11 @@ const MOCK_CAPABILITIES = {
 
 function renderPage() {
   return render(
-    <MemoryRouter>
-      <SystemPage />
-    </MemoryRouter>
+    <AccessibilityProvider>
+      <MemoryRouter>
+        <SystemPage />
+      </MemoryRouter>
+    </AccessibilityProvider>,
   );
 }
 
@@ -63,7 +62,7 @@ describe('SystemPage', () => {
     mockGetHealth.mockReturnValue(new Promise(() => undefined));
     mockGetCapabilities.mockReturnValue(new Promise(() => undefined));
     renderPage();
-    expect(screen.getByRole('heading', { name: /System Diagnostics/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: /System Diagnostics/i })).toBeInTheDocument();
   });
 
   it('shows backend health data on success', async () => {
@@ -124,7 +123,6 @@ describe('SystemPage', () => {
     });
 
     await userEvent.click(screen.getByRole('button', { name: /refresh/i }));
-
     expect(mockGetHealth).toHaveBeenCalledTimes(2);
   });
 });

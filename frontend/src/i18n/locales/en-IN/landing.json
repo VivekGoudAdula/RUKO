@@ -1,0 +1,102 @@
+{
+  "hero": {
+    "badge": "Development prototype — Design System & Application Shell",
+    "title": "When scams attack through voice, defence should speak back.",
+    "subtitle": "RUKO is being built to help protect elderly Indians from coercive phone scams through intelligent voice intervention and trusted-family support.",
+    "primaryCta": "View prototype status",
+    "secondaryCta": "Explore how RUKO works",
+    "conceptLabel": "Illustrative product concept — not active call protection",
+    "conceptCallTitle": "Controlled WebRTC Call Screening",
+    "conceptCallNote": "In future modules, RUKO will analyze authorized call audio for coercion patterns and alert trusted family members."
+  },
+  "problem": {
+    "heading": "Why voice defence matters",
+    "subheading": "Phone scammers manipulate victims through psychological pressure rather than technical exploits.",
+    "items": {
+      "authority": {
+        "title": "Authority impersonation",
+        "description": "Callers pose as police, government officials, or bank staff to demand immediate compliance."
+      },
+      "pressure": {
+        "title": "Urgency and fear",
+        "description": "High-pressure threats of legal action or account freezes discourage victims from pausing to verify."
+      },
+      "isolation": {
+        "title": "Victim isolation",
+        "description": "Scammers instruct callers to stay on the line and tell no one, cutting off family support."
+      },
+      "financial": {
+        "title": "Financial manipulation",
+        "description": "Targets are pressured into urgent bank transfers or sharing sensitive verification details."
+      }
+    }
+  },
+  "workflow": {
+    "heading": "Planned protection workflow",
+    "subheading": "Six coordinated stages planned across Modules 03–09 (not yet operational in Module 01).",
+    "steps": {
+      "detect": {
+        "title": "Detect",
+        "description": "Monitor authorized WebRTC call audio for coercive pressure patterns."
+      },
+      "intervene": {
+        "title": "Intervene",
+        "description": "Deliver calm, spoken safety guidance in the user's preferred language."
+      },
+      "protect": {
+        "title": "Protect",
+        "description": "Offer authorized AI-assisted call handling to help disengage safely."
+      },
+      "connect": {
+        "title": "Connect",
+        "description": "Alert paired family guardians in real time with clear incident context."
+      },
+      "verify": {
+        "title": "Verify",
+        "description": "Guide independent verification of caller claims through trusted channels."
+      },
+      "resolve": {
+        "title": "Resolve",
+        "description": "Assist with structured cybercrime incident preparation and safety confirmation."
+      }
+    }
+  },
+  "personas": {
+    "heading": "Designed for people, not just alerts",
+    "subheading": "Separate experiences tailored for elderly users and their trusted family guardians.",
+    "elder": {
+      "badge": "Planned elder experience",
+      "title": "For elderly individuals",
+      "points": [
+        "Large, clear controls with high-contrast light surfaces",
+        "Regional-language interface with readable typography",
+        "Calm spoken guidance instead of dense technical warnings",
+        "Easy recovery and one-tap access to trusted family"
+      ]
+    },
+    "guardian": {
+      "badge": "Planned guardian experience",
+      "title": "For family guardians",
+      "points": [
+        "Clear incident status and risk explanations without jargon",
+        "Real-time alerts with acknowledgement tracking",
+        "Responsive layout across mobile and desktop devices",
+        "Permission-scoped access respecting elder consent"
+      ]
+    }
+  },
+  "languages": {
+    "heading": "Interface language inclusion",
+    "subheading": "Module 01 introduces 5-language interface localization. Speech recognition and voice synthesis for these languages are planned for Modules 04 and 06.",
+    "note": "Selecting a language here updates the interface immediately; it does not enable voice transcription yet."
+  },
+  "statusSection": {
+    "heading": "Live prototype status",
+    "subheading": "Real-time status reported by the running RUKO backend.",
+    "backendLabel": "Backend connection",
+    "versionLabel": "Version",
+    "modeLabel": "Runtime mode",
+    "availableCount": "{{available}} of {{total}} capabilities operational",
+    "openDiagnostics": "Open full system diagnostics"
+  }
+}

@@ -1,0 +1,90 @@
+/* ============================================================
+   RUKO Design System — Core Semantic Tokens
+   Light-theme only. Dark mode is intentionally unsupported.
+   ============================================================ */
+
+:root {
+  color-scheme: light;
+
+  /* --- Brand & Primary ------------------------------------ */
+  --color-primary: #087F6D;
+  --color-primary-hover: #066B5C;
+  --color-primary-active: #05594D;
+  --color-primary-strong: #124C43;
+  --color-primary-soft: #E8F5F1;
+  --color-primary-border: #B9DED3;
+
+  /* --- Surfaces ------------------------------------------- */
+  --color-background: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F1F5F9;
+
+  /* --- Text ----------------------------------------------- */
+  --color-text-primary: #172B36;
+  --color-text-secondary: #526471;
+  --color-text-muted: #64748B;
+  --color-text-inverse: #FFFFFF;
+
+  /* --- Borders -------------------------------------------- */
+  --color-border: #E2E8F0;
+  --color-border-strong: #CBD5E1;
+
+  /* --- Semantic Status ------------------------------------ */
+  --color-success: #15803D;
+  --color-success-soft: #DCFCE7;
+
+  --color-warning: #B45309;
+  --color-warning-soft: #FFF7ED;
+
+  --color-danger: #DC2626;
+  --color-danger-strong: #B91C1C;
+  --color-danger-soft: #FEE2E2;
+
+  --color-info: #1D4ED8;
+  --color-info-soft: #EFF6FF;
+
+  /* --- Focus Ring ----------------------------------------- */
+  --color-focus: #087F6D;
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 2px;
+
+  /* --- Spacing Scale (4px base) --------------------------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* --- Border Radii --------------------------------------- */
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* --- Elevation (subtle, border-first) ------------------- */
+  --shadow-xs: 0 1px 2px 0 rgba(23, 43, 54, 0.04);
+  --shadow-sm: 0 1px 3px 0 rgba(23, 43, 54, 0.06), 0 1px 2px -1px rgba(23, 43, 54, 0.04);
+  --shadow-md: 0 4px 12px -2px rgba(23, 43, 54, 0.08), 0 2px 4px -2px rgba(23, 43, 54, 0.04);
+
+  /* --- Typography Scale ----------------------------------- */
+  --font-scale: 1;
+  --text-display: calc(3.25rem * var(--font-scale));
+  --text-h1: calc(2.25rem * var(--font-scale));
+  --text-h2: calc(1.75rem * var(--font-scale));
+  --text-h3: calc(1.375rem * var(--font-scale));
+  --text-body-lg: calc(1.125rem * var(--font-scale));
+  --text-body: calc(1rem * var(--font-scale));
+  --text-body-sm: calc(0.875rem * var(--font-scale));
+  --text-caption: calc(0.75rem * var(--font-scale));
+
+  /* --- Touch Targets -------------------------------------- */
+  --touch-target-min: 44px;
+  --touch-target-elder: 52px;
+}

@@ -29,3 +29,10 @@ export const DEFAULT_REQUEST_TIMEOUT_MS = 10_000;
 
 /** How long to wait before showing a loading indicator (ms) */
 export const LOADING_DEBOUNCE_MS = 300;
+
+/**
+ * Enable developer component preview route (/ui-preview).
+ * Active in development and hackathon local mode unless explicitly disabled.
+ */
+export const ENABLE_UI_PREVIEW =
+  (import.meta.env['VITE_ENABLE_UI_PREVIEW'] as string | undefined) !== 'false';

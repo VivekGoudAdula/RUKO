@@ -1,0 +1,18 @@
+{
+  "title": "System Diagnostics",
+  "subtitle": "Live backend health and honest capability availability reported by the RUKO server.",
+  "lastChecked": "Last checked: {{time}}",
+  "healthHeading": "Backend Health",
+  "capabilitiesHeading": "Capability Registry",
+  "fields": {
+    "status": "Status",
+    "service": "Service",
+    "version": "Version",
+    "mode": "Mode",
+    "timestamp": "Server time",
+    "frontend": "Frontend"
+  },
+  "unavailableTitle": "Backend unavailable",
+  "unavailableHint": "Ensure the backend is running on port 8000 (local dev) or port 3000 (Docker).",
+  "emptyCapabilities": "No capabilities were reported by the server."
+}

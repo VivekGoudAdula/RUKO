@@ -39,18 +39,19 @@
 
 ## Module 01 — Design System & Application Shell
 
-**Status:** 🔲 Pending
+**Status:** ✅ Implemented
 
 **Objective:** Complete light-theme visual foundation with accessible, reusable components.
 
 **Dependencies:** Module 00.
 
 **Scope:**
-- Design tokens, typography and colour system.
-- Reusable UI component library (Button, Card, Badge, Input, etc.).
-- Responsive navigation and application layout.
-- Elder-accessibility components (large touch targets, high contrast text, screen reader support).
-- Localization infrastructure.
+- Design tokens, typography and colour system (`tokens.css`, `typography.css`, `accessibility.css`, self-hosted Fontsource fonts).
+- Original `ruko.` SVG branding (`RukoSymbol`, `RukoLogo`, `favicon.svg`).
+- Reusable UI component library (`ui/`, `feedback/`, `safety/`, `accessibility/`).
+- Responsive navigation and application layouts (`PublicLayout`, `ElderLayout`, `GuardianLayout`, `Header`, `Footer`, `MobileMenu`, `GuardianSidebar`).
+- Accessibility preferences (`AccessibilityProvider`, `/settings/accessibility`) and developer component preview (`/ui-preview`).
+- 5-language localization infrastructure (`en-IN`, `hi-IN`, `te-IN`, `ta-IN`, `bn-IN`).
 
 **Acceptance gate:** Responsive, accessible application shell with consistent light-theme design.
 

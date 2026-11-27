@@ -1,19 +1,37 @@
-/**
- * RUKO Frontend — System diagnostics page (/system).
- *
- * Displays real responses from the backend.
- * Future capabilities are shown as not_implemented — never as operational.
- */
-
 import { useCallback, useEffect, useRef, useState, type ReactElement } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, RefreshCw } from 'lucide-react';
+import { ArrowLeft, RefreshCw, ServerOff } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { APP_VERSION } from '@/config/appConfig';
 import { getCapabilities, getHealth } from '@/services/systemService';
-import type { CapabilitiesResponse, HealthResponse } from '@/types/api';
-import { CapabilityStatusBadge } from '../components/CapabilityStatusBadge';
+import type { CapabilitiesResponse, CapabilityStatus, HealthResponse } from '@/types/api';
+import { PublicLayout } from '@/components/layout/PublicLayout';
+import { PageContainer } from '@/components/layout/PageContainer';
+import { PageHeader } from '@/components/layout/PageHeader';
+import { Button } from '@/components/ui/Button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
+import { Skeleton } from '@/components/ui/Skeleton';
+import { EmptyState } from '@/components/feedback/EmptyState';
+import { ErrorState } from '@/components/feedback/ErrorState';
+import { StatusIndicator } from '@/components/safety/StatusIndicator';
 
+const STATUS_KEY_MAP: Record<CapabilityStatus, string> = {
+  available: 'status.available',
+  unavailable: 'status.unavailable',
+  not_configured: 'status.notConfigured',
+  not_implemented: 'status.notImplemented',
+  initializing: 'status.initializing',
+  degraded: 'status.degraded',
+};
+
+/**
+ * System diagnostics page (/system) refactored to use the Module 01 design system
+ * and localization while preserving real backend health and capability checks.
+ */
 export function SystemPage(): ReactElement {
+  const { t } = useTranslation('system');
+  const { t: tCommon } = useTranslation('common');
+
   const [healthData, setHealthData] = useState<HealthResponse | null>(null);
   const [capsData, setCapsData] = useState<CapabilitiesResponse | null>(null);
   const [loading, setLoading] = useState(true);
@@ -37,183 +55,174 @@ export function SystemPage(): ReactElement {
 
       if (controller.signal.aborted) return;
 
-      if (healthResult.ok && capsResult.ok) {
+      if (healthResult.ok) {
         setHealthData(healthResult.data);
+      } else {
+        setHealthData(null);
+      }
+
+      if (capsResult.ok) {
         setCapsData(capsResult.data);
+      } else {
+        setCapsData(null);
+      }
+
+      if (healthResult.ok && capsResult.ok) {
         setError(null);
       } else {
         const msg = healthResult.ok ? '' : healthResult.error;
         const msg2 = capsResult.ok ? '' : capsResult.error;
-        setError(msg || msg2 || 'Failed to load system data.');
+        setError(msg || msg2 || t('unavailableTitle'));
       }
+
       setLastChecked(new Date());
       setLoading(false);
     })();
 
-    return () => { controller.abort(); };
-  }, []);
+    return () => {
+      controller.abort();
+    };
+  }, [t]);
 
   useEffect(() => {
     const cleanup = load();
-    return () => { cleanup(); abortRef.current?.abort(); };
+    return () => {
+      cleanup();
+      abortRef.current?.abort();
+    };
   }, [load]);
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header
-        className="border-b px-4 py-4 flex items-center gap-4"
-        style={{ borderColor: '#E2E8F0', backgroundColor: '#FFFFFF' }}
-      >
-        <Link
-          to="/"
-          className="inline-flex items-center gap-1.5 text-sm font-medium hover:opacity-70 transition-opacity"
-          style={{ color: '#087F6D' }}
-          aria-label="Back to home"
-        >
-          <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-          Back
-        </Link>
-        <h1 className="text-lg font-semibold" style={{ color: '#172B36' }}>
-          System Diagnostics
-        </h1>
-      </header>
+    <PublicLayout>
+      <PageContainer size="default" className="py-10 space-y-6">
+        <PageHeader
+          title={t('title')}
+          description={t('subtitle')}
+          breadcrumb={
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+            >
+              <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+              {tCommon('actions.backHome')}
+            </Link>
+          }
+          actions={
+            <Button
+              variant="outline"
+              onClick={load}
+              loading={loading}
+              loadingText={tCommon('status.loading')}
+              leftIcon={<RefreshCw className="w-4 h-4" />}
+              aria-label="Refresh diagnostics"
+            >
+              {tCommon('actions.refresh')}
+            </Button>
+          }
+        />
 
-      <main className="max-w-3xl mx-auto px-4 py-8 space-y-6">
-        {/* Refresh control */}
-        <div className="flex items-center justify-between">
-          <p className="text-sm" style={{ color: '#526471' }}>
-            {lastChecked
-              ? `Last checked: ${lastChecked.toLocaleTimeString()}`
-              : 'Loading…'}
-          </p>
-          <button
-            onClick={load}
-            disabled={loading}
-            className="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium border transition-opacity hover:opacity-80 disabled:opacity-50"
-            style={{ borderColor: '#E2E8F0', color: '#087F6D' }}
-            aria-label="Refresh diagnostics"
-          >
-            <RefreshCw className="w-4 h-4" aria-hidden="true" />
-            Refresh
-          </button>
-        </div>
+        <p className="text-sm text-text-secondary">
+          {lastChecked
+            ? t('lastChecked', { time: lastChecked.toLocaleTimeString() })
+            : tCommon('status.loading')}
+        </p>
 
-        {/* Error state */}
         {error && (
-          <div
-            className="rounded-xl border p-5"
-            style={{ borderColor: '#DC2626', backgroundColor: '#FEF2F2' }}
-            role="alert"
-          >
-            <p className="font-semibold mb-1" style={{ color: '#DC2626' }}>
-              Backend unavailable
-            </p>
-            <p className="text-sm" style={{ color: '#526471' }}>
-              {error}
-            </p>
-            <p className="text-sm mt-2" style={{ color: '#526471' }}>
-              Ensure the backend is running on port 8000 (dev) or 3000 (Docker).
-            </p>
-          </div>
+          <ErrorState
+            title={t('unavailableTitle')}
+            description={`${error} ${t('unavailableHint')}`}
+            onRetry={load}
+            retryLabel={tCommon('actions.retry')}
+          />
         )}
 
-        {/* Health summary */}
         {healthData && (
-          <section
-            className="rounded-xl border p-6 space-y-4"
-            style={{ borderColor: '#E2E8F0', backgroundColor: '#FFFFFF' }}
-            aria-labelledby="health-heading"
-          >
-            <h2
-              id="health-heading"
-              className="text-base font-semibold"
-              style={{ color: '#172B36' }}
-            >
-              Backend Health
-            </h2>
-            <dl className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-              {[
-                { label: 'Status', value: healthData.status },
-                { label: 'Service', value: healthData.service },
-                { label: 'Version', value: healthData.version },
-                { label: 'Mode', value: healthData.mode },
-                {
-                  label: 'Timestamp',
-                  value: new Date(healthData.timestamp).toLocaleString(),
-                },
-                { label: 'Frontend', value: `v${APP_VERSION}` },
-              ].map(({ label, value }) => (
-                <div key={label}>
-                  <dt className="text-xs font-medium uppercase tracking-wide" style={{ color: '#526471' }}>
-                    {label}
-                  </dt>
-                  <dd className="mt-0.5 text-sm font-medium" style={{ color: '#172B36' }}>
-                    {value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-        )}
-
-        {/* Capabilities */}
-        {capsData && (
-          <section
-            className="rounded-xl border p-6 space-y-4"
-            style={{ borderColor: '#E2E8F0', backgroundColor: '#FFFFFF' }}
-            aria-labelledby="caps-heading"
-          >
-            <h2
-              id="caps-heading"
-              className="text-base font-semibold"
-              style={{ color: '#172B36' }}
-            >
-              Capability Registry
-            </h2>
-            <ul className="space-y-3" role="list">
-              {capsData.capabilities.map((cap) => (
-                <li
-                  key={cap.id}
-                  className="flex items-start justify-between gap-4 py-2 border-b last:border-b-0"
-                  style={{ borderColor: '#E2E8F0' }}
-                >
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium truncate" style={{ color: '#172B36' }}>
-                      {cap.name}
-                    </p>
-                    {cap.reason && (
-                      <p className="text-xs mt-0.5 truncate" style={{ color: '#526471' }}>
-                        {cap.reason}
-                      </p>
-                    )}
+          <Card>
+            <CardHeader>
+              <CardTitle>{t('healthHeading')}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <dl className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                {[
+                  { label: t('fields.status'), value: healthData.status },
+                  { label: t('fields.service'), value: healthData.service },
+                  { label: t('fields.version'), value: healthData.version },
+                  { label: t('fields.mode'), value: healthData.mode },
+                  {
+                    label: t('fields.timestamp'),
+                    value: new Date(healthData.timestamp).toLocaleString(),
+                  },
+                  { label: t('fields.frontend'), value: `v${APP_VERSION}` },
+                ].map(({ label, value }) => (
+                  <div key={label}>
+                    <dt className="text-xs font-medium uppercase tracking-wide text-text-muted">
+                      {label}
+                    </dt>
+                    <dd className="mt-0.5 text-sm font-semibold text-text-primary">
+                      {value}
+                    </dd>
                   </div>
-                  <CapabilityStatusBadge status={cap.status} />
-                </li>
-              ))}
-            </ul>
-          </section>
+                ))}
+              </dl>
+            </CardContent>
+          </Card>
         )}
 
-        {/* Loading skeleton */}
-        {loading && !error && (
-          <div className="space-y-4" aria-label="Loading diagnostics" role="status">
-            {[1, 2, 3].map((i) => (
-              <div
-                key={i}
-                className="rounded-xl border p-6 animate-pulse"
-                style={{ borderColor: '#E2E8F0', backgroundColor: '#FFFFFF' }}
-              >
-                <div className="h-4 rounded w-1/3 mb-4" style={{ backgroundColor: '#E2E8F0' }} />
-                <div className="space-y-2">
-                  <div className="h-3 rounded w-full" style={{ backgroundColor: '#E2E8F0' }} />
-                  <div className="h-3 rounded w-5/6" style={{ backgroundColor: '#E2E8F0' }} />
-                </div>
-              </div>
-            ))}
+        {capsData && (
+          <Card>
+            <CardHeader>
+              <CardTitle>{t('capabilitiesHeading')}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              {capsData.capabilities.length === 0 ? (
+                <EmptyState
+                  icon={<ServerOff className="w-5 h-5" />}
+                  title={t('capabilitiesHeading')}
+                  description={t('emptyCapabilities')}
+                />
+              ) : (
+                <ul className="divide-y divide-border" role="list">
+                  {capsData.capabilities.map((cap) => (
+                    <li
+                      key={cap.id}
+                      className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-3.5"
+                    >
+                      <div className="min-w-0 space-y-0.5">
+                        <p className="text-sm font-semibold text-text-primary">
+                          {cap.name}
+                        </p>
+                        {cap.reason && (
+                          <p className="text-xs text-text-secondary leading-relaxed">
+                            {cap.reason}
+                          </p>
+                        )}
+                      </div>
+                      <div className="shrink-0">
+                        <StatusIndicator
+                          status={cap.status}
+                          labelOverride={tCommon(STATUS_KEY_MAP[cap.status])}
+                        />
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </CardContent>
+          </Card>
+        )}
+
+        {loading && !healthData && !error && (
+          <div className="space-y-4" aria-label={tCommon('status.loading')} role="status">
+            <Card>
+              <CardContent className="p-6 space-y-3">
+                <Skeleton className="h-5 w-1/3" />
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-4 w-4/5" />
+              </CardContent>
+            </Card>
           </div>
         )}
-      </main>
-    </div>
+      </PageContainer>
+    </PublicLayout>
   );
 }

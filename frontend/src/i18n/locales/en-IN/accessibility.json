@@ -1,0 +1,30 @@
+{
+  "title": "Accessibility Settings",
+  "subtitle": "Adjust text size, contrast, motion, and control size. Preferences are saved locally on this device.",
+  "textSize": {
+    "label": "Text size",
+    "description": "Increases readable text across the application without breaking layout.",
+    "standard": "Standard",
+    "large": "Large",
+    "extraLarge": "Extra large"
+  },
+  "enhancedContrast": {
+    "label": "Enhanced light contrast",
+    "description": "Strengthens text, border, and focus-ring contrast while keeping the calm light theme."
+  },
+  "reducedMotion": {
+    "label": "Reduce motion",
+    "description": "Minimizes transitions and animations across the interface."
+  },
+  "elderControls": {
+    "label": "Larger touch controls",
+    "description": "Increases minimum button and control height for easier tapping."
+  },
+  "preview": {
+    "heading": "Live readability preview",
+    "sampleTitle": "This conversation may be unsafe.",
+    "sampleBody": "Pause before sharing personal or banking details. You can end the call and verify with a trusted family member.",
+    "sampleAction": "Sample primary action"
+  },
+  "savedNotice": "Preferences are applied immediately and stored locally."
+}

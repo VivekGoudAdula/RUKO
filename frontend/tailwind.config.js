@@ -4,35 +4,62 @@ export default {
     './index.html',
     './src/**/*.{js,ts,jsx,tsx}',
   ],
-  // RUKO is light-theme only; no dark: utilities are used.
   theme: {
     extend: {
       colors: {
         primary: {
-          DEFAULT: '#087F6D',
-          strong: '#124C43',
+          DEFAULT: 'var(--color-primary)',
+          hover: 'var(--color-primary-hover)',
+          active: 'var(--color-primary-active)',
+          strong: 'var(--color-primary-strong)',
+          soft: 'var(--color-primary-soft)',
+          border: 'var(--color-primary-border)',
         },
-        surface: '#FFFFFF',
-        background: '#F8FAFC',
-        'text-primary': '#172B36',
-        'text-secondary': '#526471',
-        border: '#E2E8F0',
-        success: '#15803D',
-        warning: '#B45309',
-        danger: '#DC2626',
+        background: 'var(--color-background)',
+        surface: {
+          DEFAULT: 'var(--color-surface)',
+          muted: 'var(--color-surface-muted)',
+        },
+        'text-primary': 'var(--color-text-primary)',
+        'text-secondary': 'var(--color-text-secondary)',
+        'text-muted': 'var(--color-text-muted)',
+        'text-inverse': 'var(--color-text-inverse)',
+        border: {
+          DEFAULT: 'var(--color-border)',
+          strong: 'var(--color-border-strong)',
+        },
+        success: {
+          DEFAULT: 'var(--color-success)',
+          soft: 'var(--color-success-soft)',
+        },
+        warning: {
+          DEFAULT: 'var(--color-warning)',
+          soft: 'var(--color-warning-soft)',
+        },
+        danger: {
+          DEFAULT: 'var(--color-danger)',
+          strong: 'var(--color-danger-strong)',
+          soft: 'var(--color-danger-soft)',
+        },
+        info: {
+          DEFAULT: 'var(--color-info)',
+          soft: 'var(--color-info-soft)',
+        },
       },
       fontFamily: {
-        // System font stack — no external font dependency.
-        sans: [
-          '-apple-system',
-          'BlinkMacSystemFont',
-          '"Segoe UI"',
-          'Roboto',
-          '"Helvetica Neue"',
-          'Arial',
-          '"Noto Sans"',
-          'sans-serif',
-        ],
+        sans: ['var(--font-sans)'],
+        display: ['var(--font-display)'],
+      },
+      borderRadius: {
+        sm: 'var(--radius-sm)',
+        md: 'var(--radius-md)',
+        lg: 'var(--radius-lg)',
+        xl: 'var(--radius-xl)',
+      },
+      boxShadow: {
+        xs: 'var(--shadow-xs)',
+        sm: 'var(--shadow-sm)',
+        md: 'var(--shadow-md)',
       },
     },
   },

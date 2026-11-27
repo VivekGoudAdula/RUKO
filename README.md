@@ -12,14 +12,15 @@ India faces a serious and growing crisis of digital arrest scams, authority impe
 
 ## Current Status
 
-> **Module 00 — Project Foundation**
+> **Module 01 — Design System & Application Shell**
 >
-> This is an engineering foundation prototype. Voice calling, speech recognition, scam detection, guardian alerts and AI call takeover are **not yet implemented**.
+> The light-theme design system, responsive navigation, accessibility preferences, and 5-language UI localization are implemented. Voice calling, speech recognition, scam detection, guardian alerts and AI call takeover remain **not yet implemented**.
 
 | Module | Status |
 |--------|--------|
 | 00 — Project Foundation | ✅ Implemented |
-| 01–11 — All other modules | 🔲 Pending |
+| 01 — Design System & Application Shell | ✅ Implemented |
+| 02–11 — All other modules | 🔲 Pending |
 
 ---
 

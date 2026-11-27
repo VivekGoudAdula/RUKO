@@ -1,39 +1,32 @@
-/**
- * RUKO Frontend — 404 Not Found page.
- *
- * Lightweight, accessible page shown for unrecognized routes.
- */
-
 import type { ReactElement } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { PublicLayout } from '@/components/layout/PublicLayout';
+import { PageContainer } from '@/components/layout/PageContainer';
+import { Button } from '@/components/ui/Button';
 
+/**
+ * Accessible 404 Not Found page wrapped in PublicLayout.
+ */
 export function NotFoundPage(): ReactElement {
+  const { t } = useTranslation('common');
+
   return (
-    <div
-      className="min-h-screen flex flex-col items-center justify-center px-4 text-center"
-      style={{ backgroundColor: '#F8FAFC' }}
-    >
-      <h1
-        className="text-6xl font-bold mb-4"
-        style={{ color: '#087F6D' }}
-        aria-label="Error 404 — Page not found"
-      >
-        404
-      </h1>
-      <h2 className="text-xl font-semibold mb-2" style={{ color: '#172B36' }}>
-        Page not found
-      </h2>
-      <p className="mb-8 max-w-sm" style={{ color: '#526471' }}>
-        The page you are looking for does not exist. It may have been moved or
-        is not yet implemented.
-      </p>
-      <Link
-        to="/"
-        className="inline-flex items-center justify-center rounded-lg px-6 py-3 text-base font-medium text-white transition-opacity hover:opacity-90 focus-visible:ring-2"
-        style={{ backgroundColor: '#087F6D' }}
-      >
-        Return home
-      </Link>
-    </div>
+    <PublicLayout>
+      <PageContainer size="narrow" className="py-20 text-center space-y-4">
+        <p className="font-display text-6xl font-extrabold text-primary">404</p>
+        <h1 className="font-display text-2xl font-bold text-text-primary">
+          {t('errors.notFoundTitle')}
+        </h1>
+        <p className="text-base text-text-secondary max-w-md mx-auto leading-relaxed">
+          {t('errors.notFoundDescription')}
+        </p>
+        <div className="pt-4">
+          <Link to="/" className="inline-flex">
+            <Button size="lg">{t('actions.backHome')}</Button>
+          </Link>
+        </div>
+      </PageContainer>
+    </PublicLayout>
   );
 }
