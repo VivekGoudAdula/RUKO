@@ -13,6 +13,7 @@ import type { ConsentState, ProtectionSession } from '@/types/api';
 import { SpeechLanguageSelect } from '../components/SpeechLanguageSelect';
 import { TranscriptPanel } from '../components/TranscriptPanel';
 import { useVoiceMonitor } from '../hooks/useVoiceMonitor';
+import { FamilySupportPanel } from '@/features/guardian/components/FamilySupportPanel';
 import { InterventionPanel } from '@/features/interrupt/components/InterventionPanel';
 import { useIntervention } from '@/features/interrupt/hooks/useIntervention';
 import { LiveRiskPanel } from '@/features/sense/components/LiveRiskPanel';
@@ -40,6 +41,7 @@ export function SpeakerphoneListenPage(): ReactElement {
     segments,
     riskAssessment,
     senseStatus,
+    latestGuardianEvent,
     backpressureCount,
     error,
     language,
@@ -257,6 +259,10 @@ export function SpeakerphoneListenPage(): ReactElement {
         onLocaleChange={intervention.setWarningLocale}
       />
       <LiveRiskPanel assessment={riskAssessment} senseStatus={senseStatus} />
+      <FamilySupportPanel
+        protectionSessionId={sessionIdRef.current}
+        incomingGuardianEvent={latestGuardianEvent}
+      />
       <TranscriptPanel state={state} segments={segments} backpressureCount={backpressureCount} />
     </ElderLayout>
   );

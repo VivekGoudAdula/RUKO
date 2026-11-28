@@ -14,6 +14,7 @@ from app.api.routes import (
     calls,
     capabilities,
     consents,
+    guardian_alerts,
     guardian_invites,
     guardian_links,
     health,
@@ -40,3 +41,4 @@ api_router.include_router(calls.router)
 api_router.include_router(voice.router)
 api_router.include_router(sense.router)
 api_router.include_router(interrupt.router)
+api_router.include_router(guardian_alerts.router)

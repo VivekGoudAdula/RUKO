@@ -9,6 +9,10 @@ import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card';
 import { apiDelete, apiGet } from '@/services/apiClient';
 import type { GuardianLink, ProtectionSession } from '@/types/api';
+import { acknowledgeAlert, fetchGuardianAlerts } from '../api/guardianApi';
+import { GuardianAlertCard } from '../components/GuardianAlertCard';
+import { useGuardianSocket } from '../hooks/useGuardianSocket';
+import type { GuardianAlert } from '../types/guardian';
 
 /**
  * Guardian overview dashboard showing linked elders, granted permissions,
@@ -17,15 +21,18 @@ import type { GuardianLink, ProtectionSession } from '@/types/api';
 export function GuardianDashboardPage(): ReactElement {
   const { t } = useTranslation('family');
   const { t: ts } = useTranslation('sessions');
+  const { t: tg } = useTranslation('guardian');
 
   const [links, setLinks] = useState<GuardianLink[]>([]);
   const [sessions, setSessions] = useState<ProtectionSession[]>([]);
+  const [alerts, setAlerts] = useState<GuardianAlert[]>([]);
   const [error, setError] = useState<string | null>(null);
 
   const loadDashboard = useCallback(async () => {
-    const [linksRes, sessionsRes] = await Promise.all([
+    const [linksRes, sessionsRes, alertsRes] = await Promise.all([
       apiGet<{ links: GuardianLink[] }>('/guardians/links'),
       apiGet<{ sessions: ProtectionSession[] }>('/sessions'),
+      fetchGuardianAlerts(),
     ]);
     if (linksRes.ok && Array.isArray(linksRes.data.links)) {
       setLinks(linksRes.data.links);
@@ -35,7 +42,33 @@ export function GuardianDashboardPage(): ReactElement {
     if (sessionsRes.ok && Array.isArray(sessionsRes.data.sessions)) {
       setSessions(sessionsRes.data.sessions);
     }
+    if (alertsRes.ok && Array.isArray(alertsRes.data)) {
+      setAlerts(alertsRes.data);
+    }
   }, []);
+
+  const { connected: wsConnected } = useGuardianSocket({
+    enabled: true,
+    onAlertReceived: () => {
+      void loadDashboard();
+    },
+    onAlertCancelled: () => {
+      void loadDashboard();
+    },
+    onSafetyCheckResponded: () => {
+      void loadDashboard();
+    },
+  });
+
+  const handleAcknowledge = async (alertId: string): Promise<void> => {
+    setError(null);
+    const res = await acknowledgeAlert(alertId);
+    if (!res.ok) {
+      setError(res.error);
+      return;
+    }
+    await loadDashboard();
+  };
 
   useEffect(() => {
     void loadDashboard();
@@ -60,7 +93,12 @@ export function GuardianDashboardPage(): ReactElement {
       )}
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-text-secondary">{t('guardian.connectPrompt')}</p>
+        <div className="flex flex-wrap items-center gap-2">
+          <p className="text-sm text-text-secondary">{t('guardian.connectPrompt')}</p>
+          <Badge variant={wsConnected ? 'success' : 'warning'}>
+            {wsConnected ? tg('dashboard.wsConnected') : tg('dashboard.wsReconnecting')}
+          </Badge>
+        </div>
         <Link
           to="/guardian/connect"
           className="min-h-[44px] inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-text-inverse hover:bg-primary-hover"
@@ -69,6 +107,28 @@ export function GuardianDashboardPage(): ReactElement {
           <span>{t('guardian.connectButton')}</span>
         </Link>
       </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle as="h2">{tg('dashboard.activeAlertsTitle')}</CardTitle>
+          <CardDescription>{tg('dashboard.activeAlertsSubtitle')}</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          {alerts.length === 0 ? (
+            <p className="text-sm text-text-secondary">{tg('dashboard.noAlerts')}</p>
+          ) : (
+            alerts.map((alert) => (
+              <GuardianAlertCard
+                key={alert.alert_id}
+                alert={alert}
+                onAcknowledge={(id) => {
+                  void handleAcknowledge(id);
+                }}
+              />
+            ))
+          )}
+        </CardContent>
+      </Card>
 
       <Card>
         <CardHeader>

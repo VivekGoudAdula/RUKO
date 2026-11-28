@@ -1,0 +1,98 @@
+{
+  "dashboard": {
+    "wsConnected": "లైవ్ అలర్ట్‌లు కనెక్ట్ అయ్యాయి",
+    "wsReconnecting": "తిరిగి కనెక్ట్ అవుతోంది...",
+    "activeAlertsTitle": "యాక్టివ్ భద్రతా హెచ్చరికలు",
+    "activeAlertsSubtitle": "అనుమతించబడిన కుటుంబ హెచ్చరికలు. కాలర్ గుర్తింపు నిర్ధారించబడలేదు.",
+    "noAlerts": "ప్రస్తుతం హెచ్చరికలు లేవు."
+  },
+  "delivery": {
+    "pending": "పెండింగ్",
+    "sent": "పంపబడింది",
+    "delivered": "చేరింది",
+    "acknowledged": "గుర్తించబడింది",
+    "expired": "గడువు ముగిసింది",
+    "cancelled": "రద్దు చేయబడింది",
+    "failed": "విఫలమైంది"
+  },
+  "severity": {
+    "high": "అధిక ప్రమాదం",
+    "elevated": "జాగ్రత్త"
+  },
+  "alerts": {
+    "categoryLabel": "వర్గం"
+  },
+  "actions": {
+    "acknowledge": "గుర్తించు",
+    "viewDetails": "వివరాలు",
+    "contactElder": "ఫోన్ చేస్తున్నట్లు తెలియజేయండి",
+    "requestSafetyCheck": "భద్రతా తనిఖీ అడగండి"
+  },
+  "detail": {
+    "title": "హెచ్చరిక వివరాలు",
+    "backLabel": "డ్యాష్‌బోర్డ్‌కు వెళ్ళండి",
+    "acknowledgedNotice": "హెచ్చరిక గుర్తించబడింది.",
+    "contactRequestedNotice": "సంప్రదింపు అభ్యర్థన పంపబడింది.",
+    "safetyCheckSentNotice": "భద్రతా తనిఖీ పంపబడింది."
+  },
+  "timeline": {
+    "title": "భద్రతా కాలక్రమం",
+    "empty": "ఇంకా సంఘటనలు నమోదు కాలేదు.",
+    "codes": {
+      "alert_created_risk_escalation": "అధిక రిస్క్ హెచ్చరిక సృష్టించబడింది",
+      "alert_created_support_recommended": "కుటుంబ సహాయ హెచ్చరిక",
+      "alert_created_manual_request": "పెద్దవారు సహాయం కోరారు",
+      "alert_delivered_to_guardian": "గార్డియన్ పరికరానికి చేరింది",
+      "guardian_acknowledged_alert": "గార్డియన్ గుర్తించారు",
+      "safety_check_requested": "భద్రతా తనిఖీ కోరబడింది",
+      "elder_responded_safe": "పెద్దవారు సురక్షితంగా ఉన్నామని తెలిపారు",
+      "elder_responded_need_help": "సహాయం కావాలని తెలిపారు",
+      "elder_responded_unsure": "ఖచ్చితంగా తెలియదని తెలిపారు",
+      "guardian_attempting_contact": "గార్డియన్ సంప్రదించడానికి ప్రయత్నిస్తున్నారు",
+      "escalated_to_secondary_guardian": "రెండవ గార్డియన్‌కు పంపబడింది",
+      "high_risk_signals_detected": "అధిక రిస్క్ సంకేతాలు",
+      "intervention_requested": "మాట్లాడే హెచ్చరిక కోరబడింది",
+      "intervention_completed": "హెచ్చరిక పూర్తయింది",
+      "intervention_failed": "హెచ్చరిక విఫలమైంది"
+    }
+  },
+  "safetyCheck": {
+    "promptTitle": "కుటుంబ భద్రతా తనిఖీ",
+    "promptBody": "మీరు సురక్షితంగా ఉన్నారా అని {{name}} తెలుసుకోవాలనుకుంటున్నారు.",
+    "iAmSafe": "నేను సురక్షితంగా ఉన్నాను",
+    "iNeedHelp": "నాకు సహాయం కావాలి",
+    "iAmUnsure": "నాకు ఖచ్చితంగా తెలియదు",
+    "states": {
+      "not_requested": "అభ్యర్థించలేదు",
+      "requested": "సమాధానం కోసం వేచి ఉంది",
+      "elder_responded_safe": "సురక్షితంగా ఉన్నారని తెలిపారు",
+      "elder_responded_need_help": "సహాయం కావాలి",
+      "elder_responded_unsure": "ఖచ్చితంగా తెలియదు",
+      "expired": "ముగిసింది",
+      "cancelled": "రద్దు"
+    }
+  },
+  "elderPanel": {
+    "title": "కుటుంబ సహాయం",
+    "subtitle": "ఒత్తిడి అనిపిస్తే మీ కుటుంబ సభ్యులను అప్రమత్తం చేయండి.",
+    "contactFamilyButton": "నా కుటుంబాన్ని సంప్రదించండి",
+    "contactRequestedTitle": "కుటుంబ సభ్యులు సంప్రదిస్తున్నారు",
+    "contactRequestedBody": "{{name}} మిమ్మల్ని సంప్రదించడానికి ప్రయత్నిస్తున్నారు.",
+    "oneTimeShareTitle": "ఒకసారి హెచ్చరికను నిర్ధారించండి",
+    "oneTimeShareBody": "ఆటోమేటిక్ హెచ్చరికలు ఆఫ్‌లో ఉన్నాయి. ఒకసారి పంపడానికి నిర్ధారించండి.",
+    "confirmOneTimeButton": "కుటుంబానికి ఒకసారి హెచ్చరిక పంపండి",
+    "states": {
+      "no_authorized_guardian": "అనుమతించబడిన గార్డియన్ లేరు",
+      "family_sharing_disabled": "కుటుంబ షేరింగ్ ఆఫ్‌లో ఉంది",
+      "alert_pending": "హెచ్చరిక పెండింగ్‌లో ఉంది",
+      "alert_sent": "పంపబడింది",
+      "alert_delivered": "గార్డియన్ పరికరానికి చేరింది",
+      "alert_acknowledged": "{{name}} గుర్తించారు",
+      "safety_check_requested": "భద్రతా తనిఖీ వచ్చింది",
+      "elder_responded_safe": "సురక్షితమని తెలిపారు",
+      "elder_responded_need_help": "సహాయం కోరబడింది",
+      "elder_responded_unsure": "ఖచ్చితంగా తెలియదు",
+      "standby": "కుటుంబం సిద్ధంగా ఉంది"
+    }
+  }
+}

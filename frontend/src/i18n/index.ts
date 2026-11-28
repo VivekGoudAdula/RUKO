@@ -23,6 +23,7 @@ import enCommunication from './locales/en-IN/communication.json';
 import enVoice from './locales/en-IN/voice.json';
 import enSense from './locales/en-IN/sense.json';
 import enInterrupt from './locales/en-IN/interrupt.json';
+import enGuardian from './locales/en-IN/guardian.json';
 
 import hiCommon from './locales/hi-IN/common.json';
 import hiNavigation from './locales/hi-IN/navigation.json';
@@ -39,6 +40,7 @@ import hiCommunication from './locales/hi-IN/communication.json';
 import hiVoice from './locales/hi-IN/voice.json';
 import hiSense from './locales/hi-IN/sense.json';
 import hiInterrupt from './locales/hi-IN/interrupt.json';
+import hiGuardian from './locales/hi-IN/guardian.json';
 
 import teCommon from './locales/te-IN/common.json';
 import teNavigation from './locales/te-IN/navigation.json';
@@ -55,6 +57,7 @@ import teCommunication from './locales/te-IN/communication.json';
 import teVoice from './locales/te-IN/voice.json';
 import teSense from './locales/te-IN/sense.json';
 import teInterrupt from './locales/te-IN/interrupt.json';
+import teGuardian from './locales/te-IN/guardian.json';
 
 import taCommon from './locales/ta-IN/common.json';
 import taNavigation from './locales/ta-IN/navigation.json';
@@ -71,6 +74,7 @@ import taCommunication from './locales/ta-IN/communication.json';
 import taVoice from './locales/ta-IN/voice.json';
 import taSense from './locales/ta-IN/sense.json';
 import taInterrupt from './locales/ta-IN/interrupt.json';
+import taGuardian from './locales/ta-IN/guardian.json';
 
 import bnCommon from './locales/bn-IN/common.json';
 import bnNavigation from './locales/bn-IN/navigation.json';
@@ -87,6 +91,7 @@ import bnCommunication from './locales/bn-IN/communication.json';
 import bnVoice from './locales/bn-IN/voice.json';
 import bnSense from './locales/bn-IN/sense.json';
 import bnInterrupt from './locales/bn-IN/interrupt.json';
+import bnGuardian from './locales/bn-IN/guardian.json';
 
 export const resources = {
   'en-IN': {
@@ -105,6 +110,7 @@ export const resources = {
     voice: enVoice,
     sense: enSense,
     interrupt: enInterrupt,
+    guardian: enGuardian,
   },
   'hi-IN': {
     common: hiCommon,
@@ -122,6 +128,7 @@ export const resources = {
     voice: hiVoice,
     sense: hiSense,
     interrupt: hiInterrupt,
+    guardian: hiGuardian,
   },
   'te-IN': {
     common: teCommon,
@@ -139,6 +146,7 @@ export const resources = {
     voice: teVoice,
     sense: teSense,
     interrupt: teInterrupt,
+    guardian: teGuardian,
   },
   'ta-IN': {
     common: taCommon,
@@ -156,6 +164,7 @@ export const resources = {
     voice: taVoice,
     sense: taSense,
     interrupt: taInterrupt,
+    guardian: taGuardian,
   },
   'bn-IN': {
     common: bnCommon,
@@ -173,6 +182,7 @@ export const resources = {
     voice: bnVoice,
     sense: bnSense,
     interrupt: bnInterrupt,
+    guardian: bnGuardian,
   },
 } as const;
 

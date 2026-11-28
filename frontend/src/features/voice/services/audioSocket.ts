@@ -8,6 +8,7 @@ export interface AudioSocketCallbacks {
   onRiskAssessment?: (assessment: RiskAssessment) => void;
   onSenseStatus?: (status: SenseStatus) => void;
   onInterventionEvent?: (type: string, payload: Record<string, unknown>) => void;
+  onGuardianEvent?: (type: string, payload: Record<string, unknown>) => void;
   onBackpressure: () => void;
   onError: (message: string) => void;
   onClose: () => void;
@@ -72,6 +73,8 @@ export class AudioStreamSocket {
           cb.onSenseStatus?.(msg.payload as unknown as SenseStatus);
         } else if (msg.type.startsWith('intervention.')) {
           cb.onInterventionEvent?.(msg.type, msg.payload);
+        } else if (msg.type.startsWith('guardian.')) {
+          cb.onGuardianEvent?.(msg.type, msg.payload);
         } else if (msg.type === 'audio.backpressure') {
           cb.onBackpressure();
         } else if (msg.type === 'audio.error') {

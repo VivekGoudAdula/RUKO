@@ -32,6 +32,10 @@ export function useVoiceMonitor(
   const [segments, setSegments] = useState<TranscriptSegment[]>([]);
   const [riskAssessment, setRiskAssessment] = useState<RiskAssessment | null>(null);
   const [senseStatus, setSenseStatus] = useState<SenseStatus | null>(null);
+  const [latestGuardianEvent, setLatestGuardianEvent] = useState<{
+    type: string;
+    payload: Record<string, unknown>;
+  } | null>(null);
   const [backpressureCount, setBackpressureCount] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [language, setLanguageState] = useState<SpeechLanguage>(initialLanguage);
@@ -124,7 +128,11 @@ export function useVoiceMonitor(
             }
             void captureRef.current
               .start(streamToCapture, (buf) => {
-                if (activeSourceRef.current === 'ambient_microphone' && echoGateRef.current) {
+                if (
+                  (activeSourceRef.current === 'ambient_microphone' ||
+                    activeSourceRef.current === 'webrtc_local') &&
+                  echoGateRef.current
+                ) {
                   return;
                 }
                 socketRef.current.sendPcmFrame(buf);
@@ -152,6 +160,9 @@ export function useVoiceMonitor(
           },
           onInterventionEvent: (evType, payload) => {
             onInterventionRef.current?.(evType, payload);
+          },
+          onGuardianEvent: (evType, payload) => {
+            setLatestGuardianEvent({ type: evType, payload });
           },
           onBackpressure: () => {
             setBackpressureCount((c) => c + 1);
@@ -200,6 +211,7 @@ export function useVoiceMonitor(
     segments,
     riskAssessment,
     senseStatus,
+    latestGuardianEvent,
     backpressureCount,
     error,
     language,

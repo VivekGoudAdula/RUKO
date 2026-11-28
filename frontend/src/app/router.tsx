@@ -78,6 +78,11 @@ const GuardianConnectPage = lazy(() =>
     default: m.GuardianConnectPage,
   })),
 );
+const GuardianAlertDetailPage = lazy(() =>
+  import('@/features/guardian/pages/GuardianAlertDetailPage').then((m) => ({
+    default: m.GuardianAlertDetailPage,
+  })),
+);
 const CallerConsolePage = lazy(() =>
   import('@/features/communication/pages/CallerConsolePage').then((m) => ({
     default: m.CallerConsolePage,
@@ -184,6 +189,14 @@ const routes: RouteObject[] = [
     element: withLoader(
       <ProtectedRoute requiredRole="guardian">
         <GuardianConnectPage />
+      </ProtectedRoute>,
+    ),
+  },
+  {
+    path: '/guardian/alerts/:alertId',
+    element: withLoader(
+      <ProtectedRoute requiredRole="guardian">
+        <GuardianAlertDetailPage />
       </ProtectedRoute>,
     ),
   },

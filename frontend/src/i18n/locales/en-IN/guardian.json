@@ -1,0 +1,98 @@
+{
+  "dashboard": {
+    "wsConnected": "Live alerts connected",
+    "wsReconnecting": "Reconnecting alerts...",
+    "activeAlertsTitle": "Active safety alerts",
+    "activeAlertsSubtitle": "Authorized alerts from linked elders. Caller identity is unverified.",
+    "noAlerts": "No active safety alerts."
+  },
+  "delivery": {
+    "pending": "Pending delivery",
+    "sent": "Sent to device",
+    "delivered": "Delivered",
+    "acknowledged": "Acknowledged",
+    "expired": "Expired",
+    "cancelled": "Cancelled",
+    "failed": "Delivery failed"
+  },
+  "severity": {
+    "high": "High risk",
+    "elevated": "Elevated"
+  },
+  "alerts": {
+    "categoryLabel": "Category"
+  },
+  "actions": {
+    "acknowledge": "Acknowledge",
+    "viewDetails": "Details",
+    "contactElder": "Notify elder I am calling",
+    "requestSafetyCheck": "Request safety check"
+  },
+  "detail": {
+    "title": "Alert details",
+    "backLabel": "Back to dashboard",
+    "acknowledgedNotice": "Alert acknowledged. The elder has been notified.",
+    "contactRequestedNotice": "Contact request sent to the elder.",
+    "safetyCheckSentNotice": "Safety confirmation request sent to the elder."
+  },
+  "timeline": {
+    "title": "Safety timeline",
+    "empty": "No timeline events recorded yet.",
+    "codes": {
+      "alert_created_risk_escalation": "High-risk alert created",
+      "alert_created_support_recommended": "Family support alert created",
+      "alert_created_manual_request": "Elder requested family help",
+      "alert_delivered_to_guardian": "Alert delivered to guardian device",
+      "guardian_acknowledged_alert": "Guardian acknowledged alert",
+      "safety_check_requested": "Guardian requested safety check",
+      "elder_responded_safe": "Elder reports being safe",
+      "elder_responded_need_help": "Elder requested urgent help",
+      "elder_responded_unsure": "Elder reports being unsure",
+      "guardian_attempting_contact": "Guardian attempting to contact elder",
+      "escalated_to_secondary_guardian": "Escalated to secondary guardian",
+      "high_risk_signals_detected": "High-risk manipulation signals detected",
+      "intervention_requested": "Spoken warning requested",
+      "intervention_completed": "Spoken warning playback completed",
+      "intervention_failed": "Spoken warning playback failed"
+    }
+  },
+  "safetyCheck": {
+    "promptTitle": "Family safety check",
+    "promptBody": "{{name}} wants to know if you are safe.",
+    "iAmSafe": "I am safe",
+    "iNeedHelp": "I need help",
+    "iAmUnsure": "I am not sure",
+    "states": {
+      "not_requested": "No check requested",
+      "requested": "Waiting for elder response",
+      "elder_responded_safe": "Elder reports being safe",
+      "elder_responded_need_help": "Elder needs help",
+      "elder_responded_unsure": "Elder is unsure",
+      "expired": "Expired",
+      "cancelled": "Cancelled"
+    }
+  },
+  "elderPanel": {
+    "title": "Family support",
+    "subtitle": "Alert your paired family guardian if you feel pressured or unsure.",
+    "contactFamilyButton": "Contact my family",
+    "contactRequestedTitle": "Family member reaching out",
+    "contactRequestedBody": "{{name}} is trying to reach you. You can end this call when safe.",
+    "oneTimeShareTitle": "Confirm one-time family alert",
+    "oneTimeShareBody": "Automatic family risk alerts are currently off. Confirm below to send this one-time request.",
+    "confirmOneTimeButton": "Send one-time alert to family",
+    "states": {
+      "no_authorized_guardian": "No authorized guardian available",
+      "family_sharing_disabled": "Family sharing disabled",
+      "alert_pending": "Guardian alert pending",
+      "alert_sent": "Alert sent to guardian",
+      "alert_delivered": "Guardian device received alert",
+      "alert_acknowledged": "{{name}} acknowledged",
+      "safety_check_requested": "Safety check requested",
+      "elder_responded_safe": "You reported safe",
+      "elder_responded_need_help": "Help requested",
+      "elder_responded_unsure": "Reported unsure",
+      "standby": "Family standby"
+    }
+  }
+}

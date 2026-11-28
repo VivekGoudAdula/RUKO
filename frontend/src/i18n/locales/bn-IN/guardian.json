@@ -1,0 +1,98 @@
+{
+  "dashboard": {
+    "wsConnected": "লাইভ সতর্কতা সংযুক্ত",
+    "wsReconnecting": "পুনরায় সংযোগ হচ্ছে...",
+    "activeAlertsTitle": "সক্রিয় নিরাপত্তা সতর্কতা",
+    "activeAlertsSubtitle": "অনুমোদিত পারিবারিক সতর্কতা। কলারের পরিচয় যাচাইকৃত নয়।",
+    "noAlerts": "কোনো সক্রিয় সতর্কতা নেই।"
+  },
+  "delivery": {
+    "pending": "অপেক্ষমাণ",
+    "sent": "পাঠানো হয়েছে",
+    "delivered": "পৌঁছেছে",
+    "acknowledged": "গৃহীত",
+    "expired": "মেয়াদোত্তীর্ণ",
+    "cancelled": "বাতিল",
+    "failed": "ব্যর্থ"
+  },
+  "severity": {
+    "high": "উচ্চ ঝুঁকি",
+    "elevated": "সতর্ক"
+  },
+  "alerts": {
+    "categoryLabel": "ধরন"
+  },
+  "actions": {
+    "acknowledge": "গ্রহণ করুন",
+    "viewDetails": "বিস্তারিত",
+    "contactElder": "কল করার বার্তা দিন",
+    "requestSafetyCheck": "নিরাপত্তা যাচাই পাঠান"
+  },
+  "detail": {
+    "title": "সতর্কতার বিবরণ",
+    "backLabel": "ড্যাশবোর্ডে ফিরুন",
+    "acknowledgedNotice": "সতর্কতা গৃহীত হয়েছে।",
+    "contactRequestedNotice": "যোগাযোগের অনুরোধ পাঠানো হয়েছে।",
+    "safetyCheckSentNotice": "নিরাপত্তা যাচাই পাঠানো হয়েছে।"
+  },
+  "timeline": {
+    "title": "নিরাপত্তা টাইমলাইন",
+    "empty": "এখনও কোনো ঘটনা নেই।",
+    "codes": {
+      "alert_created_risk_escalation": "উচ্চ ঝুঁকি সতর্কতা তৈরি",
+      "alert_created_support_recommended": "পারিবারিক সহায়তা সতর্কতা",
+      "alert_created_manual_request": "প্রবীণ সাহায্য চেয়েছেন",
+      "alert_delivered_to_guardian": "অভিভাবকের ডিভাইসে পৌঁছেছে",
+      "guardian_acknowledged_alert": "অভিভাবক গ্রহণ করেছেন",
+      "safety_check_requested": "নিরাপত্তা যাচাই চাওয়া হয়েছে",
+      "elder_responded_safe": "প্রবীণ নিরাপদ জানিয়েছেন",
+      "elder_responded_need_help": "সাহায্য চেয়েছেন",
+      "elder_responded_unsure": "নিশ্চিত নন",
+      "guardian_attempting_contact": "অভিভাবক যোগাযোগের চেষ্টা করছেন",
+      "escalated_to_secondary_guardian": "দ্বিতীয় অভিভাবককে পাঠানো হয়েছে",
+      "high_risk_signals_detected": "উচ্চ ঝুঁকির সংকেত",
+      "intervention_requested": "কথ্য সতর্কতা চাওয়া হয়েছে",
+      "intervention_completed": "কথ্য সতর্কতা সম্পন্ন",
+      "intervention_failed": "কথ্য সতর্কতা ব্যর্থ"
+    }
+  },
+  "safetyCheck": {
+    "promptTitle": "পারিবারিক নিরাপত্তা যাচাই",
+    "promptBody": "{{name}} জানতে চান আপনি নিরাপদ আছেন কি না।",
+    "iAmSafe": "আমি নিরাপদ আছি",
+    "iNeedHelp": "আমার সাহায্য প্রয়োজন",
+    "iAmUnsure": "আমি নিশ্চিত নই",
+    "states": {
+      "not_requested": "অনুরোধ করা হয়নি",
+      "requested": "উত্তরের অপেক্ষায়",
+      "elder_responded_safe": "নিরাপদ জানিয়েছেন",
+      "elder_responded_need_help": "সাহায্য প্রয়োজন",
+      "elder_responded_unsure": "নিশ্চিত নন",
+      "expired": "মেয়াদোত্তীর্ণ",
+      "cancelled": "বাতিল"
+    }
+  },
+  "elderPanel": {
+    "title": "পারিবারিক সহায়তা",
+    "subtitle": "চাপ অনুভব করলে পরিবারকে সতর্ক করুন।",
+    "contactFamilyButton": "আমার পরিবারের সাথে যোগাযোগ করুন",
+    "contactRequestedTitle": "পরিবার যোগাযোগ করছে",
+    "contactRequestedBody": "{{name}} আপনার সাথে যোগাযোগের চেষ্টা করছেন।",
+    "oneTimeShareTitle": "এককালীন সতর্কতা নিশ্চিত করুন",
+    "oneTimeShareBody": "স্বয়ংক্রিয় সতর্কতা বন্ধ আছে। এককালীন পাঠাতে নিশ্চিত করুন।",
+    "confirmOneTimeButton": "পরিবারকে এককালীন সতর্কতা পাঠান",
+    "states": {
+      "no_authorized_guardian": "কোনো অনুমোদিত অভিভাবক নেই",
+      "family_sharing_disabled": "পারিবারিক শেয়ারিং বন্ধ",
+      "alert_pending": "অপেক্ষমাণ",
+      "alert_sent": "পাঠানো হয়েছে",
+      "alert_delivered": "অভিভাবকের ডিভাইসে পৌঁছেছে",
+      "alert_acknowledged": "{{name}} গ্রহণ করেছেন",
+      "safety_check_requested": "নিরাপত্তা যাচাই এসেছে",
+      "elder_responded_safe": "নিরাপদ জানিয়েছেন",
+      "elder_responded_need_help": "সাহায্য চাওয়া হয়েছে",
+      "elder_responded_unsure": "নিশ্চিত নন",
+      "standby": "পরিবার প্রস্তুত"
+    }
+  }
+}

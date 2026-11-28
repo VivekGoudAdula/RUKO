@@ -114,9 +114,9 @@ _CAPABILITY_REGISTRY: list[CapabilityInfo] = [
     CapabilityInfo(
         id="guardian_alerts",
         name="Real-time guardian alerts",
-        status=CapabilityStatus.not_implemented,
+        status=CapabilityStatus.available,
         required=False,
-        reason="Planned for Module 07 — Ruko Guardian.",
+        reason="Connected web-session notifications active (no SMS/push).",
     ),
     CapabilityInfo(
         id="ai_call_takeover",

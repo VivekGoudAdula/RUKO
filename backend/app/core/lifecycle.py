@@ -27,6 +27,7 @@ from app.database.session import (
     get_session_factory,
     init_database_engine,
 )
+from app.guardian.engine import guardian_engine
 from app.interrupt.engine import interrupt_engine
 from app.maintenance.cleanup import run_startup_cleanup
 from app.security.installation_keys import init_installation_key
@@ -82,11 +83,13 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
     sense_engine.start()
     interrupt_engine.start()
+    guardian_engine.start()
     if settings.ruko_stt_eager_load:
         model_manager.start_background_load()
 
     yield
 
+    guardian_engine.stop()
     interrupt_engine.stop()
     sense_engine.stop()
     dispose_database_engine()

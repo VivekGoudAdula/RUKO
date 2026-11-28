@@ -1,8 +1,8 @@
 # RUKO — Project Status
 
 **Current Version:** `0.1.0`  
-**Active Module:** Module 06 — Ruko Interrupt  
-**Overall Readiness:** Modules 00–06 implemented (accelerated development mode; comprehensive E2E/Axe/Docker verification deferred to Module 10/11).
+**Active Module:** Module 07 — Ruko Guardian  
+**Overall Readiness:** Modules 00–07 implemented (accelerated development mode; comprehensive E2E/Axe/Docker verification deferred to Module 10/11).
 
 ---
 
@@ -17,7 +17,7 @@
 | 04 | Ruko Voice | Implemented | `AudioWorklet` 16 kHz PCM16 capture, `/ws/audio/{protection_session_id}`, Silero VAD, shared CPU `Faster-Whisper` (`base`, `int8`), Mode A (WebRTC) + Mode B (`/protect/listen` two-device speakerphone), 5-locale + `auto` speech selector, Module 05 `TranscriptSegment` dispatcher. |
 | 05 | Ruko Sense | Implemented | Hybrid multilingual coercion engine (`normalization`, 12 behavioural signals + contextual false-positive safeguards, Scikit-learn char/word TF-IDF + LogisticRegression classifier, optional ONNX semantic encoder, 240s session-isolated temporal memory, explainable 0–100 risk fusion, `/ws/audio` + `/api/sense/*`, `LiveRiskPanel` on `/call/:callId` & `/protect/listen`, 5-locale `sense` i18n, privacy cleanup on `user_stop`/revocation). |
 | 06 | Ruko Interrupt | Implemented | Session-scoped state machine, deterministic safety-policy engine, 5-locale warning library + 40 bundled MP3 assets, `speechSynthesis` fallback, cooldown/dedup scheduler, WebRTC volume ducking + speakerphone echo-gate, `/ws/audio` + `/api/interrupt/*`, `InterventionPanel` on `/call/:callId` & `/protect/listen`. |
-| 07 | Ruko Guardian | Pending | — |
+| 07 | Ruko Guardian | Implemented | Persistent `guardian_alerts`, `guardian_alert_deliveries`, `safety_checks`, `guardian_timeline_events` (`0003_module_07_guardian`), `/ws/guardian` multi-tab delivery & receipts, 30s secondary escalation, live `/guardian` dashboard & `/guardian/alerts/:alertId`, elder `FamilySupportPanel` & `SafetyCheckDialog` on `/call/:callId` & `/protect/listen`, 5-locale `guardian` i18n. |
 | 08 | Ruko Takeover | Pending | — |
 | 09 | Ruko Rescue | Pending | — |
 | 10 | Ruko Evaluation Lab | Pending | — |

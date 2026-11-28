@@ -28,13 +28,15 @@ from pydantic import ValidationError
 from app import VERSION
 from app.api.router import api_router
 from app.communication.websocket_routes import ws_router
-from app.voice.websocket_routes import voice_ws_router
+from app.guardian.websocket_routes import guardian_ws_router
 from app.core.config import settings
 from app.core.exceptions import ErrorCode, RukoError
 from app.core.lifecycle import lifespan
 from app.core.logging import get_logger
 from app.core.middleware import RequestCorrelationMiddleware
+from app.guardian.websocket_routes import guardian_ws_router
 from app.schemas.common import ErrorDetail, ErrorResponse
+from app.voice.websocket_routes import voice_ws_router
 
 logger = get_logger(__name__)
 
@@ -88,6 +90,7 @@ def create_app() -> FastAPI:
     app.include_router(api_router)
     app.include_router(ws_router)
     app.include_router(voice_ws_router)
+    app.include_router(guardian_ws_router)
 
     # --- Exception handlers ----------------------------------------
     @app.exception_handler(RukoError)

@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/Card';
 import { useAuth } from '@/features/auth/context/AuthContext';
+import { FamilySupportPanel } from '@/features/guardian/components/FamilySupportPanel';
 import { InterventionPanel } from '@/features/interrupt/components/InterventionPanel';
 import { useIntervention } from '@/features/interrupt/hooks/useIntervention';
 import { LiveRiskPanel } from '@/features/sense/components/LiveRiskPanel';
@@ -47,6 +48,7 @@ export function LiveCallPage(): ReactElement {
   } = useCall();
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const prevVolumeRef = useRef<number>(1.0);
   const interventionHandlerRef = useRef<((type: string, payload: Record<string, unknown>) => void) | null>(null);
 
   const {
@@ -54,6 +56,7 @@ export function LiveCallPage(): ReactElement {
     segments,
     riskAssessment,
     senseStatus,
+    latestGuardianEvent,
     backpressureCount,
     error: voiceError,
     language: speechLanguage,
@@ -70,7 +73,12 @@ export function LiveCallPage(): ReactElement {
     sendClientEvent,
     onPlaybackActiveChange: (active) => {
       if (audioRef.current) {
-        audioRef.current.volume = active ? 0.2 : 1.0;
+        if (active) {
+          prevVolumeRef.current = audioRef.current.volume;
+          audioRef.current.volume = Math.min(prevVolumeRef.current, 0.2);
+        } else {
+          audioRef.current.volume = prevVolumeRef.current;
+        }
       }
     },
     initialLocale: user?.preferred_locale ?? 'en-IN',
@@ -294,6 +302,10 @@ export function LiveCallPage(): ReactElement {
                 onLocaleChange={intervention.setWarningLocale}
               />
               <LiveRiskPanel assessment={riskAssessment} senseStatus={senseStatus} />
+              <FamilySupportPanel
+                protectionSessionId={call.protection_session_id}
+                incomingGuardianEvent={latestGuardianEvent}
+              />
               <TranscriptPanel
                 state={voiceState}
                 segments={segments}

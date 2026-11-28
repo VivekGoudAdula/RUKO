@@ -15,7 +15,8 @@ export type TranslationNamespace =
   | 'communication'
   | 'voice'
   | 'sense'
-  | 'interrupt';
+  | 'interrupt'
+  | 'guardian';
 
 export interface LanguageMetadata {
   locale: SupportedLocale;

@@ -73,6 +73,10 @@ def patch_consent(
         for (ps_id,) in active:
             sense_engine.clear_session_state(ps_id)
             interrupt_engine.clear_session(ps_id)
+    if scope == ConsentScope.guardian_risk_alerts and not payload.granted:
+        from app.guardian.engine import guardian_engine
+
+        guardian_engine.handle_consent_or_link_revoked(auth.user.id, "guardian_risk_alerts_revoked")
     response.headers["Cache-Control"] = "no-store"
     return updated
 

@@ -1,0 +1,98 @@
+{
+  "dashboard": {
+    "wsConnected": "நேரலை எச்சரிக்கைகள் இணைக்கப்பட்டுள்ளன",
+    "wsReconnecting": "மீண்டும் இணைகிறது...",
+    "activeAlertsTitle": "செயலில் உள்ள பாதுகாப்பு எச்சரிக்கைகள்",
+    "activeAlertsSubtitle": "அனுமதிக்கப்பட்ட குடும்ப எச்சரிக்கைகள். அழைப்பாளர் அடையாளம் சரிபார்க்கப்படவில்லை.",
+    "noAlerts": "எச்சரிக்கைகள் எதுவும் இல்லை."
+  },
+  "delivery": {
+    "pending": "நிலுவையில்",
+    "sent": "அனுப்பப்பட்டது",
+    "delivered": "சென்றடைந்தது",
+    "acknowledged": "ஏற்கப்பட்டது",
+    "expired": "காலாவதியானது",
+    "cancelled": "ரத்து செய்யப்பட்டது",
+    "failed": "தோல்வி"
+  },
+  "severity": {
+    "high": "அதிக ஆபத்து",
+    "elevated": "எச்சரிக்கை"
+  },
+  "alerts": {
+    "categoryLabel": "வகை"
+  },
+  "actions": {
+    "acknowledge": "ஏற்கவும்",
+    "viewDetails": "விவரங்கள்",
+    "contactElder": "அழைப்பதாகத் தெரிவிக்கவும்",
+    "requestSafetyCheck": "பாதுகாப்பு சோதனை அனுப்பவும்"
+  },
+  "detail": {
+    "title": "எச்சரிக்கை விவரங்கள்",
+    "backLabel": "டாஷ்போர்டுக்குத் திரும்பு",
+    "acknowledgedNotice": "எச்சரிக்கை ஏற்கப்பட்டது.",
+    "contactRequestedNotice": "தொடர்பு கோரிக்கை அனுப்பப்பட்டது.",
+    "safetyCheckSentNotice": "பாதுகாப்பு சோதனை அனுப்பப்பட்டது."
+  },
+  "timeline": {
+    "title": "பாதுகாப்பு காலவரிசை",
+    "empty": "நிகழ்வுகள் எதுவும் இல்லை.",
+    "codes": {
+      "alert_created_risk_escalation": "அதிக ஆபத்து எச்சரிக்கை",
+      "alert_created_support_recommended": "குடும்ப உதவி எச்சரிக்கை",
+      "alert_created_manual_request": "பெரியவர் உதவி கோரினார்",
+      "alert_delivered_to_guardian": "பாதுகாவலர் சாதனத்தை அடைந்தது",
+      "guardian_acknowledged_alert": "பாதுகாவலர் ஏற்றார்",
+      "safety_check_requested": "பாதுகாப்பு சோதனை கோரப்பட்டது",
+      "elder_responded_safe": "பெரியவர் பாதுகாப்பாக இருப்பதாகத் தெரிவித்தார்",
+      "elder_responded_need_help": "உதவி தேவை எனத் தெரிவித்தார்",
+      "elder_responded_unsure": "உறுதியாகத் தெரியவில்லை",
+      "guardian_attempting_contact": "பாதுகாவலர் தொடர்பு கொள்ள முயல்கிறார்",
+      "escalated_to_secondary_guardian": "இரண்டாவது பாதுகாவலருக்கு அனுப்பப்பட்டது",
+      "high_risk_signals_detected": "அதிக ஆபத்து அறிகுறிகள்",
+      "intervention_requested": "குரல் எச்சரிக்கை கோரப்பட்டது",
+      "intervention_completed": "குரல் எச்சரிக்கை முடிந்தது",
+      "intervention_failed": "குரல் எச்சரிக்கை தோல்வி"
+    }
+  },
+  "safetyCheck": {
+    "promptTitle": "குடும்ப பாதுகாப்பு சோதனை",
+    "promptBody": "நீங்கள் பாதுகாப்பாக இருக்கிறீர்களா என {{name}} அறிய விரும்புகிறார்.",
+    "iAmSafe": "நான் பாதுகாப்பாக இருக்கிறேன்",
+    "iNeedHelp": "எனக்கு உதவி தேவை",
+    "iAmUnsure": "உறுதியாகத் தெரியவில்லை",
+    "states": {
+      "not_requested": "கோரப்படவில்லை",
+      "requested": "பதிலுக்காகக் காத்திருக்கிறது",
+      "elder_responded_safe": "பாதுகாப்பாக உள்ளார்",
+      "elder_responded_need_help": "உதவி தேவை",
+      "elder_responded_unsure": "உறுதியில்லை",
+      "expired": "காலாவதி",
+      "cancelled": "ரத்து"
+    }
+  },
+  "elderPanel": {
+    "title": "குடும்ப உதவி",
+    "subtitle": "அழுத்தம் ஏற்பட்டால் உங்கள் குடும்பத்திற்குத் தெரிவிக்கவும்.",
+    "contactFamilyButton": "என் குடும்பத்தைத் தொடர்பு கொள்ளவும்",
+    "contactRequestedTitle": "குடும்பத்தினர் அழைக்கிறார்கள்",
+    "contactRequestedBody": "{{name}} உங்களைத் தொடர்பு கொள்ள முயல்கிறார்.",
+    "oneTimeShareTitle": "ஒருமுறை எச்சரிக்கையை உறுதிப்படுத்தவும்",
+    "oneTimeShareBody": "தானியங்கி எச்சரிக்கை நிறுத்தப்பட்டுள்ளது. ஒருமுறை அனுப்ப உறுதிப்படுத்தவும்.",
+    "confirmOneTimeButton": "குடும்பத்திற்கு ஒருமுறை எச்சரிக்கை அனுப்பு",
+    "states": {
+      "no_authorized_guardian": "அங்கீகரிக்கப்பட்ட பாதுகாவலர் இல்லை",
+      "family_sharing_disabled": "குடும்ப பகிர்வு நிறுத்தப்பட்டது",
+      "alert_pending": "நிலுவையில் உள்ளது",
+      "alert_sent": "அனுப்பப்பட்டது",
+      "alert_delivered": "சாதனத்தை அடைந்தது",
+      "alert_acknowledged": "{{name}} ஏற்றார்",
+      "safety_check_requested": "பாதுகாப்பு சோதனை வந்தது",
+      "elder_responded_safe": "பாதுகாப்பு எனத் தெரிவிக்கப்பட்டது",
+      "elder_responded_need_help": "உதவி கோரப்பட்டது",
+      "elder_responded_unsure": "உறுதியில்லை",
+      "standby": "குடும்பம் தயார்"
+    }
+  }
+}

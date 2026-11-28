@@ -30,6 +30,7 @@ export const TRANSLATION_NAMESPACES: readonly TranslationNamespace[] = [
   'voice',
   'sense',
   'interrupt',
+  'guardian',
 ] as const;
 
 export function isSupportedLocale(value: unknown): value is SupportedLocale {

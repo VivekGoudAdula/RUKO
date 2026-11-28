@@ -1,0 +1,98 @@
+{
+  "dashboard": {
+    "wsConnected": "लाइव अलर्ट जुड़े हैं",
+    "wsReconnecting": "अलर्ट पुनः जुड़ रहे हैं...",
+    "activeAlertsTitle": "सक्रिय सुरक्षा अलर्ट",
+    "activeAlertsSubtitle": "जुड़े हुए बुजुर्गों के अधिकृत अलर्ट। कॉलर की पहचान सत्यापित नहीं है।",
+    "noAlerts": "कोई सक्रिय सुरक्षा अलर्ट नहीं।"
+  },
+  "delivery": {
+    "pending": "डिलीवरी लंबित",
+    "sent": "डिवाइस पर भेजा गया",
+    "delivered": "डिलीवर हुआ",
+    "acknowledged": "स्वीकार किया गया",
+    "expired": "समाप्त",
+    "cancelled": "रद्द",
+    "failed": "डिलीवरी विफल"
+  },
+  "severity": {
+    "high": "उच्च जोखिम",
+    "elevated": "सतर्क"
+  },
+  "alerts": {
+    "categoryLabel": "श्रेणी"
+  },
+  "actions": {
+    "acknowledge": "स्वीकार करें",
+    "viewDetails": "विवरण",
+    "contactElder": "बुजुर्ग को कॉल की सूचना दें",
+    "requestSafetyCheck": "सुरक्षा जांच भेजें"
+  },
+  "detail": {
+    "title": "अलर्ट विवरण",
+    "backLabel": "डैशबोर्ड पर लौटें",
+    "acknowledgedNotice": "अलर्ट स्वीकार किया गया। बुजुर्ग को सूचित कर दिया गया है।",
+    "contactRequestedNotice": "संपर्क अनुरोध भेजा गया।",
+    "safetyCheckSentNotice": "सुरक्षा पुष्टि अनुरोध भेजा गया।"
+  },
+  "timeline": {
+    "title": "सुरक्षा समयरेखा",
+    "empty": "अभी कोई घटना दर्ज नहीं है।",
+    "codes": {
+      "alert_created_risk_escalation": "उच्च जोखिम अलर्ट बनाया गया",
+      "alert_created_support_recommended": "पारिवारिक सहायता अलर्ट बनाया गया",
+      "alert_created_manual_request": "बुजुर्ग ने पारिवारिक मदद मांगी",
+      "alert_delivered_to_guardian": "अभिभावक डिवाइस पर अलर्ट पहुंचा",
+      "guardian_acknowledged_alert": "अभिभावक ने अलर्ट स्वीकार किया",
+      "safety_check_requested": "सुरक्षा जांच भेजी गई",
+      "elder_responded_safe": "बुजुर्ग ने सुरक्षित होने की सूचना दी",
+      "elder_responded_need_help": "बुजुर्ग ने मदद मांगी",
+      "elder_responded_unsure": "बुजुर्ग अनिश्चित हैं",
+      "guardian_attempting_contact": "अभिभावक संपर्क करने का प्रयास कर रहे हैं",
+      "escalated_to_secondary_guardian": "द्वितीयक अभिभावक को भेजा गया",
+      "high_risk_signals_detected": "उच्च जोखिम संकेत मिले",
+      "intervention_requested": "बोलकर चेतावनी अनुरोधित",
+      "intervention_completed": "बोलकर चेतावनी पूरी हुई",
+      "intervention_failed": "बोलकर चेतावनी विफल रही"
+    }
+  },
+  "safetyCheck": {
+    "promptTitle": "परिवार सुरक्षा जांच",
+    "promptBody": "{{name}} जानना चाहते हैं कि क्या आप सुरक्षित हैं।",
+    "iAmSafe": "मैं सुरक्षित हूं",
+    "iNeedHelp": "मुझे मदद चाहिए",
+    "iAmUnsure": "मुझे पक्का नहीं है",
+    "states": {
+      "not_requested": "कोई जांच नहीं",
+      "requested": "जवाब की प्रतीक्षा",
+      "elder_responded_safe": "बुजुर्ग ने सुरक्षित बताया",
+      "elder_responded_need_help": "मदद चाहिए",
+      "elder_responded_unsure": "अनिश्चित",
+      "expired": "समाप्त",
+      "cancelled": "रद्द"
+    }
+  },
+  "elderPanel": {
+    "title": "पारिवारिक सहायता",
+    "subtitle": "दबाव या संदेह होने पर अपने अभिभावक को सूचित करें।",
+    "contactFamilyButton": "मेरे परिवार से संपर्क करें",
+    "contactRequestedTitle": "परिवार संपर्क कर रहा है",
+    "contactRequestedBody": "{{name}} आपसे संपर्क करने की कोशिश कर रहे हैं। सुरक्षित होने पर कॉल काटें।",
+    "oneTimeShareTitle": "एक-बार पारिवारिक अलर्ट की पुष्टि करें",
+    "oneTimeShareBody": "स्वचालित अलर्ट बंद हैं। एक-बार सहायता भेजने के लिए नीचे पुष्टि करें।",
+    "confirmOneTimeButton": "परिवार को एक-बार अलर्ट भेजें",
+    "states": {
+      "no_authorized_guardian": "कोई अधिकृत अभिभावक उपलब्ध नहीं",
+      "family_sharing_disabled": "पारिवारिक साझाकरण बंद है",
+      "alert_pending": "अलर्ट लंबित",
+      "alert_sent": "अलर्ट भेजा गया",
+      "alert_delivered": "अभिभावक डिवाइस को अलर्ट मिला",
+      "alert_acknowledged": "{{name}} ने स्वीकार किया",
+      "safety_check_requested": "सुरक्षा जांच प्राप्त हुई",
+      "elder_responded_safe": "आपने सुरक्षित बताया",
+      "elder_responded_need_help": "मदद मांगी गई",
+      "elder_responded_unsure": "अनिश्चित बताया",
+      "standby": "परिवार तैयार"
+    }
+  }
+}

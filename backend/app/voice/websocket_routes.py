@@ -12,6 +12,7 @@ from pydantic import ValidationError
 from app.communication.authorization import authenticate_websocket
 from app.core.config import settings
 from app.database.session import get_session_factory
+from app.guardian.events import guardian_events
 from app.interrupt.engine import interrupt_engine
 from app.interrupt.events import InterruptEvent, interrupt_events
 from app.interrupt.schemas import InterventionClientEvent
@@ -91,6 +92,12 @@ async def audio_stream_websocket(websocket: WebSocket, protection_session_id: st
     stream_generation = session_lifecycle.current_generation(protection_session_id)
     unregister_risk_ws = None
     unregister_interrupt_ws = None
+    unregister_guardian_ws = None
+
+    def _on_guardian_elder_event(ev_type: str, payload: dict) -> None:
+        if stopped:
+            return
+        asyncio.create_task(websocket.send_json({"type": ev_type, "payload": payload}))
 
     def _on_interrupt_event(event: InterruptEvent) -> None:
         if stopped:
@@ -233,6 +240,11 @@ async def audio_stream_websocket(websocket: WebSocket, protection_session_id: st
                         protection_session_id,
                         asyncio.get_running_loop(),
                         _on_interrupt_event,
+                    )
+                    unregister_guardian_ws = guardian_events.register_elder_session_hook(
+                        protection_session_id,
+                        asyncio.get_running_loop(),
+                        _on_guardian_elder_event,
                     )
                     readiness = model_manager.readiness()
                     await websocket.send_json(
@@ -379,6 +391,8 @@ async def audio_stream_websocket(websocket: WebSocket, protection_session_id: st
             unregister_risk_ws()
         if unregister_interrupt_ws is not None:
             unregister_interrupt_ws()
+        if unregister_guardian_ws is not None:
+            unregister_guardian_ws()
         for t in list(active_tasks):
             if not t.done():
                 t.cancel()
