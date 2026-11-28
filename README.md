@@ -74,7 +74,7 @@ ruko/
 - Git
 
 For local development:
-- Node.js 20+
+- Node.js 22+ (`>=22.12.0`, see `.nvmrc`)
 - Python 3.11 (canonical runtime used in Docker and CI; host machines with newer Python versions should test final parity in Docker)
 
 ---
@@ -156,6 +156,18 @@ python scripts/check_file_sizes.py
 ```bash
 python scripts/smoke_test.py http://localhost:3000
 ```
+
+### Portable browser & accessibility tests
+
+```bash
+node scripts/verify_browser.mjs --url http://localhost:3000 --out ./artifacts-screenshots
+```
+
+Uses Playwright-managed Chromium when installed, or falls back to a detected system Chrome/Edge/Chromium binary (override via `--browser-path` or `RUKO_BROWSER_EXECUTABLE`).
+
+### Developer UI Preview Route
+
+The `/ui-preview` component demonstration route is enabled by default for local development and hackathon evaluation (`VITE_ENABLE_UI_PREVIEW=true`). For public production builds, disable it at build time (`VITE_ENABLE_UI_PREVIEW=false` or `--build-arg VITE_ENABLE_UI_PREVIEW=false` in Docker). This is a visibility toggle, not a security or authentication boundary.
 
 ---
 

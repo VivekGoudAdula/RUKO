@@ -11,7 +11,7 @@
 | Module | Name | Status | Notes |
 |---|---|---|---|
 | 00 | Project Foundation | Implemented | Approved baseline (`fa2c88f`). |
-| 01 | Design System & Application Shell | Implemented | Light-theme design tokens, self-hosted fonts, `ruko.` SVG branding, reusable UI/safety/elder primitives, 3 layouts, 5-locale i18n, `/settings/accessibility`, `/ui-preview`, 37/37 frontend tests, 0 Axe violations, 24/24 Docker smoke tests. |
+| 01 | Design System & Application Shell | Implemented | Light-theme design tokens, self-hosted fonts, `ruko.` SVG branding, reusable UI/safety/elder primitives, 3 layouts, 5-locale i18n, `/settings/accessibility`, `/ui-preview` (build-time gated via `VITE_ENABLE_UI_PREVIEW`), Node 22 alignment, 38/38 frontend tests, 0 Axe violations, 24/24 local same-origin smoke tests. |
 | 02 | Sessions, Identity & Security | Pending | — |
 | 03 | Ruko Screen & Communication | Pending | — |
 | 04 | Ruko Voice | Pending | — |

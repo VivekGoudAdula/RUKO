@@ -1,5 +1,23 @@
 # RUKO — Build Log
 
+## Module 01 — Stabilization & Acceptance Verification
+
+**Status:** Verified locally and via headless Chrome/Axe; Docker build/runtime with `node:22-alpine` pending Docker Desktop engine startup on host  
+**Version:** `0.1.0`
+
+### Corrections Applied
+- **Node.js 22 alignment:** Standardized frontend build runtime on Node.js 22 (`node:22-alpine` in `Dockerfile`, `"22"` in `.github/workflows/ci.yml`, `"engines": { "node": ">=22.12.0" }` in `frontend/package.json`, `.nvmrc` = `22`) to satisfy `i18next@27.2.10` (`>=22`), `react-i18next@18.0.3` (`>=22`), and `@axe-core/playwright@4.14.1` (`>=22.12.0`).
+- **Developer preview build-time gating:** Added `ARG VITE_ENABLE_UI_PREVIEW=true` / `ENV VITE_ENABLE_UI_PREVIEW` in `Dockerfile`, documented in `.env.example` and `README.md`, and added unit test coverage verifying `/ui-preview` is omitted from navigation when `VITE_ENABLE_UI_PREVIEW=false`.
+- **Portable browser verification (`scripts/verify_browser.mjs`):** Removed hardcoded developer paths; supports Playwright-managed Chromium, `--browser-path` / `RUKO_BROWSER_EXECUTABLE`, `--url` / `RUKO_BASE_URL`, `--out` / `RUKO_SCREENSHOT_DIR`, cross-platform fallback detection, and `.gitignore` exclusions for `artifacts-screenshots/`.
+- **Dependency audits:**
+  - `npm audit --omit=dev`: `2 moderate` (`react-router` / `react-router-dom` `6.0.0 - 7.17.0`, fix requires breaking major upgrade to v7). Zero newly introduced runtime vulnerabilities.
+  - `npm audit`: `8 vulnerabilities (5 moderate, 1 high, 2 critical)` — same 2 runtime + 6 dev-only (`vitest` / `tinypool` / `esbuild` / `vite` / `@vitest/mocker`) as Module 00.
+  - Isolated Python audit (`uvx pip-audit --no-deps -r backend/requirements.txt`): `14` known vulnerabilities in `starlette==0.41.3` (transitive from `fastapi==0.115.6`, fixed in `0.47.2`–`1.3.1`). Scheduled for remediation before public deployment.
+- **Verification:** 38/38 frontend tests, ESLint (0 warnings), TypeScript strict (0 errors), production build, 31/31 backend tests, Ruff lint/format, 115 handwritten source files <= 500 lines (max 272 lines), 24/24 local same-origin smoke tests, and 0 Axe WCAG 2.2 AA violations across 5 views / 7 responsive widths.
+- **Docker limitation in this pass:** `docker compose config -q` passed (exit 0), but `docker compose up -d --build` could not run because the Docker Desktop Linux engine pipe (`//./pipe/dockerDesktopLinuxEngine`) was inactive on the host after restart.
+
+---
+
 ## Module 01 — Design System & Application Shell
 
 **Status:** Implemented and Docker/Browser-verified (awaiting external review)  

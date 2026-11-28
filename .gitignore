@@ -90,10 +90,13 @@ models/
 huggingface_cache/
 whisper_cache/
 
-# --- Logs ---------------------------------------------------
+# --- Logs & Screenshots -------------------------------------
 *.log
 logs/
 runtime_logs/
+artifacts-screenshots/
+playwright-report/
+test-results/
 
 # --- IDEs ---------------------------------------------------
 .vscode/

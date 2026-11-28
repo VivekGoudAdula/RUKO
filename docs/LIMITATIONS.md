@@ -36,8 +36,10 @@
 - No public production deployment has been made.
 - No TLS termination is configured in Docker Compose.
 - The Docker Compose file is intended for local and hackathon demonstration use.
-- `pip_audit` is not installed in the local Python virtual environment; Python dependency CVE scanning has not been run.
-- `npm audit` reports 2 moderate advisories on `react-router-dom` (fix requires breaking upgrade to v7) and 6 dev-only advisories under `vitest`/`vite`/`esbuild`/`tinypool`.
+- `uvx pip-audit --no-deps -r backend/requirements.txt` reports 14 known vulnerabilities in `starlette==0.41.3` (transitive from `fastapi==0.115.6`, fixed in `0.47.2`–`1.3.1`). Must be remediated via compatible FastAPI/Starlette upgrade before public deployment.
+- `npm audit` reports 2 moderate runtime advisories on `react-router-dom` (fix requires breaking upgrade to v7) and 6 dev-only advisories under `vitest`/`vite`/`esbuild`/`tinypool`.
+- Regional-language UI translations (`hi-IN`, `te-IN`, `ta-IN`, `bn-IN`) require formal native-speaker review before real-world safety-critical deployment.
+- Manual screen-reader walkthroughs (NVDA/JAWS/TalkBack) have not yet been performed.
 
 ---
 

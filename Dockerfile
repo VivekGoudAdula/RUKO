@@ -6,7 +6,10 @@
 # ============================================================
 
 # --- Stage 1: Frontend Build --------------------------------
-FROM node:20-alpine AS frontend-builder
+FROM node:22-alpine AS frontend-builder
+
+ARG VITE_ENABLE_UI_PREVIEW=true
+ENV VITE_ENABLE_UI_PREVIEW=${VITE_ENABLE_UI_PREVIEW}
 
 WORKDIR /build/frontend
 
