@@ -98,8 +98,18 @@ def run_checks(base_url: str) -> list[CheckResult]:
         "content check",
     )
 
-    # 2. /system, /settings/accessibility, and /ui-preview return the frontend (SPA fallback).
-    for spa_route in ("/system", "/settings/accessibility", "/ui-preview"):
+    # 2. SPA routes return the frontend (SPA fallback).
+    for spa_route in (
+        "/system",
+        "/settings/accessibility",
+        "/ui-preview",
+        "/login",
+        "/register",
+        "/protect",
+        "/guardian",
+        "/settings/profile",
+        "/settings/privacy",
+    ):
         status, _, body = fetch(f"{base_url}{spa_route}")
         check(f"GET {spa_route} returns HTTP 200", status == 200, f"status={status}")
         check(
@@ -155,6 +165,16 @@ def run_checks(base_url: str) -> list[CheckResult]:
             isinstance(caps.get("capabilities"), list),
             f"count={len(caps.get('capabilities', []))}",
         )
+
+    # 5b. Unauthenticated /api/auth/me returns 401 AUTHENTICATION_REQUIRED.
+    status, _, body = fetch(f"{base_url}/api/auth/me")
+    check("Unauthenticated GET /api/auth/me returns HTTP 401", status == 401, f"status={status}")
+    err_me = body.get("error") if isinstance(body, dict) else None
+    check(
+        "Unauthenticated /api/auth/me returns AUTHENTICATION_REQUIRED",
+        isinstance(err_me, dict) and err_me.get("code") == "AUTHENTICATION_REQUIRED",
+        str(err_me.get("code")) if isinstance(err_me, dict) else "invalid body",
+    )
 
     # 6. Unknown API route returns standardized JSON 404 with correlation ID.
     status, resp_headers, body = fetch(

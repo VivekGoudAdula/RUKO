@@ -1,0 +1,206 @@
+import { useEffect, useRef, useState, type ReactElement } from 'react';
+import { useParams } from 'react-router-dom';
+import { Mic, MicOff, PhoneOff, Shield, ShieldOff, Volume2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { ElderLayout } from '@/components/layout/ElderLayout';
+import { Alert } from '@/components/ui/Alert';
+import { Badge } from '@/components/ui/Badge';
+import { Button } from '@/components/ui/Button';
+import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/Card';
+import { useAuth } from '@/features/auth/context/AuthContext';
+import { getCall } from '../api/callsApi';
+import { useCall } from '../context/CallContext';
+import type { CallRecord } from '../types/call';
+
+function formatDuration(seconds: number): string {
+  const mins = Math.floor(seconds / 60);
+  const secs = seconds % 60;
+  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+}
+
+/**
+ * Elder-focused live WebRTC call interface with protection activation controls.
+ */
+export function LiveCallPage(): ReactElement {
+  const { callId } = useParams<{ callId: string }>();
+  const { t } = useTranslation('communication');
+  const { user } = useAuth();
+  const {
+    activeCall,
+    mediaConnectionState,
+    muted,
+    durationSeconds,
+    error,
+    autoplayBlocked,
+    endCall,
+    toggleMute,
+    toggleProtection,
+    attachRemoteAudioElement,
+    retryAudioPlayback,
+  } = useCall();
+
+  const [fetchedCall, setFetchedCall] = useState<CallRecord | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  useEffect(() => {
+    attachRemoteAudioElement(audioRef.current);
+    return () => {
+      attachRemoteAudioElement(null);
+    };
+  }, [attachRemoteAudioElement]);
+
+  useEffect(() => {
+    if (!callId || activeCall?.id === callId) return;
+    void getCall(callId).then((res) => {
+      if (res.ok) {
+        setFetchedCall(res.data);
+      }
+    });
+  }, [callId, activeCall?.id]);
+
+  const call = activeCall?.id === callId ? activeCall : fetchedCall;
+  const isRecipient = Boolean(user && call && user.id === call.recipient_user_id);
+  const isActive = Boolean(
+    call && ['ringing', 'connecting', 'connected', 'reconnecting'].includes(call.status),
+  );
+  const backTo = user?.role === 'guardian' ? '/guardian' : '/protect';
+
+  return (
+    <ElderLayout title={t('live.title')} backTo={backTo} backLabel={t('live.backLabel')}>
+      <audio ref={audioRef} autoPlay playsInline className="sr-only" />
+
+      {error && (
+        <Alert variant="danger" role="alert">
+          {error}
+        </Alert>
+      )}
+
+      {autoplayBlocked && (
+        <Alert variant="warning" title={t('common.autoplayTitle')}>
+          <div className="space-y-2">
+            <p>{t('common.autoplayBody')}</p>
+            <Button
+              type="button"
+              size="sm"
+              leftIcon={<Volume2 className="w-4 h-4" />}
+              onClick={() => {
+                void retryAudioPlayback();
+              }}
+            >
+              {t('common.enableAudio')}
+            </Button>
+          </div>
+        </Alert>
+      )}
+
+      {call ? (
+        <>
+          <Card>
+            <CardHeader>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="font-display text-xl font-bold text-text-primary">
+                  {isRecipient ? call.caller_display_name : call.recipient_display_name}
+                </h2>
+                <Badge variant={call.status === 'connected' ? 'success' : 'neutral'}>
+                  {t(`callStatus.${call.status}`)}
+                </Badge>
+              </div>
+              <CardDescription>
+                {t('live.mediaStateLabel')}: {mediaConnectionState} ·{' '}
+                <span className="font-mono font-semibold" data-testid="live-call-duration">
+                  {formatDuration(durationSeconds)}
+                </span>
+              </CardDescription>
+            </CardHeader>
+
+            <CardContent className="space-y-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge variant={call.screening_status === 'familiar_contact' ? 'primary' : 'warning'}>
+                  {call.screening_status === 'familiar_contact'
+                    ? t('screening.familiarContact', {
+                        name: call.matched_contact_name ?? '',
+                        relationship: call.matched_contact_relationship ?? '',
+                      })
+                    : call.screening_status === 'unrecognized_caller'
+                      ? t('screening.unrecognizedCaller')
+                      : t('screening.unavailable')}
+                </Badge>
+                <Badge variant={muted ? 'warning' : 'neutral'}>
+                  {muted ? t('live.micMuted') : t('live.micActive')}
+                </Badge>
+              </div>
+
+              <Alert
+                variant={call.protection_requested ? 'info' : 'warning'}
+                title={
+                  call.protection_requested
+                    ? t('live.protectionRequestedTitle')
+                    : t('live.protectionOffTitle')
+                }
+              >
+                {call.protection_requested
+                  ? t('live.protectionRequestedBody')
+                  : t('live.protectionOffBody')}
+              </Alert>
+
+              {isActive && (
+                <div className="space-y-3 pt-2">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="elder"
+                    fullWidth
+                    onClick={toggleMute}
+                    leftIcon={muted ? <MicOff className="w-5 h-5" /> : <Mic className="w-5 h-5" />}
+                  >
+                    {muted ? t('controls.unmute') : t('controls.mute')}
+                  </Button>
+
+                  {isRecipient && (
+                    <Button
+                      type="button"
+                      variant={call.protection_requested ? 'secondary' : 'primary'}
+                      size="elder"
+                      fullWidth
+                      onClick={() => {
+                        toggleProtection(!call.protection_requested);
+                      }}
+                      leftIcon={
+                        call.protection_requested ? (
+                          <ShieldOff className="w-5 h-5" />
+                        ) : (
+                          <Shield className="w-5 h-5" />
+                        )
+                      }
+                    >
+                      {call.protection_requested
+                        ? t('controls.disableProtection')
+                        : t('controls.enableProtection')}
+                    </Button>
+                  )}
+
+                  <Button
+                    type="button"
+                    variant="destructive"
+                    size="elder"
+                    fullWidth
+                    onClick={endCall}
+                    leftIcon={<PhoneOff className="w-5 h-5" />}
+                  >
+                    {t('controls.endCall')}
+                  </Button>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </>
+      ) : (
+        <Card>
+          <CardContent className="py-8">
+            <p className="text-text-secondary">{t('live.notFound')}</p>
+          </CardContent>
+        </Card>
+      )}
+    </ElderLayout>
+  );
+}

@@ -29,6 +29,18 @@ export function Footer(): ReactElement {
               {t('links.home')}
             </Link>
             <Link
+              to="/login"
+              className="min-h-[44px] inline-flex items-center text-sm font-medium text-text-secondary hover:text-primary"
+            >
+              {t('links.login')}
+            </Link>
+            <Link
+              to="/register"
+              className="min-h-[44px] inline-flex items-center text-sm font-medium text-text-secondary hover:text-primary"
+            >
+              {t('links.register')}
+            </Link>
+            <Link
               to="/settings/accessibility"
               className="min-h-[44px] inline-flex items-center text-sm font-medium text-text-secondary hover:text-primary"
             >

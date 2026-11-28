@@ -1,0 +1,76 @@
+{
+  "callStatus": {
+    "ringing": "Ringing",
+    "connecting": "Connecting audio",
+    "connected": "Connected",
+    "reconnecting": "Reconnecting",
+    "declined": "Declined",
+    "cancelled": "Cancelled",
+    "missed": "Missed",
+    "ended": "Ended",
+    "failed": "Failed"
+  },
+  "screening": {
+    "familiarContact": "Familiar contact: {{name}} ({{relationship}})",
+    "unrecognizedCaller": "Unrecognized caller",
+    "unavailable": "Caller information unavailable"
+  },
+  "common": {
+    "wsReady": "Signaling ready",
+    "wsConnecting": "Connecting…",
+    "wsDisconnected": "Signaling channel is reconnecting. Wait a moment before starting a call.",
+    "autoplayTitle": "Audio playback paused by browser",
+    "autoplayBody": "Click below to hear the other person on this call.",
+    "enableAudio": "Enable call audio"
+  },
+  "controls": {
+    "mute": "Mute microphone",
+    "unmute": "Unmute microphone",
+    "enableProtection": "Enable RUKO protection",
+    "disableProtection": "Disable RUKO protection",
+    "cancelCall": "Cancel call",
+    "endCall": "End call"
+  },
+  "incoming": {
+    "eyebrow": "Incoming RUKO WebRTC call",
+    "accountLabel": "Authenticated account",
+    "unverifiedPhone": "Caller-supplied number ending in {{lastFour}} (unverified demonstration metadata).",
+    "screeningNoticeTitle": "Screening notice",
+    "screeningNoticeBody": "Trusted-contact matching checks your saved numbers locally. An unfamiliar caller is not automatically a scammer, and phone numbers in this browser demo are unverified.",
+    "consentPromptTitle": "Monitoring consent required for RUKO protection",
+    "consentPromptBody": "Your monitoring readiness consent is currently off. You can grant consent now to prepare a protection session, answer without protection, or decline.",
+    "grantConsentAndAnswer": "Grant consent & answer with RUKO",
+    "actions": {
+      "answerWithRuko": "Answer with RUKO",
+      "answerWithoutProtection": "Answer without protection",
+      "decline": "Decline call"
+    }
+  },
+  "caller": {
+    "title": "Controlled caller console",
+    "subtitle": "Initiate a real browser-to-browser WebRTC audio call to a registered RUKO account.",
+    "controlledNoticeTitle": "Controlled calling environment (Module 03)",
+    "controlledNoticeBody": "This console initiates genuine WebRTC audio calls between authenticated RUKO accounts. Any phone number entered below is unverified demonstration metadata.",
+    "formTitle": "Start a test call",
+    "formDescription": "Enter the recipient's exact RUKO username.",
+    "fields": {
+      "recipientUsername": "Recipient username",
+      "recipientHint": "Example: asha.devi (must be signed in on another browser profile or device).",
+      "phone": "Optional demonstration phone number (unverified)",
+      "phoneHint": "Used only for local trusted-contact screening demo (for example: 9876543210)."
+    },
+    "startCall": "Start audio call"
+  },
+  "live": {
+    "title": "Live call",
+    "backLabel": "Back",
+    "mediaStateLabel": "Audio connection",
+    "micMuted": "Microphone muted",
+    "micActive": "Microphone active",
+    "protectionRequestedTitle": "Protection requested — voice analysis not yet available",
+    "protectionRequestedBody": "An authorized protection session is prepared for this call. Real-time transcription and coercion detection begin in Modules 04–05.",
+    "protectionOffTitle": "Standard call (protection off)",
+    "protectionOffBody": "You answered without RUKO protection. You can request or disable protection at any time during the call.",
+    "notFound": "Call details are unavailable or you are not a participant."
+  }
+}

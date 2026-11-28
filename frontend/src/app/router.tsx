@@ -1,6 +1,7 @@
 import { lazy, Suspense, type ReactElement } from 'react';
 import { createBrowserRouter, RouterProvider, type RouteObject } from 'react-router-dom';
 import { ENABLE_UI_PREVIEW } from '@/config/appConfig';
+import { ProtectedRoute } from '@/features/auth/components/ProtectedRoute';
 
 const LandingPage = lazy(() =>
   import('@/features/landing/pages/LandingPage').then((m) => ({
@@ -27,6 +28,66 @@ const NotFoundPage = lazy(() =>
     default: m.NotFoundPage,
   })),
 );
+const LoginPage = lazy(() =>
+  import('@/features/auth/pages/LoginPage').then((m) => ({
+    default: m.LoginPage,
+  })),
+);
+const RegisterPage = lazy(() =>
+  import('@/features/auth/pages/RegisterPage').then((m) => ({
+    default: m.RegisterPage,
+  })),
+);
+const ProfileSettingsPage = lazy(() =>
+  import('@/features/profile/pages/ProfileSettingsPage').then((m) => ({
+    default: m.ProfileSettingsPage,
+  })),
+);
+const PrivacySettingsPage = lazy(() =>
+  import('@/features/privacy/pages/PrivacySettingsPage').then((m) => ({
+    default: m.PrivacySettingsPage,
+  })),
+);
+const ElderProtectHomePage = lazy(() =>
+  import('@/features/protection/pages/ElderProtectHomePage').then((m) => ({
+    default: m.ElderProtectHomePage,
+  })),
+);
+const ProtectionSessionPage = lazy(() =>
+  import('@/features/protection/pages/ProtectionSessionPage').then((m) => ({
+    default: m.ProtectionSessionPage,
+  })),
+);
+const ElderFamilyPage = lazy(() =>
+  import('@/features/family/pages/ElderFamilyPage').then((m) => ({
+    default: m.ElderFamilyPage,
+  })),
+);
+const TrustedContactsPage = lazy(() =>
+  import('@/features/contacts/pages/TrustedContactsPage').then((m) => ({
+    default: m.TrustedContactsPage,
+  })),
+);
+const GuardianDashboardPage = lazy(() =>
+  import('@/features/guardian/pages/GuardianDashboardPage').then((m) => ({
+    default: m.GuardianDashboardPage,
+  })),
+);
+const GuardianConnectPage = lazy(() =>
+  import('@/features/guardian/pages/GuardianConnectPage').then((m) => ({
+    default: m.GuardianConnectPage,
+  })),
+);
+const CallerConsolePage = lazy(() =>
+  import('@/features/communication/pages/CallerConsolePage').then((m) => ({
+    default: m.CallerConsolePage,
+  })),
+);
+const LiveCallPage = lazy(() =>
+  import('@/features/communication/pages/LiveCallPage').then((m) => ({
+    default: m.LiveCallPage,
+  })),
+);
 
 function PageLoader(): ReactElement {
   return (
@@ -39,29 +100,94 @@ function PageLoader(): ReactElement {
   );
 }
 
+function withLoader(element: ReactElement): ReactElement {
+  return <Suspense fallback={<PageLoader />}>{element}</Suspense>;
+}
+
 const routes: RouteObject[] = [
+  { path: '/', element: withLoader(<LandingPage />) },
+  { path: '/login', element: withLoader(<LoginPage />) },
+  { path: '/register', element: withLoader(<RegisterPage />) },
+  { path: '/system', element: withLoader(<SystemPage />) },
+  { path: '/settings/accessibility', element: withLoader(<AccessibilitySettingsPage />) },
   {
-    path: '/',
-    element: (
-      <Suspense fallback={<PageLoader />}>
-        <LandingPage />
-      </Suspense>
+    path: '/settings/profile',
+    element: withLoader(
+      <ProtectedRoute>
+        <ProfileSettingsPage />
+      </ProtectedRoute>,
     ),
   },
   {
-    path: '/system',
-    element: (
-      <Suspense fallback={<PageLoader />}>
-        <SystemPage />
-      </Suspense>
+    path: '/settings/privacy',
+    element: withLoader(
+      <ProtectedRoute>
+        <PrivacySettingsPage />
+      </ProtectedRoute>,
     ),
   },
   {
-    path: '/settings/accessibility',
-    element: (
-      <Suspense fallback={<PageLoader />}>
-        <AccessibilitySettingsPage />
-      </Suspense>
+    path: '/protect',
+    element: withLoader(
+      <ProtectedRoute requiredRole="elder">
+        <ElderProtectHomePage />
+      </ProtectedRoute>,
+    ),
+  },
+  {
+    path: '/protect/family',
+    element: withLoader(
+      <ProtectedRoute requiredRole="elder">
+        <ElderFamilyPage />
+      </ProtectedRoute>,
+    ),
+  },
+  {
+    path: '/protect/contacts',
+    element: withLoader(
+      <ProtectedRoute requiredRole="elder">
+        <TrustedContactsPage />
+      </ProtectedRoute>,
+    ),
+  },
+  {
+    path: '/protect/sessions/:sessionId',
+    element: withLoader(
+      <ProtectedRoute>
+        <ProtectionSessionPage />
+      </ProtectedRoute>,
+    ),
+  },
+  {
+    path: '/guardian',
+    element: withLoader(
+      <ProtectedRoute requiredRole="guardian">
+        <GuardianDashboardPage />
+      </ProtectedRoute>,
+    ),
+  },
+  {
+    path: '/guardian/connect',
+    element: withLoader(
+      <ProtectedRoute requiredRole="guardian">
+        <GuardianConnectPage />
+      </ProtectedRoute>,
+    ),
+  },
+  {
+    path: '/caller',
+    element: withLoader(
+      <ProtectedRoute>
+        <CallerConsolePage />
+      </ProtectedRoute>,
+    ),
+  },
+  {
+    path: '/call/:callId',
+    element: withLoader(
+      <ProtectedRoute>
+        <LiveCallPage />
+      </ProtectedRoute>,
     ),
   },
 ];
@@ -69,33 +195,17 @@ const routes: RouteObject[] = [
 if (ENABLE_UI_PREVIEW) {
   routes.push({
     path: '/ui-preview',
-    element: (
-      <Suspense fallback={<PageLoader />}>
-        <UIPreviewPage />
-      </Suspense>
-    ),
+    element: withLoader(<UIPreviewPage />),
   });
 }
 
-/*
- * FUTURE ROUTES — Not implemented in Module 01.
- * { path: '/protect', ... }   // Module 03 — Ruko Screen
- * { path: '/call', ... }      // Module 03 — Ruko Screen
- * { path: '/guardian', ... }  // Module 07 — Ruko Guardian
- * { path: '/incidents', ... } // Module 09 — Ruko Rescue
- * { path: '/lab', ... }       // Module 10 — Ruko Evaluation Lab
- */
 routes.push({
   path: '*',
-  element: (
-    <Suspense fallback={<PageLoader />}>
-      <NotFoundPage />
-    </Suspense>
-  ),
+  element: withLoader(<NotFoundPage />),
 });
 
-const router = createBrowserRouter(routes);
+export const appRouter = createBrowserRouter(routes);
 
 export function AppRouter(): ReactElement {
-  return <RouterProvider router={router} />;
+  return <RouterProvider router={appRouter} />;
 }

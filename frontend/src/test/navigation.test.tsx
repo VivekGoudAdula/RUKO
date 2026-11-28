@@ -4,24 +4,37 @@ import { MemoryRouter } from 'react-router-dom';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { changeAppLanguage } from '@/i18n';
 import { AccessibilityProvider } from '@/features/accessibility/context/AccessibilityContext';
+import { AuthProvider } from '@/features/auth/context/AuthContext';
 import { AccessibilitySettingsPage } from '@/features/accessibility/pages/AccessibilitySettingsPage';
 
 describe('Navigation & Header Shell', () => {
   beforeEach(async () => {
     await changeAppLanguage('en-IN');
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: false,
+        status: 401,
+        headers: { get: () => 'application/json' },
+        json: () => Promise.resolve({ error: { code: 'UNAUTHORIZED', message: 'Not signed in' } }),
+      }),
+    );
   });
 
   afterEach(() => {
     vi.unstubAllEnvs();
+    vi.restoreAllMocks();
     vi.resetModules();
   });
 
   it('renders skip-to-content link and primary navigation links', () => {
     render(
       <AccessibilityProvider>
-        <MemoryRouter initialEntries={['/settings/accessibility']}>
-          <AccessibilitySettingsPage />
-        </MemoryRouter>
+        <AuthProvider>
+          <MemoryRouter initialEntries={['/settings/accessibility']}>
+            <AccessibilitySettingsPage />
+          </MemoryRouter>
+        </AuthProvider>
       </AccessibilityProvider>,
     );
 
@@ -35,9 +48,11 @@ describe('Navigation & Header Shell', () => {
   it('opens and closes the mobile navigation drawer', async () => {
     render(
       <AccessibilityProvider>
-        <MemoryRouter initialEntries={['/settings/accessibility']}>
-          <AccessibilitySettingsPage />
-        </MemoryRouter>
+        <AuthProvider>
+          <MemoryRouter initialEntries={['/settings/accessibility']}>
+            <AccessibilitySettingsPage />
+          </MemoryRouter>
+        </AuthProvider>
       </AccessibilityProvider>,
     );
 
@@ -52,14 +67,19 @@ describe('Navigation & Header Shell', () => {
     vi.stubEnv('VITE_ENABLE_UI_PREVIEW', 'false');
     vi.resetModules();
     const { PublicLayout } = await import('@/components/layout/PublicLayout');
+    const { AuthProvider: FreshAuthProvider } = await import(
+      '@/features/auth/context/AuthContext'
+    );
 
     render(
       <AccessibilityProvider>
-        <MemoryRouter initialEntries={['/']}>
-          <PublicLayout>
-            <div>Content</div>
-          </PublicLayout>
-        </MemoryRouter>
+        <FreshAuthProvider>
+          <MemoryRouter initialEntries={['/']}>
+            <PublicLayout>
+              <div>Content</div>
+            </PublicLayout>
+          </MemoryRouter>
+        </FreshAuthProvider>
       </AccessibilityProvider>,
     );
 

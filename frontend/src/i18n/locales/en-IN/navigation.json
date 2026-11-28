@@ -2,12 +2,23 @@
   "skipToContent": "Skip to main content",
   "mainNavLabel": "Primary navigation",
   "languageLabel": "Interface language",
+  "guardianConsoleHeading": "Guardian Console",
   "links": {
     "home": "Home",
     "howItWorks": "How it works",
     "accessibility": "Accessibility",
     "system": "System status",
-    "uiPreview": "UI preview"
+    "uiPreview": "UI preview",
+    "login": "Sign in",
+    "register": "Create account",
+    "logout": "Sign out",
+    "protect": "Protection",
+    "guardian": "Guardian",
+    "guardianOverview": "Overview",
+    "guardianConnect": "Connect with elder",
+    "privacy": "Privacy & consent",
+    "profile": "Profile",
+    "callerConsole": "Test call"
   },
   "menu": {
     "open": "Open navigation menu",
@@ -15,7 +26,7 @@
   },
   "footer": {
     "description": "Voice-first protection platform being built to help elderly Indians disengage from coercive phone scams.",
-    "prototypeNotice": "Development prototype (Module 01 — Design System & Application Shell). Voice calling, speech recognition, scam detection, and family alerts are not yet implemented.",
+    "prototypeNotice": "Development prototype (Module 02 — Sessions, Identity & Security). Voice calling, speech recognition, scam detection, and automated family alerts are not yet implemented.",
     "hackathon": "Scaler × Wispr — India Runs on Voice (Round 2)",
     "version": "Version {{version}}"
   }

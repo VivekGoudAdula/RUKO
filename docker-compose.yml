@@ -14,11 +14,17 @@ services:
       RUKO_HOST: "0.0.0.0"
       RUKO_PORT: "3000"
       RUKO_ENABLE_API_DOCS: ${RUKO_ENABLE_API_DOCS:-true}
+      RUKO_DATABASE_URL: ${RUKO_DATABASE_URL:-sqlite:////data/ruko.db}
+      RUKO_INSTALLATION_KEY_PATH: ${RUKO_INSTALLATION_KEY_PATH:-/data/ruko.key}
+      RUKO_COOKIE_SECURE: ${RUKO_COOKIE_SECURE:-false}
       # Optional future provider keys — empty by default.
       # Setting them here does NOT enable unimplemented features.
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+
+    volumes:
+      - ruko_data:/data
 
     restart: unless-stopped
 
@@ -32,3 +38,6 @@ services:
       timeout: 5s
       retries: 3
       start_period: 15s
+
+volumes:
+  ruko_data:

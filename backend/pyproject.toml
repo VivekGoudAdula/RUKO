@@ -16,7 +16,7 @@ src = ["app", "tests"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "C4", "PTH"]
-ignore = ["E501"]  # line length handled by formatter
+ignore = ["E501", "B008"]  # line length by formatter; Depends() in FastAPI route signatures
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["S101"]  # assert is expected in tests

@@ -16,6 +16,7 @@ export interface MobileMenuProps {
   onClose: () => void;
   items: NavItem[];
   returnFocusRef?: React.RefObject<HTMLButtonElement | null>;
+  onLogout?: (() => void) | undefined;
 }
 
 /**
@@ -27,6 +28,7 @@ export function MobileMenu({
   onClose,
   items,
   returnFocusRef,
+  onLogout,
 }: MobileMenuProps): ReactElement | null {
   const { t } = useTranslation('navigation');
   const closeBtnRef = useRef<HTMLButtonElement>(null);
@@ -103,8 +105,20 @@ export function MobileMenu({
           ))}
         </nav>
 
-        <div className="pt-4 border-t border-border">
+        <div className="pt-4 border-t border-border space-y-3">
           <LanguageSelector id="mobile-language-select" className="w-full" />
+          {onLogout && (
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onLogout();
+              }}
+              className="w-full min-h-[44px] rounded-md border border-border bg-surface px-3.5 py-2 text-base font-medium text-text-primary hover:bg-surface-muted"
+            >
+              {t('links.logout')}
+            </button>
+          )}
         </div>
       </div>
     </div>

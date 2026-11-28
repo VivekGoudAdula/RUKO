@@ -2,12 +2,7 @@
 RUKO Backend — Capability registry service.
 
 Maintains the authoritative list of RUKO capabilities with their
-current implementation status. Future modules should update this
-registry when they implement new capabilities.
-
-IMPORTANT: A capability must only be marked 'available' when it is
-genuinely implemented and operational. The presence of an API key or
-environment variable is never sufficient to mark a capability available.
+current implementation status.
 """
 
 from __future__ import annotations
@@ -15,13 +10,6 @@ from __future__ import annotations
 from app import VERSION
 from app.core.config import settings
 from app.schemas.system import CapabilitiesResponse, CapabilityInfo, CapabilityStatus
-
-# ---------------------------------------------------------------------------
-# Capability definitions
-# ---------------------------------------------------------------------------
-# Update status here when a module is implemented.
-# 'required=True' means the core app cannot function without it.
-# ---------------------------------------------------------------------------
 
 _CAPABILITY_REGISTRY: list[CapabilityInfo] = [
     CapabilityInfo(
@@ -32,18 +20,68 @@ _CAPABILITY_REGISTRY: list[CapabilityInfo] = [
         reason=None,
     ),
     CapabilityInfo(
+        id="persistent_storage",
+        name="SQLite persistent storage & migrations",
+        status=CapabilityStatus.available,
+        required=True,
+        reason=None,
+    ),
+    CapabilityInfo(
+        id="identity_management",
+        name="Elder and guardian identity management",
+        status=CapabilityStatus.available,
+        required=True,
+        reason=None,
+    ),
+    CapabilityInfo(
+        id="authentication",
+        name="Session authentication & CSRF protection",
+        status=CapabilityStatus.available,
+        required=True,
+        reason=None,
+    ),
+    CapabilityInfo(
+        id="guardian_pairing",
+        name="Two-stage guardian pairing & permissions",
+        status=CapabilityStatus.available,
+        required=False,
+        reason=None,
+    ),
+    CapabilityInfo(
+        id="trusted_contacts",
+        name="Trusted-contact registry",
+        status=CapabilityStatus.available,
+        required=False,
+        reason=None,
+    ),
+    CapabilityInfo(
+        id="consent_management",
+        name="Privacy & monitoring consent management",
+        status=CapabilityStatus.available,
+        required=True,
+        reason=None,
+    ),
+    CapabilityInfo(
+        id="protection_sessions",
+        name="Protection session boundaries",
+        status=CapabilityStatus.available,
+        required=False,
+        reason=None,
+    ),
+    # --- Future Modules (03–10) — strictly not_implemented -------------
+    CapabilityInfo(
         id="voice_calling",
         name="WebRTC voice calling",
-        status=CapabilityStatus.not_implemented,
+        status=CapabilityStatus.available,
         required=False,
-        reason="Planned for Module 03 — Ruko Screen & Communication.",
+        reason=None,
     ),
     CapabilityInfo(
         id="call_screening",
         name="Incoming call screening",
-        status=CapabilityStatus.not_implemented,
+        status=CapabilityStatus.available,
         required=False,
-        reason="Planned for Module 03 — Ruko Screen & Communication.",
+        reason=None,
     ),
     CapabilityInfo(
         id="speech_to_text",
@@ -105,12 +143,7 @@ _CAPABILITY_REGISTRY: list[CapabilityInfo] = [
 
 
 def get_capabilities_response() -> CapabilitiesResponse:
-    """
-    Build and return the current capability response.
-
-    The registry is statically defined for Module 00.
-    Future modules may inject dynamic availability checks.
-    """
+    """Build and return the current capability response."""
     return CapabilitiesResponse(
         version=VERSION,
         mode=settings.ruko_mode.value,

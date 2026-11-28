@@ -1,0 +1,76 @@
+{
+  "callStatus": {
+    "ringing": "রিং হচ্ছে",
+    "connecting": "অডিও সংযোগ হচ্ছে",
+    "connected": "সংযুক্ত",
+    "reconnecting": "পুনরায় সংযোগ হচ্ছে",
+    "declined": "প্রত্যাখ্যাত",
+    "cancelled": "বাতিল",
+    "missed": "মিস হয়েছে",
+    "ended": "সমাপ্ত",
+    "failed": "ব্যর্থ"
+  },
+  "screening": {
+    "familiarContact": "পরিচিত যোগাযোগ: {{name}} ({{relationship}})",
+    "unrecognizedCaller": "অপরিচিত কলার",
+    "unavailable": "কলারের তথ্য উপলব্ধ নয়"
+  },
+  "common": {
+    "wsReady": "সিগন্যালিং প্রস্তুত",
+    "wsConnecting": "সংযোগ হচ্ছে…",
+    "wsDisconnected": "সিগন্যালিং চ্যানেল পুনরায় সংযোগ হচ্ছে। অনুগ্রহ করে অপেক্ষা করুন।",
+    "autoplayTitle": "ব্রাউজার অডিও আটকে দিয়েছে",
+    "autoplayBody": "কলের অডিও শুনতে নিচে ক্লিক করুন।",
+    "enableAudio": "কল অডিও চালু করুন"
+  },
+  "controls": {
+    "mute": "মাইক মিউট করুন",
+    "unmute": "মাইক আনমিউট করুন",
+    "enableProtection": "RUKO সুরক্ষা চালু করুন",
+    "disableProtection": "RUKO সুরক্ষা বন্ধ করুন",
+    "cancelCall": "কল বাতিল করুন",
+    "endCall": "কল শেষ করুন"
+  },
+  "incoming": {
+    "eyebrow": "আগত RUKO WebRTC কল",
+    "accountLabel": "যাচাইকৃত অ্যাকাউন্ট",
+    "unverifiedPhone": "{{lastFour}} দিয়ে শেষ হওয়া নম্বর (অযাচাইকৃত ডেমো মেটাডেটা)।",
+    "screeningNoticeTitle": "স্ক্রিনিং বিজ্ঞপ্তি",
+    "screeningNoticeBody": "বিশ্বস্ত পরিচিতি মিল স্থানীয়ভাবে পরীক্ষা করা হয়। অপরিচিত কলার স্বয়ংক্রিয়ভাবে প্রতারক নয়।",
+    "consentPromptTitle": "RUKO সুরক্ষার জন্য সম্মতি প্রয়োজন",
+    "consentPromptBody": "আপনার পর্যবেক্ষণ সম্মতি বর্তমানে বন্ধ। আপনি সম্মতি দিয়ে RUKO সহ উত্তর দিতে পারেন বা সুরক্ষা ছাড়াই উত্তর দিতে পারেন।",
+    "grantConsentAndAnswer": "সম্মতি দিন ও RUKO সহ উত্তর দিন",
+    "actions": {
+      "answerWithRuko": "RUKO সহ উত্তর দিন",
+      "answerWithoutProtection": "সুরক্ষা ছাড়াই উত্তর দিন",
+      "decline": "কল প্রত্যাখ্যান করুন"
+    }
+  },
+  "caller": {
+    "title": "নিয়ন্ত্রিত কলার কনসোল",
+    "subtitle": "নিবন্ধিত RUKO অ্যাকাউন্টে প্রকৃত ব্রাউজার-টু-ব্রাউজার WebRTC অডিও কল শুরু করুন।",
+    "controlledNoticeTitle": "নিয়ন্ত্রিত কলিং পরিবেশ (মডিউল ০৩)",
+    "controlledNoticeBody": "এই কনসোলটি যাচাইকৃত RUKO অ্যাকাউন্টগুলোর মধ্যে প্রকৃত WebRTC অডিও কল শুরু করে।",
+    "formTitle": "পরীক্ষামূলক কল শুরু করুন",
+    "formDescription": "প্রাপকের সঠিক RUKO ব্যবহারকারীর নাম লিখুন।",
+    "fields": {
+      "recipientUsername": "প্রাপকের ব্যবহারকারীর নাম",
+      "recipientHint": "উদাহরণ: asha.devi (অন্য ব্রাউজার প্রোফাইলে সাইন ইন থাকতে হবে)।",
+      "phone": "ঐচ্ছিক ডেমো ফোন নম্বর (অযাচাইকৃত)",
+      "phoneHint": "শুধুমাত্র স্থানীয় স্ক্রিনিং ডেমোর জন্য (যেমন: 9876543210)।"
+    },
+    "startCall": "অডিও কল শুরু করুন"
+  },
+  "live": {
+    "title": "লাইভ কল",
+    "backLabel": "ফিরে যান",
+    "mediaStateLabel": "অডিও সংযোগ",
+    "micMuted": "মাইক মিউট করা",
+    "micActive": "মাইক সক্রিয়",
+    "protectionRequestedTitle": "সুরক্ষা অনুরোধ করা হয়েছে — ভয়েস বিশ্লেষণ এখনও উপলব্ধ নয়",
+    "protectionRequestedBody": "এই কলের জন্য অনুমোদিত সুরক্ষা সেশন প্রস্তুত রয়েছে। রিয়েল-টাইম ট্রান্সক্রিপশন মডিউল ০৪–০৫-এ শুরু হবে।",
+    "protectionOffTitle": "সাধারণ কল (সুরক্ষা বন্ধ)",
+    "protectionOffBody": "আপনি RUKO সুরক্ষা ছাড়াই উত্তর দিয়েছেন। কলের সময় যেকোনো সময় সুরক্ষা চালু বা বন্ধ করতে পারবেন।",
+    "notFound": "কলের বিবরণ উপলব্ধ নয়।"
+  }
+}

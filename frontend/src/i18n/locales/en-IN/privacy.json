@@ -1,0 +1,38 @@
+{
+  "title": "Privacy & consent",
+  "subtitle": "Every protection and sharing feature is opt-in and can be withdrawn at any time.",
+  "loading": "Loading privacy preferences…",
+  "prototypeNotice": {
+    "title": "Module 02 consent readiness",
+    "body": "Active voice monitoring and automated family alerts are scheduled for upcoming modules. Your choices here are recorded immediately and enforced before any future feature activates."
+  },
+  "controls": {
+    "title": "Explicit consent controls",
+    "description": "All switches start off by default until you turn them on."
+  },
+  "scopes": {
+    "protection_monitoring": {
+      "label": "Protection session monitoring readiness",
+      "description": "Allow RUKO to prepare protection sessions for future real-time voice analysis."
+    },
+    "guardian_risk_alerts": {
+      "label": "Guardian risk alerts",
+      "description": "Allow approved guardians with alert permission to receive future risk notifications."
+    },
+    "guardian_incident_summary": {
+      "label": "Guardian incident summaries",
+      "description": "Allow approved guardians with summary permission to view future incident summaries."
+    },
+    "incident_evidence_retention": {
+      "label": "Incident evidence retention",
+      "description": "Allow future incident logs to be retained for family review and cybercrime reporting."
+    }
+  },
+  "history": {
+    "title": "Consent history",
+    "description": "An append-only record of every consent decision on your account.",
+    "empty": "No consent changes have been recorded yet.",
+    "granted": "Granted",
+    "withdrawn": "Withdrawn"
+  }
+}

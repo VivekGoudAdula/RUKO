@@ -1,0 +1,77 @@
+{
+  "status": {
+    "pending": "Pending approval",
+    "active": "Active",
+    "rejected": "Rejected",
+    "revoked": "Disconnected"
+  },
+  "permissions": {
+    "can_view_status": {
+      "label": "View protection status",
+      "description": "See whether a protection session is prepared or active."
+    },
+    "can_receive_alerts": {
+      "label": "Receive risk alerts",
+      "description": "Receive future scam risk notifications when consent is granted."
+    },
+    "can_join_live_session": {
+      "label": "Join live session",
+      "description": "Join a protection session when invited or authorized."
+    },
+    "can_view_incident_summary": {
+      "label": "View incident summaries",
+      "description": "View future post-incident summaries when consent is granted."
+    }
+  },
+  "elder": {
+    "title": "Family & guardians",
+    "backLabel": "Protection home",
+    "invite": {
+      "title": "Create a one-time pairing code",
+      "description": "Share this 10-minute code with a trusted family member. You will still approve their request before they can see anything.",
+      "generateButton": "Generate pairing code",
+      "activeCodeLabel": "Share this pairing code",
+      "copy": "Copy code",
+      "copied": "Copied",
+      "expiresAt": "Expires at {{time}}",
+      "pendingInviteItem": "Active invite code (expires {{time}})",
+      "revoke": "Revoke"
+    },
+    "pending": {
+      "title": "Approval requests",
+      "description": "Review who redeemed your pairing code before granting access.",
+      "awaiting": "Waiting for your approval",
+      "approve": "Approve guardian",
+      "reject": "Reject"
+    },
+    "connected": {
+      "title": "Connected guardians",
+      "description": "Control exactly what each guardian can access, or disconnect immediately.",
+      "empty": "No guardians are connected yet.",
+      "disconnect": "Disconnect"
+    }
+  },
+  "guardian": {
+    "dashboardTitle": "Guardian dashboard",
+    "dashboardSubtitle": "View elders you are paired with and your granted permissions.",
+    "connectPrompt": "Have a pairing code from a family member?",
+    "connectButton": "Connect with pairing code",
+    "linkedEldersTitle": "Paired elders",
+    "linkedEldersDescription": "Links remain pending until the elder explicitly approves them.",
+    "noLinks": "You are not paired with any elder yet.",
+    "sessionsTitle": "Authorized protection sessions",
+    "sessionsDescription": "Sessions visible under your active guardian permissions.",
+    "noSessions": "No active or recent sessions are visible.",
+    "viewSession": "Open session",
+    "connectTitle": "Connect with an elder",
+    "connectSubtitle": "Enter the single-use pairing code generated on the elder's device.",
+    "pairSuccessTitle": "Request sent for approval",
+    "pairSuccessBody": "Your pairing request for {{elder}} is pending. Ask them to approve it on their Family & guardians page.",
+    "formTitle": "Enter pairing code",
+    "formDescription": "Codes expire after 10 minutes and can only be used once.",
+    "codeLabel": "Pairing code",
+    "codeHint": "Example: RUKO-XXXX-XXXX",
+    "submitCode": "Submit pairing code",
+    "backToDashboard": "Back to guardian dashboard"
+  }
+}

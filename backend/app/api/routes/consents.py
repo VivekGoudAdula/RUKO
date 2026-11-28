@@ -1,0 +1,72 @@
+"""RUKO API — Consent management routes (/api/consents/*)."""
+
+from __future__ import annotations
+
+from fastapi import APIRouter, Depends, Request, Response
+from sqlalchemy.orm import Session
+
+from app.database.models.user import User
+from app.database.session import get_db
+from app.domains.consent.schemas import (
+    ConsentHistoryResponse,
+    ConsentListResponse,
+    ConsentScope,
+    ConsentUpdateRequest,
+    EffectiveConsentItem,
+)
+from app.domains.consent.service import (
+    get_consent_history,
+    get_effective_consents,
+    set_consent,
+)
+from app.security.authorization import (
+    AuthenticatedContext,
+    get_current_user,
+    require_csrf,
+)
+
+router = APIRouter(prefix="/consents", tags=["Consent"])
+
+
+@router.get("", response_model=ConsentListResponse)
+def get_consents(
+    response: Response,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> ConsentListResponse:
+    """Return effective consent preferences for the authenticated user."""
+    response.headers["Cache-Control"] = "no-store"
+    return ConsentListResponse(consents=get_effective_consents(db, user.id))
+
+
+@router.patch("/{scope}", response_model=EffectiveConsentItem)
+def patch_consent(
+    scope: ConsentScope,
+    payload: ConsentUpdateRequest,
+    request: Request,
+    response: Response,
+    auth: AuthenticatedContext = Depends(require_csrf),
+    db: Session = Depends(get_db),
+) -> EffectiveConsentItem:
+    """Grant or revoke a specific consent scope for the authenticated user."""
+    updated = set_consent(
+        db,
+        user_id=auth.user.id,
+        scope=scope,
+        granted=payload.granted,
+        policy_version=payload.policy_version,
+        request_id=getattr(request.state, "request_id", None),
+    )
+    response.headers["Cache-Control"] = "no-store"
+    return updated
+
+
+@router.get("/history", response_model=ConsentHistoryResponse)
+def list_consent_history(
+    response: Response,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> ConsentHistoryResponse:
+    """Return auditable consent history for the authenticated user."""
+    response.headers["Cache-Control"] = "no-store"
+    return ConsentHistoryResponse(history=get_consent_history(db, user.id))

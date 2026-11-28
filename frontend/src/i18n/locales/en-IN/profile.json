@@ -1,0 +1,26 @@
+{
+  "title": "Profile & security",
+  "subtitle": "Manage your display name, preferred language, and active sessions.",
+  "savedMessage": "Your profile changes have been saved.",
+  "accountSummary": {
+    "title": "Account details",
+    "usernameLabel": "Username"
+  },
+  "roles": {
+    "elder": "Elder protection account",
+    "guardian": "Trusted guardian account"
+  },
+  "fields": {
+    "displayName": "Display name",
+    "preferredLocale": "Preferred language"
+  },
+  "security": {
+    "title": "Session security",
+    "description": "If you signed in on a shared or unfamiliar device, sign out of all devices immediately."
+  },
+  "actions": {
+    "save": "Save profile",
+    "logoutAll": "Sign out of all devices",
+    "managePrivacy": "Privacy & consent settings"
+  }
+}

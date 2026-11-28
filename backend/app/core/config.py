@@ -10,7 +10,7 @@ from __future__ import annotations
 from enum import Enum
 from typing import Annotated
 
-from pydantic import Field, field_validator
+from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -43,21 +43,19 @@ class Settings(BaseSettings):
     """
     RUKO application settings.
 
-    Every field must have a default value so the application
-    can start without any environment configuration.
+    Every field has a default value so the application can start without
+    any .env file or external provider credentials.
     """
 
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
-        # Do NOT raise an error when .env is missing.
         env_ignore_empty=True,
-        # Silence the warning about missing .env file.
         extra="ignore",
         case_sensitive=False,
     )
 
-    # --- Core -------------------------------------------------------
+    # --- Core (Module 00) -------------------------------------------
     ruko_mode: RuntimeMode = RuntimeMode.local
     ruko_host: str = "0.0.0.0"
     ruko_port: Annotated[int, Field(ge=1, le=65535)] = 3000
@@ -72,15 +70,43 @@ class Settings(BaseSettings):
         "http://localhost:3000",
     ]
 
+    # --- Database & Security (Module 02) ----------------------------
+    # Local default stores SQLite under ./data/ruko.db; Docker overrides to /data/ruko.db.
+    ruko_database_url: str = "sqlite:///./data/ruko.db"
+    ruko_database_busy_timeout_ms: Annotated[int, Field(ge=100)] = 5000
+    ruko_installation_key_path: str | None = None
+
+    # Authentication sessions & cookies
+    ruko_auth_session_ttl_hours: Annotated[int, Field(ge=1)] = 168  # 7 days
+    ruko_auth_idle_timeout_hours: Annotated[int, Field(ge=1)] = 24
+    ruko_last_seen_update_interval_seconds: Annotated[int, Field(ge=0)] = 300
+    ruko_cookie_secure: bool = False
+    ruko_session_cookie_name: str = "ruko_session"
+
+    # Argon2id password hashing parameters
+    ruko_argon2_time_cost: Annotated[int, Field(ge=1)] = 2
+    ruko_argon2_memory_cost: Annotated[int, Field(ge=1024)] = 65536
+    ruko_argon2_parallelism: Annotated[int, Field(ge=1)] = 1
+
+    # Guardian pairing
+    ruko_pairing_code_ttl_minutes: Annotated[int, Field(ge=1)] = 10
+    ruko_pairing_request_ttl_hours: Annotated[int, Field(ge=1)] = 24
+    ruko_max_pairing_attempts: Annotated[int, Field(ge=1)] = 5
+
+    # --- Communication & WebRTC (Module 03) -------------------------
+    ruko_stun_urls: list[str] = ["stun:stun.l.google.com:19302"]
+    ruko_turn_url: str | None = None
+    ruko_turn_username: str | None = None
+    ruko_turn_credential: str | None = None
+    ruko_call_ring_timeout_seconds: Annotated[int, Field(ge=5, le=180)] = 45
+    ruko_ws_max_message_bytes: Annotated[int, Field(ge=1024, le=262144)] = 65536
+
     # --- Future: speech model (Module 04) ---------------------------
-    # These fields are stored but not used in Module 00.
     ruko_stt_model: str = "base"
     ruko_stt_device: str = "cpu"
     ruko_stt_compute_type: str = "int8"
 
     # --- Future: optional AI providers (Modules 05 / 08) -----------
-    # Stored as plain str so Settings can be loaded without secrets.
-    # Using Optional[SecretStr] is intentional for future hardening.
     openai_api_key: str | None = None
     gemini_api_key: str | None = None
     sarvam_api_key: str | None = None
@@ -122,6 +148,13 @@ class Settings(BaseSettings):
             raise ValueError(f"RUKO_REQUEST_TIMEOUT_SECONDS must be positive, got: {timeout}")
         return timeout
 
+    @model_validator(mode="after")
+    def validate_production_security(self) -> Settings:
+        """Reject insecure cookie configuration in public production mode."""
+        if self.ruko_mode == RuntimeMode.production and not self.ruko_cookie_secure:
+            raise ValueError("RUKO_COOKIE_SECURE must be true when RUKO_MODE=production.")
+        return self
+
     @property
     def is_production(self) -> bool:
         """True when running in production mode."""
@@ -131,21 +164,13 @@ class Settings(BaseSettings):
     def cors_origins(self) -> list[str]:
         """Return allowed CORS origins based on mode."""
         if self.is_production:
-            # Restrict to same-origin in production.
             return []
         return self.ruko_allowed_origins
 
 
 def get_settings() -> Settings:
-    """
-    Load and return application settings.
-
-    Uses environment variables and optional .env file.
-    Missing .env is not an error.
-    """
+    """Load and return application settings."""
     return Settings()
 
 
-# Module-level singleton — constructed once at import time.
-# Tests may override this via monkeypatching or env injection.
 settings = get_settings()

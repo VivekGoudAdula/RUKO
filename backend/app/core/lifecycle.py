@@ -1,9 +1,16 @@
 """
 RUKO Backend — Application lifespan management.
 
-Handles startup and shutdown events via FastAPI's lifespan context manager.
-Heavy ML models and external service clients are intentionally excluded
-from Module 00 startup.
+Startup:
+  1. Configure structured logging.
+  2. Initialize SQLite database engine & run Alembic migrations.
+  3. Initialize or load installation secret key (failing safely if missing for existing DB).
+  4. Run lightweight startup cleanup of expired sessions/invites.
+  5. Log application identity and runtime mode.
+
+Shutdown:
+  1. Dispose database engine cleanly.
+  2. Emit shutdown log.
 """
 
 from __future__ import annotations
@@ -14,30 +21,44 @@ from contextlib import asynccontextmanager
 from app import SERVICE_NAME, VERSION
 from app.core.config import settings
 from app.core.logging import configure_logging, get_logger
+from app.database.migrations import run_startup_migrations
+from app.database.session import (
+    dispose_database_engine,
+    get_session_factory,
+    init_database_engine,
+)
+from app.maintenance.cleanup import run_startup_cleanup
+from app.security.installation_keys import init_installation_key
 from fastapi import FastAPI
+from sqlalchemy import text
+
+
+def _database_has_keyed_records(engine_session_factory: object) -> bool:
+    """Check if an existing database already holds records depending on installation key."""
+    factory = get_session_factory()
+    with factory() as db:
+        contacts_count = db.execute(text("SELECT COUNT(*) FROM trusted_contacts")).scalar_one()
+        invites_count = db.execute(text("SELECT COUNT(*) FROM pairing_invites")).scalar_one()
+        return bool(contacts_count or invites_count)
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-    """
-    Manage application startup and shutdown.
-
-    Startup:
-      1. Configure logging.
-      2. Log application identity and runtime mode.
-      3. Register core application state.
-
-    Shutdown:
-      1. Release resources (none in Module 00).
-      2. Emit shutdown log.
-    """
-    # --- Startup ---------------------------------------------------
+    """Manage application startup and shutdown."""
     configure_logging(
         level=settings.ruko_log_level.value,
         fmt=settings.ruko_log_format.value,
     )
-
     logger = get_logger(__name__)
+
+    engine = init_database_engine()
+    run_startup_migrations(engine)
+
+    has_records = _database_has_keyed_records(get_session_factory())
+    init_installation_key(fail_if_db_has_records=has_records)
+
+    with get_session_factory()() as db:
+        cleanup_stats = run_startup_cleanup(db)
 
     logger.info(
         "application_startup",
@@ -48,16 +69,17 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
             "host": settings.ruko_host,
             "port": settings.ruko_port,
             "api_docs": settings.ruko_enable_api_docs,
+            "cleanup": cleanup_stats,
         },
     )
 
-    # Store lightweight state on the app instance for use in routes.
     app.state.version = VERSION
     app.state.mode = settings.ruko_mode.value
+    app.state.database_ready = True
 
     yield
 
-    # --- Shutdown --------------------------------------------------
+    dispose_database_engine()
     logger.info(
         "application_shutdown",
         extra={"service": SERVICE_NAME, "version": VERSION},

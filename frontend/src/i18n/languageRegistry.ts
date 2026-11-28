@@ -20,6 +20,13 @@ export const TRANSLATION_NAMESPACES: readonly TranslationNamespace[] = [
   'landing',
   'system',
   'accessibility',
+  'auth',
+  'profile',
+  'family',
+  'contacts',
+  'privacy',
+  'sessions',
+  'communication',
 ] as const;
 
 export function isSupportedLocale(value: unknown): value is SupportedLocale {

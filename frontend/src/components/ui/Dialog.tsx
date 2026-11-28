@@ -1,4 +1,4 @@
-import type { ReactElement, ReactNode } from 'react';
+import { useEffect, useRef, type ReactElement, type ReactNode } from 'react';
 import * as RadixDialog from '@radix-ui/react-dialog';
 import { X } from 'lucide-react';
 import { cn } from '@/lib/cn';
@@ -27,6 +27,14 @@ export function Dialog({
   footer,
   closeLabel = 'Close dialog',
 }: DialogProps): ReactElement {
+  const returnFocusRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (open && document.activeElement instanceof HTMLElement) {
+      returnFocusRef.current = document.activeElement;
+    }
+  }, [open]);
+
   return (
     <RadixDialog.Root open={open} onOpenChange={onOpenChange}>
       <RadixDialog.Portal>
@@ -34,6 +42,12 @@ export function Dialog({
           className="fixed inset-0 z-50 bg-text-primary/40 backdrop-blur-[1px]"
         />
         <RadixDialog.Content
+          onCloseAutoFocus={(event) => {
+            if (returnFocusRef.current) {
+              event.preventDefault();
+              returnFocusRef.current.focus();
+            }
+          }}
           className={cn(
             'fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2',
             'rounded-xl border border-border bg-surface p-6 shadow-md',

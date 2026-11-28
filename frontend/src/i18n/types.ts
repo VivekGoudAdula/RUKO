@@ -5,7 +5,14 @@ export type TranslationNamespace =
   | 'navigation'
   | 'landing'
   | 'system'
-  | 'accessibility';
+  | 'accessibility'
+  | 'auth'
+  | 'profile'
+  | 'family'
+  | 'contacts'
+  | 'privacy'
+  | 'sessions'
+  | 'communication';
 
 export interface LanguageMetadata {
   locale: SupportedLocale;

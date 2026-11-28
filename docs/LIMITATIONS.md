@@ -1,6 +1,6 @@
 # RUKO — Known Limitations
 
-## Current Prototype Limitations (Module 00)
+## Current Prototype Limitations (Module 02)
 
 ### Not Implemented
 - Voice calling and WebRTC communication (Module 03).
@@ -9,34 +9,29 @@
 - Voice activity detection (Module 04).
 - Psychological coercion detection (Module 05).
 - Spoken intervention (Module 06).
-- Guardian alerts and dashboard (Module 07).
+- Automated guardian risk alerts and live monitoring (Module 07).
 - AI-assisted call handling (Module 08).
 - Incident reporting and PDF generation (Module 09).
 - Evaluation laboratory and benchmarks (Module 10).
-- User authentication and sessions (Module 02).
-- Persistent database (Module 02).
-- Localization and multilingual UI (Module 01).
 
 ### Calling Environment
 - RUKO cannot intercept arbitrary native cellular calls.
-- The prototype operates in a controlled browser WebRTC environment only.
+- Future voice protection operates in a controlled browser WebRTC environment only.
 - Native Android call screening is a future enhancement, not part of this prototype.
 
 ### Language Support
-- Multilingual transcription is not yet implemented.
-- The current UI is English-only.
-- Regional language support will be added in Modules 04 and 01.
+- Multilingual transcription is not yet implemented (Module 04).
+- 5-locale UI localization (`en-IN`, `hi-IN`, `te-IN`, `ta-IN`, `bn-IN`) is implemented for Modules 01–02.
 
-### Security
-- No user authentication in Module 00.
-- No session isolation between users in Module 00.
-- No rate limiting on API endpoints in Module 00.
+### Security & Privacy
+- Trusted-contact phone matching uses keyed HMAC-SHA256 fingerprints (`••••••3210` display). Because caller ID can be spoofed by scammers, future modules will never treat a matching number as sole proof of identity.
+- In-memory rate limiting resets on process restart (single-instance prototype).
 
 ### Deployment & Tooling
 - No public production deployment has been made.
-- No TLS termination is configured in Docker Compose.
+- No TLS termination is configured in Docker Compose (`RUKO_COOKIE_SECURE=true` is enforced when `RUKO_MODE=production`).
 - The Docker Compose file is intended for local and hackathon demonstration use.
-- `uvx pip-audit --no-deps -r backend/requirements.txt` reports 14 known vulnerabilities in `starlette==0.41.3` (transitive from `fastapi==0.115.6`, fixed in `0.47.2`–`1.3.1`). Must be remediated via compatible FastAPI/Starlette upgrade before public deployment.
+- `uvx pip-audit --no-deps -r backend/requirements.txt` reports 0 known vulnerabilities (`fastapi==0.165.0`, `starlette==1.10.0`).
 - `npm audit` reports 2 moderate runtime advisories on `react-router-dom` (fix requires breaking upgrade to v7) and 6 dev-only advisories under `vitest`/`vite`/`esbuild`/`tinypool`.
 - Regional-language UI translations (`hi-IN`, `te-IN`, `ta-IN`, `bn-IN`) require formal native-speaker review before real-world safety-critical deployment.
 - Manual screen-reader walkthroughs (NVDA/JAWS/TalkBack) have not yet been performed.

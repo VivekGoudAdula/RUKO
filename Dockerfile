@@ -37,8 +37,10 @@ WORKDIR /app
 COPY backend/requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy backend source.
+# Copy backend source and database migrations.
 COPY backend/app ./app
+COPY backend/alembic.ini ./alembic.ini
+COPY backend/alembic ./alembic
 
 # Copy compiled frontend into the static serving path.
 # FastAPI mounts this at /assets and falls back to index.html.
@@ -49,8 +51,8 @@ COPY --from=frontend-builder /build/frontend/dist ./static/dist
 RUN addgroup --system --gid 1001 ruko \
     && adduser --system --uid 1001 --ingroup ruko --no-create-home rukouser
 
-# Give the runtime user ownership of the working directory.
-RUN chown -R rukouser:ruko /app
+# Give the runtime user ownership of the working directory and persistent data volume.
+RUN mkdir -p /data && chown -R rukouser:ruko /app /data
 
 USER rukouser
 

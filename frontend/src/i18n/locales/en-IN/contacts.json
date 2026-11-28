@@ -1,0 +1,24 @@
+{
+  "title": "Trusted contacts",
+  "backLabel": "Protection home",
+  "spoofingNotice": {
+    "title": "Important safety reminder",
+    "body": "Phone numbers are stored using keyed fingerprints and masked for display. Because caller ID can be spoofed by scammers, future modules will never treat a matching number as sole proof of identity."
+  },
+  "addForm": {
+    "title": "Add a trusted contact",
+    "description": "Save people you trust so future protection workflows can help you reconnect with them.",
+    "submit": "Save trusted contact"
+  },
+  "fields": {
+    "displayName": "Contact name",
+    "relationship": "Relationship (for example: Daughter, Son, Neighbour)",
+    "phone": "Phone number",
+    "phoneHint": "Indian 10-digit mobile or E.164 format (for example: 9876543210 or +919876543210)."
+  },
+  "list": {
+    "title": "Saved trusted contacts",
+    "empty": "No trusted contacts saved yet.",
+    "remove": "Remove"
+  }
+}

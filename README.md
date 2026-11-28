@@ -12,15 +12,16 @@ India faces a serious and growing crisis of digital arrest scams, authority impe
 
 ## Current Status
 
-> **Module 01 — Design System & Application Shell**
+> **Module 02 — Sessions, Identity & Security**
 >
-> The light-theme design system, responsive navigation, accessibility preferences, and 5-language UI localization are implemented. Voice calling, speech recognition, scam detection, guardian alerts and AI call takeover remain **not yet implemented**.
+> SQLite + Alembic persistence, Argon2id passphrase authentication (`HttpOnly` cookies + CSRF/Origin protection), two-stage guardian pairing with scoped permissions, HMAC-fingerprinted/masked trusted contacts, opt-in consent ledger, and deterministic protection session lifecycle are implemented. Voice calling, speech recognition, scam detection, automated guardian alerts and AI call takeover remain **not yet implemented**.
 
 | Module | Status |
 |--------|--------|
 | 00 — Project Foundation | ✅ Implemented |
 | 01 — Design System & Application Shell | ✅ Implemented |
-| 02–11 — All other modules | 🔲 Pending |
+| 02 — Sessions, Identity & Security | ✅ Implemented |
+| 03–11 — All other modules | 🔲 Pending |
 
 ---
 

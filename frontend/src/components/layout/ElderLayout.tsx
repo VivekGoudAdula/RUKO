@@ -4,6 +4,7 @@ import { ArrowLeft, SlidersHorizontal } from 'lucide-react';
 import { RukoLogo } from '@/components/brand/RukoLogo';
 import { LanguageSelector } from '@/components/navigation/LanguageSelector';
 import { SkipLink } from '@/components/navigation/SkipLink';
+import { cn } from '@/lib/cn';
 
 export interface ElderLayoutProps {
   title: string;
@@ -11,10 +12,11 @@ export interface ElderLayoutProps {
   backTo?: string;
   backLabel?: string;
   previewMode?: boolean;
+  headerActions?: ReactNode;
 }
 
 /**
- * Simplified, high-readability layout for future elder-facing workflows.
+ * Simplified, high-readability layout for elder-facing workflows.
  * Minimizes distractions and prioritizes large controls and clear return paths.
  */
 export function ElderLayout({
@@ -23,9 +25,17 @@ export function ElderLayout({
   backTo = '/',
   backLabel = 'Return home',
   previewMode = false,
+  headerActions,
 }: ElderLayoutProps): ReactElement {
   return (
-    <div className="min-h-[420px] flex flex-col bg-background text-text-primary rounded-xl border border-border overflow-hidden">
+    <div
+      className={cn(
+        'flex flex-col bg-background text-text-primary',
+        previewMode
+          ? 'min-h-[420px] rounded-xl border border-border overflow-hidden'
+          : 'min-h-screen',
+      )}
+    >
       {!previewMode && <SkipLink targetId="elder-main-content" />}
 
       <header className="border-b border-border bg-surface px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
@@ -47,7 +57,8 @@ export function ElderLayout({
           <RukoLogo size="sm" showWordmark={false} />
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap">
+          {headerActions}
           <LanguageSelector id={previewMode ? 'elder-preview-lang' : 'elder-lang'} compact />
           {!previewMode && (
             <Link
@@ -61,15 +72,21 @@ export function ElderLayout({
         </div>
       </header>
 
-      <div
+      <main
         id={previewMode ? undefined : 'elder-main-content'}
         className="flex-1 mx-auto w-full max-w-2xl px-4 sm:px-6 py-8 space-y-6"
       >
-        <h2 className="font-display text-3xl font-bold text-text-primary leading-tight">
-          {title}
-        </h2>
+        {previewMode ? (
+          <h2 className="font-display text-3xl font-bold text-text-primary leading-tight">
+            {title}
+          </h2>
+        ) : (
+          <h1 className="font-display text-3xl font-bold text-text-primary leading-tight">
+            {title}
+          </h1>
+        )}
         {children}
-      </div>
+      </main>
     </div>
   );
 }

@@ -1,0 +1,76 @@
+{
+  "callStatus": {
+    "ringing": "घंटी बज रही है",
+    "connecting": "ऑडियो जुड़ रहा है",
+    "connected": "जुड़ा हुआ",
+    "reconnecting": "पुनः जुड़ रहा है",
+    "declined": "अस्वीकृत",
+    "cancelled": "रद्द",
+    "missed": "छूटी हुई",
+    "ended": "समाप्त",
+    "failed": "विफल"
+  },
+  "screening": {
+    "familiarContact": "परिचित संपर्क: {{name}} ({{relationship}})",
+    "unrecognizedCaller": "अपरिचित कॉलर",
+    "unavailable": "कॉलर जानकारी उपलब्ध नहीं"
+  },
+  "common": {
+    "wsReady": "सिग्नलिंग तैयार",
+    "wsConnecting": "जुड़ रहा है…",
+    "wsDisconnected": "सिग्नलिंग चैनल पुनः जुड़ रहा है। कृपया प्रतीक्षा करें।",
+    "autoplayTitle": "ब्राउज़र ने ऑडियो रोका है",
+    "autoplayBody": "कॉल का ऑडियो सुनने के लिए नीचे क्लिक करें।",
+    "enableAudio": "कॉल ऑडियो चालू करें"
+  },
+  "controls": {
+    "mute": "माइक म्यूट करें",
+    "unmute": "माइक अनम्यूट करें",
+    "enableProtection": "RUKO सुरक्षा चालू करें",
+    "disableProtection": "RUKO सुरक्षा बंद करें",
+    "cancelCall": "कॉल रद्द करें",
+    "endCall": "कॉल समाप्त करें"
+  },
+  "incoming": {
+    "eyebrow": "आने वाली RUKO WebRTC कॉल",
+    "accountLabel": "सत्यापित खाता",
+    "unverifiedPhone": "{{lastFour}} पर समाप्त होने वाला नंबर (असत्यापित डेमो मेटाडेटा)।",
+    "screeningNoticeTitle": "स्क्रीनिंग सूचना",
+    "screeningNoticeBody": "विश्वसनीय संपर्क मिलान स्थानीय स्तर पर होता है। अपरिचित कॉलर स्वतः धोखेबाज नहीं है।",
+    "consentPromptTitle": "RUKO सुरक्षा के लिए सहमति आवश्यक है",
+    "consentPromptBody": "आपकी मॉनिटरिंग सहमति अभी बंद है। आप सहमति देकर RUKO के साथ उत्तर दे सकते हैं, बिना सुरक्षा के उत्तर दे सकते हैं या कॉल अस्वीकार कर सकते हैं।",
+    "grantConsentAndAnswer": "सहमति दें और RUKO के साथ उत्तर दें",
+    "actions": {
+      "answerWithRuko": "RUKO के साथ उत्तर दें",
+      "answerWithoutProtection": "बिना सुरक्षा के उत्तर दें",
+      "decline": "कॉल अस्वीकार करें"
+    }
+  },
+  "caller": {
+    "title": "नियंत्रित कॉलर कंसोल",
+    "subtitle": "पंजीकृत RUKO खाते पर वास्तविक ब्राउज़र-से-ब्राउज़र WebRTC ऑडियो कॉल करें।",
+    "controlledNoticeTitle": "नियंत्रित कॉलिंग वातावरण (मॉड्यूल 03)",
+    "controlledNoticeBody": "यह कंसोल सत्यापित RUKO खातों के बीच वास्तविक WebRTC ऑडियो कॉल शुरू करता है।",
+    "formTitle": "परीक्षण कॉल शुरू करें",
+    "formDescription": "प्राप्तकर्ता का सटीक RUKO उपयोगकर्ता नाम दर्ज करें।",
+    "fields": {
+      "recipientUsername": "प्राप्तकर्ता उपयोगकर्ता नाम",
+      "recipientHint": "उदाहरण: asha.devi (दूसरे ब्राउज़र प्रोफ़ाइल में साइन इन होना चाहिए)।",
+      "phone": "वैकल्पिक डेमो फ़ोन नंबर (असत्यापित)",
+      "phoneHint": "केवल स्थानीय विश्वसनीय-संपर्क स्क्रीनिंग डेमो के लिए (जैसे 9876543210)।"
+    },
+    "startCall": "ऑडियो कॉल शुरू करें"
+  },
+  "live": {
+    "title": "लाइव कॉल",
+    "backLabel": "वापस",
+    "mediaStateLabel": "ऑडियो कनेक्शन",
+    "micMuted": "माइक म्यूट है",
+    "micActive": "माइक सक्रिय है",
+    "protectionRequestedTitle": "सुरक्षा अनुरोधित — वॉयस विश्लेषण अभी उपलब्ध नहीं है",
+    "protectionRequestedBody": "इस कॉल के लिए अधिकृत सुरक्षा सत्र तैयार है। रीयल-टाइम ट्रांसक्रिप्शन मॉड्यूल 04–05 में शुरू होगा।",
+    "protectionOffTitle": "सामान्य कॉल (सुरक्षा बंद)",
+    "protectionOffBody": "आपने बिना RUKO सुरक्षा के उत्तर दिया। आप कॉल के दौरान कभी भी सुरक्षा चालू या बंद कर सकते हैं।",
+    "notFound": "कॉल विवरण उपलब्ध नहीं है।"
+  }
+}

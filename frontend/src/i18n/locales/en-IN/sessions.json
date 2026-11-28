@@ -1,0 +1,64 @@
+{
+  "status": {
+    "created": "Created",
+    "ready": "Ready",
+    "ended": "Ended",
+    "cancelled": "Cancelled"
+  },
+  "elderHome": {
+    "title": "Welcome, {{name}}",
+    "backToPublic": "Public home",
+    "logout": "Sign out",
+    "honestNoticeTitle": "Module 02 — Identity & Session Foundation",
+    "honestNoticeBody": "You can prepare protection sessions, manage family approvals, save trusted contacts, and set privacy consent. Live audio streaming and scam detection begin in Modules 03–05.",
+    "sessionCardTitle": "Protection session",
+    "sessionCardDescription": "Create a verified session record before future voice protection starts.",
+    "monitoringConsentLabel": "Monitoring consent",
+    "consentGranted": "Granted",
+    "consentNotGranted": "Off (opt-in)",
+    "manageConsentLink": "Manage in Privacy",
+    "createSessionButton": "Prepare protection session",
+    "tiles": {
+      "family": {
+        "title": "Family & guardians",
+        "description": "Create pairing codes and approve or disconnect guardians."
+      },
+      "contacts": {
+        "title": "Trusted contacts",
+        "description": "Save and manage trusted family phone numbers safely."
+      },
+      "privacy": {
+        "title": "Privacy & consent",
+        "description": "Control opt-in permissions and view consent history."
+      },
+      "profile": {
+        "title": "Profile & security",
+        "description": "Update your name, language, or sign out everywhere."
+      }
+    },
+    "recentSessionsTitle": "Recent protection sessions",
+    "noSessions": "No protection sessions created yet.",
+    "openSession": "Open"
+  },
+  "detail": {
+    "title": "Protection session",
+    "backLabel": "Back",
+    "futureAudioTitle": "Audio & call streaming start in Module 03",
+    "futureAudioBody": "This page manages verified session state and authorized participants without simulating audio capture.",
+    "loading": "Loading session details…",
+    "summaryTitle": "Session status",
+    "ownerLabel": "Protected user",
+    "monitoringRequestedYes": "Monitoring readiness requested (consent verified).",
+    "monitoringRequestedNo": "Session prepared without monitoring readiness requested.",
+    "actions": {
+      "markReady": "Mark session ready",
+      "end": "End session",
+      "cancel": "Cancel session",
+      "join": "Join session",
+      "leave": "Leave session"
+    },
+    "participantsTitle": "Authorized participants",
+    "participantActive": "Active",
+    "participantLeft": "Left"
+  }
+}
