@@ -231,9 +231,8 @@ def _ensure_protection_session_for_call(
     )
     mark_session_ready(
         db,
+        elder=recipient,
         session_id=created.id,
-        actor=recipient,
-        request_id=request_id,
     )
     return created.id
 

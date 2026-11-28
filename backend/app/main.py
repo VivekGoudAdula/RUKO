@@ -28,6 +28,7 @@ from pydantic import ValidationError
 from app import VERSION
 from app.api.router import api_router
 from app.communication.websocket_routes import ws_router
+from app.voice.websocket_routes import voice_ws_router
 from app.core.config import settings
 from app.core.exceptions import ErrorCode, RukoError
 from app.core.lifecycle import lifespan
@@ -86,6 +87,7 @@ def create_app() -> FastAPI:
     # --- API routes & WebSocket signaling --------------------------
     app.include_router(api_router)
     app.include_router(ws_router)
+    app.include_router(voice_ws_router)
 
     # --- Exception handlers ----------------------------------------
     @app.exception_handler(RukoError)

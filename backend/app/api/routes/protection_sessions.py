@@ -131,6 +131,11 @@ def end_session(
         session_id=session_id,
         request_id=getattr(request.state, "request_id", None),
     )
+    from app.interrupt.engine import interrupt_engine
+    from app.sense.engine import sense_engine
+
+    sense_engine.clear_session_state(session_id)
+    interrupt_engine.clear_session(session_id)
     response.headers["Cache-Control"] = "no-store"
     return updated
 
@@ -151,5 +156,10 @@ def cancel_session(
         session_id=session_id,
         request_id=getattr(request.state, "request_id", None),
     )
+    from app.interrupt.engine import interrupt_engine
+    from app.sense.engine import sense_engine
+
+    sense_engine.clear_session_state(session_id)
+    interrupt_engine.clear_session(session_id)
     response.headers["Cache-Control"] = "no-store"
     return updated

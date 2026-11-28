@@ -6,21 +6,25 @@
     "revoked": "डिस्कनेक्ट"
   },
   "permissions": {
-    "can_view_status": {
-      "label": "सुरक्षा स्थिति देखें",
-      "description": "देखें कि सुरक्षा सत्र तैयार या सक्रिय है या नहीं।"
-    },
-    "can_receive_alerts": {
+    "receive_risk_alerts": {
       "label": "जोखिम अलर्ट प्राप्त करें",
       "description": "सहमति मिलने पर भविष्य की घोटाला जोखिम सूचनाएं प्राप्त करें।"
     },
-    "can_join_live_session": {
-      "label": "लाइव सत्र में शामिल हों",
-      "description": "आमंत्रित या अधिकृत होने पर सुरक्षा सत्र में शामिल हों।"
+    "view_session_status": {
+      "label": "सुरक्षा स्थिति देखें",
+      "description": "देखें कि सुरक्षा सत्र तैयार या सक्रिय है या नहीं।"
     },
-    "can_view_incident_summary": {
+    "view_incident_summary": {
       "label": "घटना सारांश देखें",
       "description": "सहमति मिलने पर भविष्य के घटना सारांश देखें।"
+    },
+    "acknowledge_alerts": {
+      "label": "अलर्ट की पुष्टि करें",
+      "description": "जुड़े अभिभावकों को भेजे गए जोखिम अलर्ट की पुष्टि करें।"
+    },
+    "request_safety_check": {
+      "label": "सुरक्षा जांच का अनुरोध करें",
+      "description": "परिवार की ओर से सुरक्षा जांच अनुरोध भेजें।"
     }
   },
   "elder": {

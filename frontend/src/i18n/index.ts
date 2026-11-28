@@ -20,6 +20,9 @@ import enContacts from './locales/en-IN/contacts.json';
 import enPrivacy from './locales/en-IN/privacy.json';
 import enSessions from './locales/en-IN/sessions.json';
 import enCommunication from './locales/en-IN/communication.json';
+import enVoice from './locales/en-IN/voice.json';
+import enSense from './locales/en-IN/sense.json';
+import enInterrupt from './locales/en-IN/interrupt.json';
 
 import hiCommon from './locales/hi-IN/common.json';
 import hiNavigation from './locales/hi-IN/navigation.json';
@@ -33,6 +36,9 @@ import hiContacts from './locales/hi-IN/contacts.json';
 import hiPrivacy from './locales/hi-IN/privacy.json';
 import hiSessions from './locales/hi-IN/sessions.json';
 import hiCommunication from './locales/hi-IN/communication.json';
+import hiVoice from './locales/hi-IN/voice.json';
+import hiSense from './locales/hi-IN/sense.json';
+import hiInterrupt from './locales/hi-IN/interrupt.json';
 
 import teCommon from './locales/te-IN/common.json';
 import teNavigation from './locales/te-IN/navigation.json';
@@ -46,6 +52,9 @@ import teContacts from './locales/te-IN/contacts.json';
 import tePrivacy from './locales/te-IN/privacy.json';
 import teSessions from './locales/te-IN/sessions.json';
 import teCommunication from './locales/te-IN/communication.json';
+import teVoice from './locales/te-IN/voice.json';
+import teSense from './locales/te-IN/sense.json';
+import teInterrupt from './locales/te-IN/interrupt.json';
 
 import taCommon from './locales/ta-IN/common.json';
 import taNavigation from './locales/ta-IN/navigation.json';
@@ -59,6 +68,9 @@ import taContacts from './locales/ta-IN/contacts.json';
 import taPrivacy from './locales/ta-IN/privacy.json';
 import taSessions from './locales/ta-IN/sessions.json';
 import taCommunication from './locales/ta-IN/communication.json';
+import taVoice from './locales/ta-IN/voice.json';
+import taSense from './locales/ta-IN/sense.json';
+import taInterrupt from './locales/ta-IN/interrupt.json';
 
 import bnCommon from './locales/bn-IN/common.json';
 import bnNavigation from './locales/bn-IN/navigation.json';
@@ -72,6 +84,9 @@ import bnContacts from './locales/bn-IN/contacts.json';
 import bnPrivacy from './locales/bn-IN/privacy.json';
 import bnSessions from './locales/bn-IN/sessions.json';
 import bnCommunication from './locales/bn-IN/communication.json';
+import bnVoice from './locales/bn-IN/voice.json';
+import bnSense from './locales/bn-IN/sense.json';
+import bnInterrupt from './locales/bn-IN/interrupt.json';
 
 export const resources = {
   'en-IN': {
@@ -87,6 +102,9 @@ export const resources = {
     privacy: enPrivacy,
     sessions: enSessions,
     communication: enCommunication,
+    voice: enVoice,
+    sense: enSense,
+    interrupt: enInterrupt,
   },
   'hi-IN': {
     common: hiCommon,
@@ -101,6 +119,9 @@ export const resources = {
     privacy: hiPrivacy,
     sessions: hiSessions,
     communication: hiCommunication,
+    voice: hiVoice,
+    sense: hiSense,
+    interrupt: hiInterrupt,
   },
   'te-IN': {
     common: teCommon,
@@ -115,6 +136,9 @@ export const resources = {
     privacy: tePrivacy,
     sessions: teSessions,
     communication: teCommunication,
+    voice: teVoice,
+    sense: teSense,
+    interrupt: teInterrupt,
   },
   'ta-IN': {
     common: taCommon,
@@ -129,6 +153,9 @@ export const resources = {
     privacy: taPrivacy,
     sessions: taSessions,
     communication: taCommunication,
+    voice: taVoice,
+    sense: taSense,
+    interrupt: taInterrupt,
   },
   'bn-IN': {
     common: bnCommon,
@@ -143,6 +170,9 @@ export const resources = {
     privacy: bnPrivacy,
     sessions: bnSessions,
     communication: bnCommunication,
+    voice: bnVoice,
+    sense: bnSense,
+    interrupt: bnInterrupt,
   },
 } as const;
 

@@ -134,6 +134,12 @@ export function ElderProtectHomePage(): ReactElement {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <LargeActionTile
+          heading={t('elderHome.tiles.speakerphone.title')}
+          description={t('elderHome.tiles.speakerphone.description')}
+          icon={<PhoneCall className="w-6 h-6" />}
+          to="/protect/listen"
+        />
+        <LargeActionTile
           heading={t('elderHome.tiles.family.title')}
           description={t('elderHome.tiles.family.description')}
           icon={<Users className="w-6 h-6" />}

@@ -8,6 +8,12 @@ import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/Card';
 import { useAuth } from '@/features/auth/context/AuthContext';
+import { InterventionPanel } from '@/features/interrupt/components/InterventionPanel';
+import { useIntervention } from '@/features/interrupt/hooks/useIntervention';
+import { LiveRiskPanel } from '@/features/sense/components/LiveRiskPanel';
+import { SpeechLanguageSelect } from '@/features/voice/components/SpeechLanguageSelect';
+import { TranscriptPanel } from '@/features/voice/components/TranscriptPanel';
+import { useVoiceMonitor } from '@/features/voice/hooks/useVoiceMonitor';
 import { getCall } from '../api/callsApi';
 import { useCall } from '../context/CallContext';
 import type { CallRecord } from '../types/call';
@@ -28,6 +34,7 @@ export function LiveCallPage(): ReactElement {
   const {
     activeCall,
     mediaConnectionState,
+    remoteStream,
     muted,
     durationSeconds,
     error,
@@ -39,8 +46,38 @@ export function LiveCallPage(): ReactElement {
     retryAudioPlayback,
   } = useCall();
 
-  const [fetchedCall, setFetchedCall] = useState<CallRecord | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const interventionHandlerRef = useRef<((type: string, payload: Record<string, unknown>) => void) | null>(null);
+
+  const {
+    state: voiceState,
+    segments,
+    riskAssessment,
+    senseStatus,
+    backpressureCount,
+    error: voiceError,
+    language: speechLanguage,
+    setLanguage: setSpeechLanguage,
+    startMonitoring,
+    stopMonitoring,
+    clearSegments,
+    sendClientEvent,
+  } = useVoiceMonitor('auto', (evType, payload) => {
+    interventionHandlerRef.current?.(evType, payload);
+  });
+
+  const intervention = useIntervention({
+    sendClientEvent,
+    onPlaybackActiveChange: (active) => {
+      if (audioRef.current) {
+        audioRef.current.volume = active ? 0.2 : 1.0;
+      }
+    },
+    initialLocale: user?.preferred_locale ?? 'en-IN',
+  });
+  interventionHandlerRef.current = intervention.handleServerInterventionEvent;
+
+  const [fetchedCall, setFetchedCall] = useState<CallRecord | null>(null);
 
   useEffect(() => {
     attachRemoteAudioElement(audioRef.current);
@@ -65,13 +102,48 @@ export function LiveCallPage(): ReactElement {
   );
   const backTo = user?.role === 'guardian' ? '/guardian' : '/protect';
 
+  useEffect(() => {
+    const shouldMonitor = Boolean(
+      isRecipient &&
+        isActive &&
+        call?.protection_requested &&
+        call.protection_session_id &&
+        remoteStream &&
+        mediaConnectionState === 'connected',
+    );
+    if (shouldMonitor && call?.protection_session_id && remoteStream) {
+      void startMonitoring({
+        protectionSessionId: call.protection_session_id,
+        source: 'webrtc_remote',
+        callId: call.id,
+        stream: remoteStream,
+      });
+    } else {
+      stopMonitoring();
+      if (!call?.protection_requested) {
+        clearSegments();
+      }
+    }
+  }, [
+    isRecipient,
+    isActive,
+    call?.id,
+    call?.protection_requested,
+    call?.protection_session_id,
+    remoteStream,
+    mediaConnectionState,
+    startMonitoring,
+    stopMonitoring,
+    clearSegments,
+  ]);
+
   return (
     <ElderLayout title={t('live.title')} backTo={backTo} backLabel={t('live.backLabel')}>
       <audio ref={audioRef} autoPlay playsInline className="sr-only" />
 
-      {error && (
+      {(error || voiceError) && (
         <Alert variant="danger" role="alert">
-          {error}
+          {error ?? voiceError}
         </Alert>
       )}
 
@@ -193,6 +265,42 @@ export function LiveCallPage(): ReactElement {
               )}
             </CardContent>
           </Card>
+
+          {isRecipient && call.protection_requested && (
+            <div className="space-y-4">
+              <SpeechLanguageSelect
+                id="live-call-speech-language"
+                value={speechLanguage}
+                onChange={setSpeechLanguage}
+              />
+              <InterventionPanel
+                intervention={intervention.activeIntervention}
+                playbackStatus={intervention.playbackStatus}
+                acknowledged={intervention.acknowledged}
+                supportRecommended={intervention.supportRecommended}
+                spokenEnabled={intervention.spokenEnabled}
+                volume={intervention.volume}
+                warningLocale={intervention.warningLocale}
+                onEnableAudio={() => {
+                  void intervention.enableSpokenAudio();
+                }}
+                onAcknowledge={intervention.acknowledgeWarning}
+                onRepeat={intervention.repeatWarning}
+                onStopWarning={() => {
+                  intervention.stopPlayback(true);
+                }}
+                onToggleSpoken={intervention.toggleSpoken}
+                onVolumeChange={intervention.setVolume}
+                onLocaleChange={intervention.setWarningLocale}
+              />
+              <LiveRiskPanel assessment={riskAssessment} senseStatus={senseStatus} />
+              <TranscriptPanel
+                state={voiceState}
+                segments={segments}
+                backpressureCount={backpressureCount}
+              />
+            </div>
+          )}
         </>
       ) : (
         <Card>

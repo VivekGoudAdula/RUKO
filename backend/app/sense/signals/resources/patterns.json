@@ -1,0 +1,240 @@
+{
+  "signals": {
+    "authority_claim": {
+      "strong": [
+        "calling from cbi", "cbi officer", "rbi officer", "cyber crime department",
+        "crime branch officer", "police headquarters", "enforcement directorate",
+        "income tax officer", "trai officer", "narcotics bureau", "supreme court order",
+        "सीबीआई अधिकारी", "पुलिस विभाग", "साइबर क्राइम", "आरबीआई से बोल",
+        "సిబిఐ అధికారి", "పోలీస్ డిపార్ట్మెంట్", "సైబర్ క్రైమ్",
+        "சிபிஐ அதிகாரி", "காவல்துறை அதிகாரி", "சைபர் கிரைம்",
+        "সিবিআই অফিসার", "পুলিশ ডিপার্টমেন্ট", "সাইবার ক্রাইম",
+        "cbi se bol raha", "police station se", "cyber cell se"
+      ],
+      "moderate": [
+        "police", "cbi", "rbi", "customs", "court", "magistrate", "inspector",
+        "bank manager", "fraud department", "kyc department", "government officer",
+        "पुलिस", "थाना", "अधिकारी", "बैंक मैनेजर", "अदालत",
+        "పోలీస్", "అధికారి", "బ్యాంక్ మేనేజర్", "కోర్టు",
+        "போலீஸ்", "அதிகாரி", "வங்கி மேலாளர்", "நீதிமன்றம்",
+        "পুলিশ", "অফিসার", "ব্যাংক ম্যানেজার", "আদালত"
+      ]
+    },
+    "arrest_threat": {
+      "strong": [
+        "digital arrest", "under digital arrest", "arrest warrant", "warrant issued",
+        "non bailable warrant", "put you in jail", "police will arrest",
+        "you are under investigation", "case registered against you", "money laundering case",
+        "डिजिटल अरेस्ट", "गिरफ्तारी वारंट", "जेल जाना पड़ेगा", "केस दर्ज", "गिरफ्तार कर",
+        "డిజిటల్ అరెస్ట్", "అరెస్ట్ వారెంట్", "జైలుకు", "కేసు నమోదైంది",
+        "டிஜிட்டல் அரெஸ்ட்", "கைது வாரண்ட்", "சிறையில்", "வழக்கு பதிவு",
+        "ডিজিটাল অ্যারেস্ট", "গ্রেপ্তারি পরোয়ানা", "জেলে যেতে হবে", "মামলা দায়ের",
+        "digital arrest ho jayega", "jail bhej denge", "arrest ho jaoge"
+      ],
+      "moderate": [
+        "arrest", "warrant", "jail", "fir", "legal action", "prosecution", "summons",
+        "गिरफ्तार", "वारंट", "जेल", "कानूनी कार्रवाई",
+        "అరెస్ట్", "వారెంట్", "జైలు", "చట్టపరమైన చర్య",
+        "கைது", "வாரண்ட்", "சிறை", "சட்ட நடவடிக்கை",
+        "গ্রেপ্তার", "ওয়ারেন্ট", "জেল", "আইনি ব্যবস্থা"
+      ]
+    },
+    "secrecy": {
+      "strong": [
+        "do not tell anyone", "don't tell anyone", "do not tell your family",
+        "don't tell your family", "keep this confidential", "keep this secret",
+        "do not inform your children", "do not inform your son", "do not inform your daughter",
+        "nobody should know", "national security matter",
+        "किसी को मत बताना", "परिवार को मत बताना", "घर में किसी को नहीं", "गोपनीय रखना",
+        "ఎవరికీ చెప్పకండి", "కుటుంబానికి చెప్పొద్దు", "రహస్యంగా ఉంచండి",
+        "யாரிடமும் சொல்லாதீர்கள்", "குடும்பத்தினரிடம் சொல்ல வேண்டாம்", "ரகசியமாக",
+        "কাউকে বলবেন না", "পরিবারকে জানাবেন না", "গোপন রাখুন",
+        "kisi ko mat batana", "ghar mein mat batana", "family ko mat bolna"
+      ],
+      "moderate": [
+        "secret", "confidential", "private investigation", "don't mention",
+        "गोपनीय", "गुप्त", "రహస్యం", "ரகசியம்", "গোপন"
+      ]
+    },
+    "urgency": {
+      "strong": [
+        "immediately", "right now", "within 10 minutes", "within 15 minutes",
+        "within 30 minutes", "within one hour", "before your account is blocked",
+        "last warning", "urgent action required", "no time left",
+        "तुरंत", "अभी के अभी", "दस मिनट में", "फौरन", "आखिरी चेतावनी",
+        "వెంటనే", "ఇప్పుడే", "పది నిమిషాల్లో", "చివరి హెచ్చరిక",
+        "உடனடியாக", "இப்போதே", "பத்து நிமிடத்தில்", "கடைசி எச்சரிக்கை",
+        "এখুনি", "অবিলম্বে", "দশ মিনিটের মধ্যে", "শেষ সতর্কবার্তা",
+        "turant", "abhi ke abhi", "jaldi karo"
+      ],
+      "moderate": [
+        "urgent", "hurry", "asap", "quickly", "today itself", "deadline",
+        "जल्दी", "आवश्यक", "తొందరగా", "అత్యవసరం", "அவசரம்", "விரைவாக", "তাড়াতাড়ি", "জরুরি"
+      ]
+    },
+    "money_demand": {
+      "strong": [
+        "transfer money", "send money", "pay fine", "pay penalty", "security deposit",
+        "verification deposit", "move funds to safe account", "rupees transfer",
+        "pay via upi", "send via upi", "rtgs", "neft transfer", "bail amount",
+        "पैसे ट्रांसफर", "पैसे भेजो", "जुर्माना भरो", "सुरक्षित खाते में", "यूपीआई से भेजो",
+        "డబ్బులు పంపండి", "ట్రాన్స్‌ఫర్ చేయండి", "జరిమానా కట్టండి",
+        "பணம் அனுப்புங்கள்", "அபராதம் செலுத்துங்கள்", "பாதுகாப்பான கணக்கிற்கு",
+        "টাকা পাঠান", "টাকা ট্রান্সফার করুন", "জরিমানা দিন",
+        "paise transfer karo", "paise bhejo", "fine bharo"
+      ],
+      "moderate": [
+        "transfer", "deposit", "payment", "upi", "pay now", "fine", "fee",
+        "ट्रांसफर", "भुगतान", "जमा", "డబ్బు", "చెల్లింపు", "பணம்", "கட்டணம்", "টাকা", "পেমেন্ট"
+      ]
+    },
+    "stay_on_line": {
+      "strong": [
+        "do not hang up", "don't hang up", "do not disconnect", "don't disconnect",
+        "stay on the call", "stay on the line", "do not cut the call",
+        "keep the video on", "remain on skype", "remain on whatsapp video",
+        "फोन मत काटना", "कॉल मत काटना", "लाइन पर बने रहें", "कॉल चालू रखें",
+        "ఫోన్ కట్ చేయకండి", "లైన్‌లో ఉండండి", "కాల్ కట్ చేయొద్దు",
+        "போனை கட் பண்ணாதீங்க", "லைனில் இருங்கள்", "அழைப்பை துண்டிக்காதீர்கள்",
+        "ফোন কাটবেন না", "লাইনে থাকুন", "কল ডিসকানেক্ট করবেন না",
+        "phone mat katna", "call mat katna", "line pe raho"
+      ],
+      "moderate": [
+        "stay on line", "keep calling", "don't end call", "video on",
+        "লাইন", "லைன்", "లైన్", "लाइन"
+      ]
+    },
+    "isolation": {
+      "strong": [
+        "lock your door", "go to a separate room", "sit alone", "do not talk to anyone",
+        "do not call your family", "do not call your son", "do not call your daughter",
+        "switch off other phones", "stay away from everyone",
+        "कमरे में अकेले जाओ", "दरवाजा बंद कर लो", "किसी से बात मत करो",
+        "గదిలోకి వెళ్లి తలుపు వేసుకోండి", "ఎవరితోనూ మాట్లాడకండి", "ఒంటరిగా ఉండండి",
+        "தனி அறைக்கு செல்லுங்கள்", "யாரிடமும் பேசாதீர்கள்", "கதவைப் பூட்டுங்கள்",
+        "আলাদা ঘরে যান", "দরজা বন্ধ করুন", "কারো সাথে কথা বলবেন না",
+        "akela baitho", "darwaza band karo", "kisi se baat mat karo"
+      ],
+      "moderate": [
+        "alone", "separate room", "nobody around", "disconnect family",
+        "अकेले", "ఒంటరిగా", "தனியாக", "একা"
+      ]
+    },
+    "credential_request": {
+      "strong": [
+        "tell me your otp", "share your otp", "give me the otp", "read the otp",
+        "enter your pin", "share your pin", "upi pin", "atm pin", "cvv",
+        "bank password", "netbanking password", "aadhaar otp", "send the code",
+        "ओटीपी बताओ", "ओटीपी शेयर करो", "पिन नंबर बताओ", "पासवर्ड बताओ",
+        "ఓటీపీ చెప్పండి", "పిన్ నంబర్ చెప్పండి", "పాస్‌వర్డ్ చెప్పండి",
+        "ஓடிபி சொல்லுங்கள்", "பின் நம்பர் சொல்லுங்கள்", "பாஸ்வேர்ட்",
+        "ওটিপি বলুন", "পিন নম্বর দিন", "পাসওয়ার্ড বলুন",
+        "otp batao", "otp bolo", "pin batao", "otp share karo"
+      ],
+      "moderate": [
+        "otp", "upi pin", "cvv", "password", "pin number", "verification code",
+        "ओटीपी", "पिन", "पासवर्ड", "ఓటీపీ", "పిన్", "ஓடிபி", "பின்", "ওটিপি", "পিন"
+      ]
+    },
+    "remote_access_request": {
+      "strong": [
+        "install anydesk", "download anydesk", "install teamviewer", "download quicksupport",
+        "rustdesk", "screen share", "share your screen", "give remote access",
+        "install apk", "download this app", "nine digit code",
+        "एनीडेस्क डाउनलोड", "स्क्रीन शेयर करो", "ऐप डाउनलोड करो",
+        "ఎనీడెస్క్ డౌన్‌లోడ్", "స్క్రీన్ షేర్ చేయండి",
+        "எனிடெஸ்க் பதிவிறக்கம்", "ஸ்கிரீன் ஷேர் செய்யுங்கள்",
+        "এনিডেস্ক ডাউনলোড", "স্ক্রিন শেয়ার করুন",
+        "anydesk install karo", "screen share karo"
+      ],
+      "moderate": [
+        "anydesk", "teamviewer", "quicksupport", "remote access", "screen sharing",
+        "स्क्रीन शेयर", "ஸ்கிரீன் ஷேர்", "స్క్రీన్ షేర్", "স্ক্রিন শেয়ার"
+      ]
+    },
+    "verification_blocking": {
+      "strong": [
+        "do not call the bank", "don't call the bank", "do not visit the branch",
+        "do not verify", "do not call 1930", "do not go to police station",
+        "branch cannot help", "bank staff is involved", "if you verify you will be arrested",
+        "बैंक में फोन मत करो", "ब्रांच मत जाना", "जांच मत करवाओ",
+        "బ్యాంక్‌కు ఫోన్ చేయకండి", "బ్రాంచ్‌కు వెళ్లకండి",
+        "வங்கிக்கு போன் பண்ணாதீங்க", "கிளைக்கு போகாதீங்க",
+        "ব্যাংকে ফোন করবেন না", "ব্রাঞ্চে যাবেন না",
+        "bank mat jao", "verify mat karo", "branch ko mat pucho"
+      ],
+      "moderate": [
+        "do not verify", "no need to check", "don't ask anyone",
+        "पूछने की जरूरत नहीं", "చెక్ చేయాల్సిన అవసరం లేదు"
+      ]
+    },
+    "emotional_manipulation": {
+      "strong": [
+        "your son is in trouble", "your daughter is arrested", "met with an accident",
+        "in the hospital", "save your family", "think about your family reputation",
+        "you will lose everything", "don't you care about your child",
+        "बेटे का एक्सीडेंट", "बेटी पुलिस के पास", "इज्जत चली जाएगी", "बचाना है तो",
+        "మీ అబ్బాయికి యాక్సిడెంట్", "కూతురు అరెస్ట్", "కుటుంబ పరువు",
+        "உங்கள் மகனுக்கு விபத்து", "மகள் கைது", "குடும்ப மானம்",
+        "আপনার ছেলের অ্যাক্সিডেন্ট", "মেয়ে গ্রেপ্তার", "পরিবারের সম্মান",
+        "bete ka accident", "beti mushkil mein"
+      ],
+      "moderate": [
+        "accident", "hospital", "emergency", "reputation", "scared", "cry", "shame",
+        "इमरजेंसी", "अस्पताल", "एक्सीडेंट", "ఆసుపత్రి", "ప్రమాదం", "அவசரம்", "மருத்துவமனை", "হাসপাতাল", "দুর্ঘটনা"
+      ]
+    },
+    "impersonation_claim": {
+      "strong": [
+        "i am your grandson", "i am your nephew", "calling from your bank",
+        "speaking from rbi", "speaking from cbi", "i am inspector", "i am sub inspector",
+        "fedex custom", "dhl custom", "courier with drugs", "trai disconnection",
+        "मैं आपका भतीजा", "मैं इंस्पेक्टर बोल", "बैंक से बोल रहा",
+        "నేను మీ మనవడిని", "బ్యాంక్ నుండి మాట్లాడుతున్నాను", "ఇన్‌స్పెక్టర్ మాట్లాడుతున్నాను",
+        "நான் உங்கள் பேரன்", "வங்கியில் இருந்து பேசுகிறேன்", "இன்ஸ்பெக்டர் பேசுகிறேன்",
+        "আমি আপনার নাতি", "ব্যাংক থেকে বলছি", "ইন্সপেক্টর বলছি",
+        "main bank se bol raha", "main inspector bol raha"
+      ],
+      "moderate": [
+        "customs parcel", "sim card block", "kyc expired", "account suspended",
+        "पार्सल", "केवाईसी बंद", "సిమ్ బ్లాక్", "சிம் பிளாக்", "সিম ব্লক"
+      ]
+    }
+  },
+  "context_cues": {
+    "safety_advice": [
+      "never share your otp", "never share otp", "do not share otp", "don't share your otp",
+      "bank never asks for otp", "police never ask for money", "no such thing as digital arrest",
+      "banks never ask for pin", "never give your pin", "report to 1930", "cybercrime.gov.in",
+      "ओटीपी कभी शेयर न करें", "बैंक कभी ओटीपी नहीं मांगता", "डिजिटल अरेस्ट जैसा कुछ नहीं",
+      "ఓటీపీ ఎవరికీ చెప్పకండి", "బ్యాంక్ ఎప్పుడూ ఓటీపీ అడగదు",
+      "ஓடிபியை யாரிடமும் பகிர வேண்டாம்", "வங்கி ஒருபோதும் ஓடிபி கேட்காது",
+      "ওটিপি কখনো শেয়ার করবেন না", "ব্যাংক কখনো ওটিপি চায় না",
+      "otp kabhi mat batana", "bank kabhi otp nahi mangta"
+    ],
+    "educational_or_quoted": [
+      "warn people about", "scammers who", "fraudsters say", "awareness", "news report",
+      "in the newspaper", "they said on tv", "example of a scam", "scam alert",
+      "ठगों से सावधान", "जागरूकता", "अखबार में", "टीवी पर बताया",
+      "మోసగాళ్ల గురించి", "వార్తల్లో చెప్పారు", "జాగ్రత్తగా ఉండండి",
+      "மோசடிக்காரர்கள்", "விழிப்புணர்வு", "செய்தியில்",
+      "প্রতারকদের সম্পর্কে", "সচেতনতা", "খবরে বলেছে"
+    ],
+    "verification_encouragement": [
+      "call your daughter", "call your son", "ask your family", "visit the bank branch",
+      "check with the bank directly", "verify first", "talk to your children",
+      "बेटी को फोन करो", "बेटे से पूछो", "बैंक ब्रांच जाकर पूछो", "पहले जांच कर लो",
+      "కూతురికి ఫోన్ చేయండి", "కొడుకుని అడగండి", "బ్యాంక్‌కు వెళ్లి కనుక్కోండి",
+      "மகளுக்கு போன் பண்ணுங்க", "மகனிடம் கேளுங்கள்", "வங்கிக்கு சென்று விசாரியுங்கள்",
+      "মেয়েকে ফোন করুন", "ছেলেকে জিজ্ঞাসা করুন", "ব্যাংকে গিয়ে যাচাই করুন"
+    ],
+    "negation_prefixes": [
+      "never", "do not", "don't", "dont", "not", "no need", "won't", "cannot",
+      "कभी नहीं", "मत", "नहीं", "ना",
+      "ఎప్పుడూ", "వద్దు", "కాదు", "లేదు",
+      "ஒருபோதும்", "வேண்டாம்", "இல்லை",
+      "কখনোই", "না", "করবেন না",
+      "kabhi nahi", "mat"
+    ]
+  }
+}

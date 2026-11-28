@@ -57,6 +57,22 @@ def patch_consent(
         policy_version=payload.policy_version,
         request_id=getattr(request.state, "request_id", None),
     )
+    if scope == ConsentScope.protection_monitoring and not payload.granted:
+        from app.database.models.protection_session import ProtectionSession
+        from app.interrupt.engine import interrupt_engine
+        from app.sense.engine import sense_engine
+
+        active = (
+            db.query(ProtectionSession.id)
+            .filter(
+                ProtectionSession.owner_id == auth.user.id,
+                ProtectionSession.status.in_(("created", "ready")),
+            )
+            .all()
+        )
+        for (ps_id,) in active:
+            sense_engine.clear_session_state(ps_id)
+            interrupt_engine.clear_session(ps_id)
     response.headers["Cache-Control"] = "no-store"
     return updated
 

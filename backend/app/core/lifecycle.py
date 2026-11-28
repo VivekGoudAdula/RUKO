@@ -27,8 +27,11 @@ from app.database.session import (
     get_session_factory,
     init_database_engine,
 )
+from app.interrupt.engine import interrupt_engine
 from app.maintenance.cleanup import run_startup_cleanup
 from app.security.installation_keys import init_installation_key
+from app.sense.engine import sense_engine
+from app.voice.model_manager import model_manager
 from fastapi import FastAPI
 from sqlalchemy import text
 
@@ -77,8 +80,15 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     app.state.mode = settings.ruko_mode.value
     app.state.database_ready = True
 
+    sense_engine.start()
+    interrupt_engine.start()
+    if settings.ruko_stt_eager_load:
+        model_manager.start_background_load()
+
     yield
 
+    interrupt_engine.stop()
+    sense_engine.stop()
     dispose_database_engine()
     logger.info(
         "application_shutdown",

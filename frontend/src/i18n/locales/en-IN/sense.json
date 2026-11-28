@@ -1,0 +1,66 @@
+{
+  "panel": {
+    "title": "Ruko Sense — Live Call Risk",
+    "subtitle": "Heuristic coercion indicator based on spoken patterns. Not proof of caller identity.",
+    "waitingExplanation": "Listening for speech to assess potential manipulation signals.",
+    "heuristicScore": "Risk indicator: {{score}}/100",
+    "signalsHeading": "Detected behavioural signals",
+    "showEvidence": "View evidence ({{count}})",
+    "hideEvidence": "Hide evidence",
+    "evidenceListLabel": "Detected transcript evidence",
+    "qualityLabel": "Analysis quality",
+    "speakerLabel": "Speaker attribution"
+  },
+  "levels": {
+    "low": "Low detected risk",
+    "elevated": "Elevated caution",
+    "high": "High risk — verify before acting",
+    "uncertain": "Uncertain — limited audio",
+    "unavailable": "Risk analysis unavailable"
+  },
+  "explanations": {
+    "low": "Low detected risk based on the speech analyzed so far.",
+    "elevated": "Some concerning pressure or sensitive requests were detected. Pause and verify independently.",
+    "high": "This conversation contains multiple signs of possible financial or psychological manipulation. Do not share OTPs or transfer money before verifying independently.",
+    "uncertain": "Audio quality or context is currently insufficient for a reliable assessment.",
+    "unavailable": "Coercion analysis is temporarily unavailable."
+  },
+  "guidance": {
+    "elevatedTitle": "Pause and verify",
+    "elevatedBody": "Take a moment before sharing personal details or acting on urgent requests. Ask a trusted family member if unsure.",
+    "highTitle": "High manipulation risk detected",
+    "highBody": "Do not share OTPs, PINs, or transfer money. Hang up and independently call your bank or a trusted family member."
+  },
+  "engineStatus": {
+    "available": "Sense active",
+    "initializing": "Sense starting",
+    "degraded": "Sense active (rule + local model)",
+    "unavailable": "Sense unavailable"
+  },
+  "quality": {
+    "usable": "Usable",
+    "limited": "Limited",
+    "degraded": "Standard fallback",
+    "insufficient": "Insufficient"
+  },
+  "speaker": {
+    "caller": "Caller audio",
+    "elder": "Your audio",
+    "mixed": "Mixed speakerphone audio",
+    "unknown": "Unknown"
+  },
+  "signals": {
+    "authority_claim": "Authority claim",
+    "arrest_threat": "Arrest or legal threat",
+    "secrecy": "Secrecy demand",
+    "urgency": "Urgent pressure",
+    "money_demand": "Money or transfer demand",
+    "stay_on_line": "Prevented from hanging up",
+    "isolation": "Isolation from family",
+    "credential_request": "OTP / PIN / password request",
+    "remote_access_request": "Remote screen-share request",
+    "verification_blocking": "Blocking verification",
+    "emotional_manipulation": "Emotional or panic pressure",
+    "impersonation_claim": "Impersonation claim"
+  }
+}

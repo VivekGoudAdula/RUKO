@@ -1,0 +1,312 @@
+{
+  "general_caution": {
+    "category": "elevated_caution",
+    "severity": "elevated",
+    "locales": {
+      "en-IN": {
+        "title": "Pause and verify",
+        "instruction": "Ruko noticed unusual pressure. Verify the caller independently before sharing any details.",
+        "spoken_text": "Please be careful. Ruko noticed something unusual. Verify the caller before sharing information."
+      },
+      "hi-IN": {
+        "title": "रुकें और जांच करें",
+        "instruction": "रुको ने असामान्य दबाव देखा है। कोई भी जानकारी देने से पहले कॉलर की जांच करें।",
+        "spoken_text": "कृपया सावधान रहें। रुको ने कुछ असामान्य देखा है। जानकारी देने से पहले कॉलर की पुष्टि करें।"
+      },
+      "te-IN": {
+        "title": "ఆగి నిర్ధారించుకోండి",
+        "instruction": "రుకో అసాధారణ ఒత్తిడిని గమనించింది. వివరాలు ఇచ్చే ముందు కాలర్‌ను నిర్ధారించుకోండి.",
+        "spoken_text": "దయచేసి జాగ్రత్తగా ఉండండి. రుకో అసాధారణ అంశాన్ని గమనించింది. వివరాలు ఇచ్చే ముందు నిర్ధారించుకోండి."
+      },
+      "ta-IN": {
+        "title": "நிறுத்தி சரிபார்க்கவும்",
+        "instruction": "ருக்கோ அசாதாரண அழுத்தத்தைக் கண்டறிந்துள்ளது. விவரங்களைப் பகிரும் முன் சரிபார்க்கவும்.",
+        "spoken_text": "தயவுசெய்து கவனமாக இருங்கள். ருக்கோ அசாதாரண அழுத்தத்தைக் கண்டறிந்துள்ளது. தகவல் தரும் முன் சரிபார்க்கவும்."
+      },
+      "bn-IN": {
+        "title": "থামুন এবং যাচাই করুন",
+        "instruction": "রুকো অস্বাভাবিক চাপ লক্ষ্য করেছে। কোনো তথ্য দেওয়ার আগে কলারকে যাচাই করুন।",
+        "spoken_text": "অনুগ্রহ করে সতর্ক থাকুন। রুকো অস্বাভাবিক কিছু লক্ষ্য করেছে। তথ্য দেওয়ার আগে কলারকে যাচাই করুন।"
+      }
+    }
+  },
+  "digital_arrest_warning": {
+    "category": "digital_arrest",
+    "severity": "high",
+    "locales": {
+      "en-IN": {
+        "title": "Possible digital arrest scam",
+        "instruction": "Real police or courts do not conduct arrests over video or phone calls. Do not send money.",
+        "spoken_text": "This conversation may be a scam. Please do not send money. End the call when it is safe and verify independently."
+      },
+      "hi-IN": {
+        "title": "संभावित डिजिटल अरेस्ट धोखाधड़ी",
+        "instruction": "असली पुलिस या अदालत फोन या वीडियो कॉल पर गिरफ्तारी नहीं करती। पैसे न भेजें।",
+        "spoken_text": "यह कॉल संदिग्ध हो सकती है। कृपया पैसे न भेजें। सुरक्षित होने पर कॉल काटें और अलग से जांच करें।"
+      },
+      "te-IN": {
+        "title": "డిజిటల్ అరెస్ట్ మోసం కావచ్చు",
+        "instruction": "అసలు పోలీసులు ఫోన్ లేదా వీడియో కాల్‌లో అరెస్ట్ చేయరు. డబ్బులు పంపకండి.",
+        "spoken_text": "ఈ కాల్ మోసం కావచ్చు. దయచేసి డబ్బు పంపకండి. సురక్షితంగా ఉన్నప్పుడు కాల్ కట్ చేసి వేరే విధంగా నిర్ధారించుకోండి."
+      },
+      "ta-IN": {
+        "title": "டிஜிட்டல் அரெஸ்ட் மோசடியாக இருக்கலாம்",
+        "instruction": "உண்மையான காவல்துறை போன் அல்லது வீடியோ அழைப்பில் கைது செய்யாது. பணம் அனுப்ப வேண்டாம்.",
+        "spoken_text": "இந்த அழைப்பு மோசடியாக இருக்கலாம். தயவுசெய்து பணம் அனுப்ப வேண்டாம். பாதுகாப்பான போது அழைப்பைத் துண்டித்து சரிபார்க்கவும்."
+      },
+      "bn-IN": {
+        "title": "সম্ভাব্য ডিজিটাল অ্যারেস্ট প্রতারণা",
+        "instruction": "আসল পুলিশ বা আদালত ফোন বা ভিডিও কলে গ্রেপ্তার করে না। টাকা পাঠাবেন না।",
+        "spoken_text": "এই কলটি প্রতারণা হতে পারে। অনুগ্রহ করে টাকা পাঠাবেন না। নিরাপদ হলে কল কেটে আলাদাভাবে যাচাই করুন।"
+      }
+    }
+  },
+  "credential_warning": {
+    "category": "credential_extraction",
+    "severity": "high",
+    "locales": {
+      "en-IN": {
+        "title": "Do not share OTP or PIN",
+        "instruction": "Banks never ask for your OTP, PIN, or password on a call. Verify with your bank directly.",
+        "spoken_text": "Please do not share your OTP, PIN, or password. Verify this request with your bank independently."
+      },
+      "hi-IN": {
+        "title": "ओटीपी या पिन साझा न करें",
+        "instruction": "बैंक कभी भी फोन पर ओटीपी, पिन या पासवर्ड नहीं मांगता। अपने बैंक से सीधे जांच करें।",
+        "spoken_text": "कृपया अपना ओटीपी, पिन या पासवर्ड न बताएं। अपने बैंक से अलग से इस बात की पुष्टि करें।"
+      },
+      "te-IN": {
+        "title": "ఓటీపీ లేదా పిన్ చెప్పకండి",
+        "instruction": "బ్యాంకు ఎప్పుడూ ఫోన్లో ఓటీపీ, పిన్ లేదా పాస్‌వర్డ్ అడగదు. మీ బ్యాంకుతో నేరుగా నిర్ధారించుకోండి.",
+        "spoken_text": "దయచేసి మీ ఓటీపీ, పిన్ లేదా పాస్‌వర్డ్ చెప్పకండి. మీ బ్యాంకుతో స్వయంగా నిర్ధారించుకోండి."
+      },
+      "ta-IN": {
+        "title": "ஓடிபி அல்லது பின் பகிர வேண்டாம்",
+        "instruction": "வங்கிகள் ஒருபோதும் தொலைபேசியில் ஓடிபி, பின் அல்லது கடவுச்சொல் கேட்காது. வங்கியுடன் நேரடியாகச் சரிபார்க்கவும்.",
+        "spoken_text": "தயவுசெய்து உங்கள் ஓடிபி, பின் அல்லது கடவுச்சொல்லைப் பகிர வேண்டாம். உங்கள் வங்கியுடன் தனிப்பட்ட முறையில் சரிபார்க்கவும்."
+      },
+      "bn-IN": {
+        "title": "ওটিপি বা পিন দেবেন না",
+        "instruction": "ব্যাংক কখনো ফোনে ওটিপি, পিন বা পাসওয়ার্ড চায় না। সরাসরি আপনার ব্যাংকের সাথে যাচাই করুন।",
+        "spoken_text": "অনুগ্রহ করে আপনার ওটিপি, পিন বা পাসওয়ার্ড দেবেন না। সরাসরি আপনার ব্যাংকের সাথে যাচাই করুন।"
+      }
+    }
+  },
+  "money_transfer_warning": {
+    "category": "financial_pressure",
+    "severity": "high",
+    "locales": {
+      "en-IN": {
+        "title": "Do not transfer money",
+        "instruction": "Do not send money under threat or urgent pressure. Speak with a trusted family member first.",
+        "spoken_text": "Please do not transfer money because someone is pressuring you. Speak to someone you trust first."
+      },
+      "hi-IN": {
+        "title": "पैसे ट्रांसफर न करें",
+        "instruction": "किसी के दबाव या धमकी में आकर पैसे न भेजें। पहले परिवार के भरोसेमंद सदस्य से बात करें।",
+        "spoken_text": "कृपया पैसे न भेजें। यह कॉल संदिग्ध हो सकती है। पहले अपने परिवार के किसी भरोसेमंद सदस्य से बात करें।"
+      },
+      "te-IN": {
+        "title": "డబ్బు పంపకండి",
+        "instruction": "బెదిరింపు లేదా ఒత్తిడితో డబ్బు పంపకండి. ముందుగా మీ కుటుంబ సభ్యులతో మాట్లాడండి.",
+        "spoken_text": "దయచేసి డబ్బు పంపకండి. ఈ కాల్ అనుమానాస్పదంగా ఉంది. ముందుగా మీ కుటుంబ సభ్యులతో మాట్లాడండి."
+      },
+      "ta-IN": {
+        "title": "பணம் அனுப்ப வேண்டாம்",
+        "instruction": "அழுத்தம் அல்லது மிரட்டலின் கீழ் பணம் அனுப்ப வேண்டாம். முதலில் நம்பகமான குடும்ப உறுப்பினரிடம் பேசுங்கள்.",
+        "spoken_text": "தயவுசெய்து அழுத்தத்தால் பணம் அனுப்ப வேண்டாம். முதலில் நீங்கள் நம்பும் குடும்ப உறுப்பினரிடம் பேசுங்கள்."
+      },
+      "bn-IN": {
+        "title": "টাকা পাঠাবেন না",
+        "instruction": "চাপ বা হুমকির মুখে টাকা পাঠাবেন না। আগে পরিবারের বিশ্বস্ত কারো সাথে কথা বলুন।",
+        "spoken_text": "অনুগ্রহ করে চাপে পড়ে টাকা পাঠাবেন না। আগে আপনার বিশ্বস্ত কারো সাথে কথা বলুন।"
+      }
+    }
+  },
+  "secrecy_warning": {
+    "category": "forced_secrecy",
+    "severity": "high",
+    "locales": {
+      "en-IN": {
+        "title": "You can speak to your family",
+        "instruction": "You do not need to keep this call secret. Talk to your family or a trusted person now.",
+        "spoken_text": "You can speak to your family. You do not need to keep this conversation secret because someone tells you to."
+      },
+      "hi-IN": {
+        "title": "आप अपने परिवार से बात कर सकते हैं",
+        "instruction": "आपको यह कॉल गुप्त रखने की जरूरत नहीं है। अभी अपने परिवार से बात करें।",
+        "spoken_text": "आप अपने परिवार से बात कर सकते हैं। किसी के कहने पर इस कॉल को गुप्त रखने की जरूरत नहीं है।"
+      },
+      "te-IN": {
+        "title": "మీరు మీ కుటుంబంతో మాట్లాడవచ్చు",
+        "instruction": "ఈ కాల్‌ను రహస్యంగా ఉంచాల్సిన అవసరం లేదు. ఇప్పుడే మీ కుటుంబ సభ్యులతో మాట్లాడండి.",
+        "spoken_text": "మీరు మీ కుటుంబంతో మాట్లాడవచ్చు. ఎవరో చెప్పారని ఈ విషయాన్ని రహస్యంగా ఉంచాల్సిన అవసరం లేదు."
+      },
+      "ta-IN": {
+        "title": "நீங்கள் குடும்பத்தினரிடம் பேசலாம்",
+        "instruction": "இந்த அழைப்பை ரகசியமாக வைக்க வேண்டியதில்லை. இப்போதே குடும்பத்தினரிடம் பேசுங்கள்.",
+        "spoken_text": "நீங்கள் உங்கள் குடும்பத்தினரிடம் பேசலாம். யாரோ சொல்கிறார்கள் என்பதற்காக இதை ரகசியமாக வைக்க வேண்டாம்."
+      },
+      "bn-IN": {
+        "title": "আপনি পরিবারের সাথে কথা বলতে পারেন",
+        "instruction": "এই কলটি গোপন রাখার কোনো প্রয়োজন নেই। এখনই আপনার পরিবারের সাথে কথা বলুন।",
+        "spoken_text": "আপনি আপনার পরিবারের সাথে কথা বলতে পারেন। কেউ বললেই এই কথা গোপন রাখার প্রয়োজন নেই।"
+      }
+    }
+  },
+  "relative_verification_warning": {
+    "category": "relative_impersonation",
+    "severity": "high",
+    "locales": {
+      "en-IN": {
+        "title": "Verify your relative first",
+        "instruction": "Call your family member on their usual saved number before sending any money.",
+        "spoken_text": "Verify your family member's identity using their usual phone number before sending money."
+      },
+      "hi-IN": {
+        "title": "पहले अपने रिश्तेदार की पुष्टि करें",
+        "instruction": "पैसे भेजने से पहले अपने परिवार के सदस्य को उनके पुराने नंबर पर कॉल करके जांचें।",
+        "spoken_text": "पैसे भेजने से पहले अपने परिवार के सदस्य को उनके सामान्य फोन नंबर पर कॉल करके पहचान की पुष्टि करें।"
+      },
+      "te-IN": {
+        "title": "ముందుగా మీ బంధువును నిర్ధారించుకోండి",
+        "instruction": "డబ్బు పంపే ముందు మీ కుటుంబ సభ్యుల అసలు నంబర్‌కు ఫోన్ చేసి నిర్ధారించుకోండి.",
+        "spoken_text": "డబ్బు పంపే ముందు మీ కుటుంబ సభ్యుల సాధారణ ఫోన్ నంబర్‌కు కాల్ చేసి నిర్ధారించుకోండి."
+      },
+      "ta-IN": {
+        "title": "முதலில் உங்கள் உறவினரைச் சரிபார்க்கவும்",
+        "instruction": "பணம் அனுப்புவதற்கு முன் உங்கள் குடும்ப உறுப்பினரின் வழக்கமான எண்ணுக்கு அழைத்து உறுதிப்படுத்தவும்.",
+        "spoken_text": "பணம் அனுப்பும் முன் உங்கள் குடும்ப உறுப்பினரின் வழக்கமான எண்ணுக்கு அழைத்து அடையாளத்தை உறுதிப்படுத்தவும்."
+      },
+      "bn-IN": {
+        "title": "আগে আপনার আত্মীয়কে যাচাই করুন",
+        "instruction": "টাকা পাঠানোর আগে পরিবারের সদস্যের পরিচিত নম্বরে ফোন করে নিশ্চিত হোন।",
+        "spoken_text": "টাকা পাঠানোর আগে আপনার পরিবারের সদস্যের সাধারণ নম্বরে ফোন করে পরিচয় যাচাই করুন।"
+      }
+    }
+  },
+  "remote_access_warning": {
+    "category": "remote_access",
+    "severity": "high",
+    "locales": {
+      "en-IN": {
+        "title": "Do not share screen or install apps",
+        "instruction": "Do not install AnyDesk, TeamViewer, or share your screen with an unknown caller.",
+        "spoken_text": "Please do not install unfamiliar software or share control of your device. Verify the request independently."
+      },
+      "hi-IN": {
+        "title": "स्क्रीन शेयर न करें और ऐप न डालें",
+        "instruction": "अनजान व्यक्ति के कहने पर एनीडेस्क या कोई ऐप डाउनलोड न करें और स्क्रीन शेयर न करें।",
+        "spoken_text": "कृपया कोई अनजान ऐप डाउनलोड न करें और अपने फोन का नियंत्रण साझा न करें। अलग से जांच करें।"
+      },
+      "te-IN": {
+        "title": "స్క్రీన్ షేర్ చేయకండి, యాప్‌లు ఇన్‌స్టాల్ చేయకండి",
+        "instruction": "తెలియని వారి మాట విని ఎనీడెస్క్ వంటి యాప్‌లు డౌన్‌లోడ్ చేయకండి.",
+        "spoken_text": "దయచేసి తెలియని యాప్‌లు ఇన్‌స్టాల్ చేయకండి, మీ ఫోన్ నియంత్రణ ఇవ్వకండి. వేరే విధంగా నిర్ధారించుకోండి."
+      },
+      "ta-IN": {
+        "title": "திரையைப் பகிர வேண்டாம், செயலிகளை நிறுவ வேண்டாம்",
+        "instruction": "தெரியாத நபரின் பேச்சைக் கேட்டு எனிடெஸ்க் போன்ற செயலிகளைப் பதிவிறக்க வேண்டாம்.",
+        "spoken_text": "தயவுசெய்து தெரியாத செயலிகளை நிறுவ வேண்டாம், உங்கள் சாதனத்தின் கட்டுப்பாட்டைப் பகிர வேண்டாம்."
+      },
+      "bn-IN": {
+        "title": "স্ক্রিন শেয়ার বা অচেনা অ্যাপ ইনস্টল করবেন না",
+        "instruction": "অচেনা কলারের কথায় এনিডেস্ক বা কোনো অ্যাপ ডাউনলোড করবেন না।",
+        "spoken_text": "অনুগ্রহ করে অচেনা সফটওয়্যার ইনস্টল করবেন না এবং ফোনের নিয়ন্ত্রণ দেবেন না। আলাদাভাবে যাচাই করুন।"
+      }
+    }
+  },
+  "contact_family_recommendation": {
+    "category": "persistent_high_risk",
+    "severity": "high",
+    "locales": {
+      "en-IN": {
+        "title": "Contact a trusted family member",
+        "instruction": "High-risk pressure continues. End the call safely and speak to a trusted family member now.",
+        "spoken_text": "Warning signs continue. Please end the call when safe and contact a trusted family member right away."
+      },
+      "hi-IN": {
+        "title": "भरोसेमंद परिवार के सदस्य से संपर्क करें",
+        "instruction": "खतरे के संकेत जारी हैं। सुरक्षित होने पर कॉल काटें और अभी परिवार के किसी सदस्य से बात करें।",
+        "spoken_text": "चेतावनी के संकेत जारी हैं। कृपया सुरक्षित होने पर कॉल काटें और तुरंत परिवार के भरोसेमंद सदस्य से बात करें।"
+      },
+      "te-IN": {
+        "title": "నమ్మకమైన కుటుంబ సభ్యులను సంప్రదించండి",
+        "instruction": "ప్రమాద సంకేతాలు కొనసాగుతున్నాయి. సురక్షితంగా ఉన్నప్పుడు కాల్ కట్ చేసి కుటుంబంతో మాట్లాడండి.",
+        "spoken_text": "హెచ్చరిక సంకేతాలు కొనసాగుతున్నాయి. దయచేసి కాల్ కట్ చేసి వెంటనే కుటుంబ సభ్యులతో మాట్లాడండి."
+      },
+      "ta-IN": {
+        "title": "நம்பகமான குடும்ப உறுப்பினரைத் தொடர்பு கொள்ளவும்",
+        "instruction": "அபாய அறிகுறிகள் தொடர்கின்றன. பாதுகாப்பான போது அழைப்பைத் துண்டித்து குடும்பத்தினரிடம் பேசுங்கள்.",
+        "spoken_text": "எச்சரிக்கை அறிகுறிகள் தொடர்கின்றன. தயவுசெய்து அழைப்பைத் துண்டித்து உடனே குடும்ப உறுப்பினரிடம் பேசுங்கள்."
+      },
+      "bn-IN": {
+        "title": "বিশ্বস্ত পরিবারের সদস্যের সাথে যোগাযোগ করুন",
+        "instruction": "ঝুঁকির লক্ষণ অব্যাহত রয়েছে। নিরাপদ হলে কল কেটে এখনই পরিবারের সাথে কথা বলুন।",
+        "spoken_text": "সতর্কবার্তা অব্যাহত রয়েছে। অনুগ্রহ করে কল কেটে এখনই পরিবারের বিশ্বস্ত সদস্যের সাথে কথা বলুন।"
+      }
+    }
+  },
+  "analysis_uncertain": {
+    "category": "uncertainty",
+    "severity": "info",
+    "locales": {
+      "en-IN": {
+        "title": "Audio or context uncertain",
+        "instruction": "Recognition quality or context is limited right now. Continue exercising normal caution.",
+        "spoken_text": "Audio quality is limited right now. Please remain cautious and verify unfamiliar requests."
+      },
+      "hi-IN": {
+        "title": "ऑडियो या संदर्भ अनिश्चित",
+        "instruction": "अभी आवाज़ की स्पष्टता सीमित है। सामान्य सावधानी बनाए रखें।",
+        "spoken_text": "अभी आवाज़ स्पष्ट नहीं है। कृपया सामान्य सावधानी बरतें और अनजान अनुरोध की जांच करें।"
+      },
+      "te-IN": {
+        "title": "ఆడియో స్పష్టంగా లేదు",
+        "instruction": "ప్రస్తుతం ఆడియో నాణ్యత పరిమితంగా ఉంది. దయచేసి జాగ్రత్తగా ఉండండి.",
+        "spoken_text": "ప్రస్తుతం ఆడియో స్పష్టంగా లేదు. దయచేసి జాగ్రత్తగా ఉండండి మరియు తెలియని అభ్యర్థనలను నిర్ధారించుకోండి."
+      },
+      "ta-IN": {
+        "title": "ஒலி தரம் நிச்சயமற்றது",
+        "instruction": "தற்போது ஒலி தெளிவு குறைவாக உள்ளது. வழக்கமான எச்சரிக்கையுடன் இருங்கள்.",
+        "spoken_text": "தற்போது ஒலி தெளிவாக இல்லை. தயவுசெய்து கவனமாக இருங்கள்."
+      },
+      "bn-IN": {
+        "title": "অডিও বা প্রসঙ্গ অনিশ্চিত",
+        "instruction": "এই মুহূর্তে অডিওর মান সীমিত। সাধারণ সতর্কতা বজায় রাখুন।",
+        "spoken_text": "এই মুহূর্তে অডিও স্পষ্ট নয়। অনুগ্রহ করে সতর্ক থাকুন এবং অচেনা অনুরোধ যাচাই করুন।"
+      }
+    }
+  },
+  "analysis_unavailable": {
+    "category": "unavailable",
+    "severity": "info",
+    "locales": {
+      "en-IN": {
+        "title": "Voice protection analysis unavailable",
+        "instruction": "Automated coercion analysis is currently unavailable. Please verify callers independently.",
+        "spoken_text": "Voice protection analysis is currently unavailable. Please remain cautious."
+      },
+      "hi-IN": {
+        "title": "वॉइस सुरक्षा विश्लेषण उपलब्ध नहीं है",
+        "instruction": "स्वचालित जांच अभी उपलब्ध नहीं है। कृपया कॉलर की जांच स्वयं करें।",
+        "spoken_text": "वॉइस सुरक्षा विश्लेषण अभी उपलब्ध नहीं है। कृपया सावधान रहें।"
+      },
+      "te-IN": {
+        "title": "వాయిస్ రక్షణ విశ్లేషణ అందుబాటులో లేదు",
+        "instruction": "ఆటోమేటిక్ విశ్లేషణ ప్రస్తుతం అందుబాటులో లేదు. దయచేసి జాగ్రత్తగా ఉండండి.",
+        "spoken_text": "వాయిస్ రక్షణ విశ్లేషణ ప్రస్తుతం అందుబాటులో లేదు. దయచేసి జాగ్రత్తగా ఉండండి."
+      },
+      "ta-IN": {
+        "title": "குரல் பாதுகாப்பு பகுப்பாய்வு கிடைக்கவில்லை",
+        "instruction": "தானியங்கி பகுப்பாய்வு தற்போது கிடைக்கவில்லை. தயவுசெய்து கவனமாக இருங்கள்.",
+        "spoken_text": "குரல் பாதுகாப்பு பகுப்பாய்வு தற்போது கிடைக்கவில்லை. தயவுசெய்து கவனமாக இருங்கள்."
+      },
+      "bn-IN": {
+        "title": "ভয়েস সুরক্ষা বিশ্লেষণ অনুপলব্ধ",
+        "instruction": "স্বয়ংক্রিয় বিশ্লেষণ বর্তমানে অনুপলব্ধ। অনুগ্রহ করে সতর্ক থাকুন।",
+        "spoken_text": "ভয়েস সুরক্ষা বিশ্লেষণ বর্তমানে অনুপলব্ধ। অনুগ্রহ করে সতর্ক থাকুন।"
+      }
+    }
+  }
+}

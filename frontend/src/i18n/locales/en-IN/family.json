@@ -6,21 +6,25 @@
     "revoked": "Disconnected"
   },
   "permissions": {
-    "can_view_status": {
-      "label": "View protection status",
-      "description": "See whether a protection session is prepared or active."
-    },
-    "can_receive_alerts": {
+    "receive_risk_alerts": {
       "label": "Receive risk alerts",
       "description": "Receive future scam risk notifications when consent is granted."
     },
-    "can_join_live_session": {
-      "label": "Join live session",
-      "description": "Join a protection session when invited or authorized."
+    "view_session_status": {
+      "label": "View protection status",
+      "description": "See whether a protection session is prepared or active."
     },
-    "can_view_incident_summary": {
+    "view_incident_summary": {
       "label": "View incident summaries",
       "description": "View future post-incident summaries when consent is granted."
+    },
+    "acknowledge_alerts": {
+      "label": "Acknowledge alerts",
+      "description": "Acknowledge risk notifications sent to paired guardians."
+    },
+    "request_safety_check": {
+      "label": "Request safety check",
+      "description": "Send a gentle family safety check request."
     }
   },
   "elder": {

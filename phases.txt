@@ -34,40 +34,2571 @@ Frontend and backend start through Docker without credentials.
 
 
 
+# RUKO — MODULE 01: DESIGN SYSTEM & APPLICATION SHELL
 
+## 1. Your role
 
+Act as a principal frontend architect, senior React and TypeScript engineer, product designer, UX researcher, accessibility specialist, design system engineer and frontend quality assurance engineer.
 
+You are building the complete visual and interaction foundation of RUKO, a competition-grade, voice-first digital safety application for elderly Indians and their families.
 
-01Design System & Application Shell5 submodulesComplete light-theme visual foundation01.1
+The result must demonstrate professional product-design quality, excellent accessibility, strong visual consistency, modular engineering and genuine functional interactions.
 
-Design tokens, typography and colours
+Do not produce a generic AI-generated SaaS template.
 
-01.2
+Do not merely provide recommendations or design mockups. Implement the requirements directly in the existing repository, execute the relevant tests, inspect the rendered application and correct discovered problems.
 
-Reusable UI components
+---
 
-01.3
+## 2. Complete project context
 
-Responsive navigation and application layout
+### Product identity
 
-01.4
+- Product name: RUKO
+- Brand representation: ruko.
+- Product positioning: Real-time Voice Defence for Bharat
+- Tagline: When scams attack through voice, defence should speak back.
+- Hackathon: Scaler × Wispr — India Runs on Voice
+- Competition stage: Round 2
+- Theme: Everyday Access
+- Submission target: 29 November 2026, night
+- Primary market: India
 
-Elder accessibility components
+### Problem statement
 
-01.5
+Elderly Indians and digitally vulnerable individuals are frequently exposed to phone-based social engineering, authority impersonation, digital arrest scams and financial manipulation.
 
-Localization infrastructure
+Scammers exploit fear, urgency, secrecy, isolation and authority claims to pressure victims into complying with fraudulent demands.
 
-Acceptance gate
+Traditional spam filters and scam detectors primarily identify suspicious numbers or classify conversations.
 
-Responsive, accessible application shell with consistent light-theme design.
+RUKO aims to provide active protection by understanding coercive conversational patterns, delivering spoken safety interventions, reconnecting victims with trusted family members and assisting them in safely resolving incidents.
 
-[ ] Mark module approved after verification
+### Product vision
 
+Detect → Intervene → Protect → Connect → Verify → Resolve.
 
+The completed product will eventually provide:
 
+1. Incoming-call screening.
+2. Voice protection activation.
+3. Real-time multilingual speech recognition.
+4. Psychological coercion intelligence.
+5. Context-aware spoken intervention.
+6. Authorized AI-assisted call handling.
+7. Real-time trusted-family alerts.
+8. Guardian acknowledgement and escalation.
+9. Safety confirmation.
+10. Cybercrime incident reporting assistance.
+11. Reproducible product evaluation.
 
+The Round 2 implementation operates within a controlled WebRTC calling environment.
 
+Do not imply that the browser can intercept arbitrary cellular phone calls.
+
+Do not imply that police are automatically contacted.
+
+Do not describe planned capabilities as operational.
+
+### Primary user personas
+
+#### Persona A — Elder
+
+An elderly Indian who may have limited technological familiarity, reduced vision, reduced motor precision or difficulty reading long instructions.
+
+The elder may primarily speak Telugu, Hindi, Tamil or Bengali and may naturally mix English words into conversations.
+
+The elder interface must prioritize:
+
+- Large controls.
+- Clear instructions.
+- Minimal cognitive burden.
+- Recognizable actions.
+- Strong visual contrast.
+- Consistent navigation.
+- Spoken interaction.
+- Honest system status.
+- Easy recovery from mistakes.
+
+#### Persona B — Guardian
+
+A trusted family member or caregiver who wants to understand whether the elder needs assistance.
+
+The guardian interface must prioritize:
+
+- Information hierarchy.
+- Clear incident status.
+- Actionable alerts.
+- Risk explanations.
+- Incident timelines.
+- Responsive desktop and mobile layouts.
+- Reliable confirmation of actions.
+
+#### Persona C — Evaluator
+
+A hackathon evaluator who must start the application without credentials and understand what is implemented.
+
+The evaluator must be able to distinguish genuinely operational functionality from future capabilities.
+
+---
+
+## 3. Current repository state
+
+Module 00 — Project Foundation has been externally approved based on the supplied implementation report.
+
+Baseline commit:
+
+`fa2c88f`
+
+Previous foundation commit:
+
+`923b954`
+
+Reported verification results:
+
+- Backend tests: 31 passed.
+- Frontend tests: 23 passed.
+- Docker smoke tests: 20 passed before restart.
+- Docker smoke tests: 20 passed after restart.
+- Backend lint and formatting: passed.
+- Frontend lint and strict TypeScript: passed.
+- Production frontend build: passed.
+- Source files inspected: 50.
+- Largest handwritten source file: 272 lines.
+- Source-file size violations: zero.
+- Docker image size: 278 MB.
+- Docker runtime: Python 3.11.18.
+- Docker user: non-root, UID 1001.
+- Docker startup without `.env`: passed.
+- Docker startup without API credentials: passed.
+- Working tree: clean.
+
+Preserve this baseline.
+
+Before implementation:
+
+1. Inspect the repository.
+2. Read `README.md`.
+3. Read `docs/PRODUCT_CONTEXT.md`.
+4. Read `docs/ARCHITECTURE.md`.
+5. Read `docs/ENGINEERING_STANDARDS.md`.
+6. Read `docs/API_CONVENTIONS.md`.
+7. Read `docs/MODULE_ROADMAP.md`.
+8. Read `docs/STATUS.md`.
+9. Inspect the existing frontend implementation.
+10. Inspect existing frontend tests and Docker configuration.
+11. Confirm the Git branch and current commit.
+
+Do not reinitialize the project.
+
+Do not delete working foundation functionality.
+
+Do not change the canonical backend runtime from Python 3.11.
+
+---
+
+## 4. Known engineering concerns from Module 00
+
+The previous implementation report identified:
+
+- Two moderate runtime React Router dependency advisories.
+- Development-tool dependency advisories, including high and critical severity findings.
+- Python dependency audit not yet performed.
+- Local Windows Python version differs from the canonical Docker runtime.
+
+Do not perform indiscriminate dependency upgrades during Module 01.
+
+If a new dependency creates an opportunity to safely resolve an existing advisory, evaluate the change and run full regression tests.
+
+Do not run `npm audit fix --force`.
+
+Do not introduce new known high-risk dependencies unnecessarily.
+
+Do not expose development servers to the public internet.
+
+Preserve the existing documented limitations and unresolved security findings.
+
+---
+
+## 5. Module 01 objective
+
+Implement a complete, reusable, accessible, light-theme-only design system and application shell.
+
+Module 01 consists of five submodules:
+
+- 01.1 — Design tokens, typography and colours.
+- 01.2 — Reusable UI component library.
+- 01.3 — Responsive navigation and application layout.
+- 01.4 — Elder accessibility components.
+- 01.5 — Localization infrastructure.
+
+The finished application must have:
+
+- Original RUKO branding.
+- A cohesive light-theme visual identity.
+- A professionally designed landing page.
+- Reusable accessible components.
+- Responsive application layouts.
+- Elder and guardian layout variants.
+- Working accessibility preferences.
+- Five-language localization infrastructure.
+- A functioning system diagnostics page.
+- A developer-facing component preview page.
+- Honest feature availability states.
+
+Module 01 must establish the frontend architecture that Modules 02–11 will inherit.
+
+---
+
+# PERMANENT ENGINEERING REQUIREMENTS
+
+## 6. Modularity and code quality
+
+Use the existing modular monolith architecture.
+
+Every handwritten source file must remain within 500 lines.
+
+Preferred file size is below 300 lines.
+
+Do not artificially inflate small files to reach 300 lines.
+
+Split responsibilities logically.
+
+Examples:
+
+- Design tokens must not be mixed with page-specific styling.
+- Navigation must not contain API service logic.
+- Button primitives must not contain business logic.
+- Accessibility preferences must not be implemented separately on every page.
+- Localization resources must not be hardcoded across components.
+- Layout components must not implement future scam-detection functionality.
+
+Use:
+
+- Strict TypeScript.
+- Explicit prop contracts.
+- Reusable React components.
+- Semantic HTML.
+- Controlled state where appropriate.
+- Proper component composition.
+- Stable module boundaries.
+- Centralized configuration.
+- Existing API client.
+- Existing backend health and capability services.
+
+Avoid:
+
+- TypeScript `any`.
+- Duplicate components.
+- Excessive prop drilling.
+- Large monolithic page components.
+- Unnecessary context providers.
+- Inline styling duplicated across the application.
+- Unnecessary UI framework dependencies.
+- Unexplained magic numbers.
+- Dead code.
+- Empty placeholder files.
+- Nonfunctional interactive elements.
+
+---
+
+## 7. Approved frontend technologies
+
+Preserve the existing:
+
+- React 18.
+- TypeScript.
+- Vite.
+- Tailwind CSS 3.4.
+- React Router.
+- Lucide React.
+- Vitest.
+- React Testing Library.
+
+Evaluate and introduce only where justified:
+
+- `class-variance-authority` for component variants.
+- `clsx` for class composition.
+- `tailwind-merge` for predictable utility-class merging.
+- Radix UI primitives for accessible interactive components.
+- `i18next` and `react-i18next` for localization.
+- Fontsource packages or properly licensed local font files.
+- Zustand only if shared application preferences genuinely benefit from it.
+- Motion only if subtle animation requires it.
+- Playwright for browser-level visual and accessibility verification.
+- Axe accessibility testing tools.
+
+If adopting shadcn/ui components, integrate them selectively and adapt them to RUKO's original design system.
+
+Do not copy the default shadcn appearance unchanged.
+
+Do not install a large UI library simply to obtain basic buttons and cards.
+
+All dependencies must be compatible with the existing project.
+
+Update and commit `package-lock.json` when dependencies change.
+
+---
+
+# SUBMODULE 01.1 — DESIGN TOKENS, TYPOGRAPHY AND COLOURS
+
+## 8. Brand design philosophy
+
+RUKO should feel like a trustworthy consumer safety product.
+
+Design characteristics:
+
+- Premium but approachable.
+- Modern but not intimidating.
+- Calm and reassuring.
+- Clear rather than decorative.
+- Human-centered rather than technology-centered.
+- Accessible to elderly users.
+- Suitable for both family safety and cybersecurity.
+- India-first without relying on stereotypical decorative elements.
+
+Do not create:
+
+- Hacker-themed interfaces.
+- Black backgrounds.
+- Neon cybersecurity dashboards.
+- Purple AI gradients.
+- Excessive glassmorphism.
+- Excessive shadows.
+- Decorative stock photography.
+- Unnecessary 3D elements.
+- Oversized meaningless background graphics.
+- Generic gradient-filled AI branding.
+- Fake testimonials.
+- Fake customer counts.
+- Fake accuracy metrics.
+
+RUKO is not a visually aggressive security tool.
+
+It should make users feel informed, supported and in control.
+
+---
+
+## 9. Light-theme colour system
+
+Implement centralized semantic design tokens.
+
+Use the following core palette:
+
+```css
+:root {
+  color-scheme: light;
+
+  --color-primary: #087F6D;
+  --color-primary-hover: #066B5C;
+  --color-primary-active: #05594D;
+  --color-primary-strong: #124C43;
+  --color-primary-soft: #E8F5F1;
+  --color-primary-border: #B9DED3;
+
+  --color-background: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F1F5F9;
+
+  --color-text-primary: #172B36;
+  --color-text-secondary: #526471;
+  --color-text-muted: #64748B;
+  --color-text-inverse: #FFFFFF;
+
+  --color-border: #E2E8F0;
+  --color-border-strong: #CBD5E1;
+
+  --color-success: #15803D;
+  --color-success-soft: #DCFCE7;
+
+  --color-warning: #B45309;
+  --color-warning-soft: #FFF7ED;
+
+  --color-danger: #DC2626;
+  --color-danger-strong: #B91C1C;
+  --color-danger-soft: #FEE2E2;
+
+  --color-info: #1D4ED8;
+  --color-info-soft: #EFF6FF;
+
+  --color-focus: #087F6D;
+}
+```
+
+These are the intended brand tokens.
+
+Test actual foreground/background combinations for contrast.
+
+Adjust individual semantic values if necessary to satisfy accessibility requirements without significantly changing the visual identity.
+
+Do not use colour as the sole indicator of risk, status or success.
+
+### Light-theme enforcement
+
+The application must remain light themed even when:
+
+- The operating system uses dark mode.
+- The browser prefers dark mode.
+- A user previously stored a dark preference.
+- A third-party component supports dark mode.
+
+Remove unnecessary dark variants and dark-mode configuration.
+
+Do not implement a theme toggle.
+
+Use appropriate light-theme styling for:
+
+- Menus.
+- Dialogs.
+- Tooltips.
+- Toasts.
+- Inputs.
+- Scrollable areas.
+- Loading states.
+- Error states.
+- Component previews.
+
+---
+
+## 10. Typography system
+
+Use:
+
+- Manrope for headings and brand typography.
+- Inter for interface text and body copy.
+- Noto Sans Devanagari for Hindi.
+- Noto Sans Telugu for Telugu.
+- Noto Sans Tamil for Tamil.
+- Noto Sans Bengali for Bengali.
+
+Use self-hosted fonts through Fontsource or properly licensed local WOFF2 assets.
+
+Requirements:
+
+- No mandatory runtime requests to Google Fonts.
+- Include applicable font license notices.
+- Load only necessary weights and language subsets.
+- Avoid unnecessarily large font downloads.
+- Prevent text clipping in Indian scripts.
+- Use font-display behaviour appropriate for reliable loading.
+- Maintain robust system-font fallbacks.
+
+### Typography scale
+
+Use a consistent scale:
+
+| Token | Suggested desktop size | Purpose |
+|---|---:|---|
+| Display | 52–60px | Main landing headline |
+| H1 | 36–44px | Major page heading |
+| H2 | 28–32px | Section heading |
+| H3 | 22–24px | Subsection heading |
+| Body large | 18px | Primary explanations |
+| Body | 16px | Standard interface text |
+| Body small | 14px | Secondary information |
+| Caption | 12–13px | Noncritical metadata |
+
+Use responsive sizes for mobile.
+
+Elder-facing interfaces should default to larger text.
+
+Do not use tiny text for essential safety instructions.
+
+### Elder typography
+
+For the elder layout:
+
+- Primary body text: approximately 18px or larger.
+- Primary action labels: approximately 18–20px.
+- Important headings: approximately 28px or larger.
+- Critical safety messages: large, readable and clearly separated.
+- Comfortable line height for both Latin and regional scripts.
+
+Support user-controlled text scaling without breaking layouts.
+
+---
+
+## 11. Spacing, elevation and shape tokens
+
+Use a consistent spacing system based on 4px increments.
+
+Document tokens for:
+
+- 4px.
+- 8px.
+- 12px.
+- 16px.
+- 20px.
+- 24px.
+- 32px.
+- 40px.
+- 48px.
+- 64px.
+- 80px.
+
+Suggested border radii:
+
+- Small controls: 8px.
+- Standard controls: 10–12px.
+- Cards: 14–16px.
+- Large feature containers: 20–24px.
+- Circular controls: 50%.
+
+Use subtle shadows sparingly.
+
+Prefer:
+
+- Clear borders.
+- White surfaces.
+- Consistent spacing.
+- Carefully controlled elevation.
+
+Define shared focus-ring tokens.
+
+Avoid arbitrary one-off margins and padding throughout pages.
+
+---
+
+## 12. Original RUKO branding
+
+Create original SVG brand assets.
+
+The logo concept should combine:
+
+- A recognizable protection shield.
+- A minimal voice waveform.
+- A clean geometric structure.
+- A friendly visual character.
+
+Implement:
+
+1. Full wordmark: `ruko.`
+2. Standalone brand symbol.
+3. Compact navigation logo.
+4. SVG favicon.
+5. Appropriate monochrome variant where needed.
+
+The primary logo should use RUKO teal.
+
+Do not copy existing commercial cybersecurity logos.
+
+Ensure the symbol remains recognizable at small sizes.
+
+Use accessible labels for meaningful brand links.
+
+Decorative logo elements should not create unnecessary screen-reader announcements.
+
+Create a reusable `RukoLogo` component with clear size and variant props.
+
+---
+
+# SUBMODULE 01.2 — REUSABLE UI COMPONENT LIBRARY
+
+## 13. Component architecture
+
+Establish a reusable component library under a cohesive directory such as:
+
+```text
+frontend/src/components/
+├── ui/
+├── brand/
+├── layout/
+├── accessibility/
+├── feedback/
+└── navigation/
+```
+
+Use the existing repository organization where appropriate.
+
+Do not unnecessarily move all existing components.
+
+Each component should:
+
+- Have a defined responsibility.
+- Have typed props.
+- Support appropriate semantic attributes.
+- Support keyboard operation.
+- Support accessibility labels.
+- Use centralized tokens.
+- Support responsive layouts where appropriate.
+- Avoid business-specific logic unless it is explicitly a feature component.
+
+---
+
+## 14. Required primitive components
+
+### Button
+
+Variants:
+
+- Primary.
+- Secondary.
+- Outline.
+- Ghost.
+- Destructive.
+
+Sizes:
+
+- Small.
+- Default.
+- Large.
+- Elder-friendly.
+
+Supported states:
+
+- Default.
+- Hover.
+- Focus-visible.
+- Pressed.
+- Disabled.
+- Loading.
+
+Requirements:
+
+- Native button semantics.
+- Accessible loading indication.
+- Prevent duplicate submission while loading.
+- Explicit button type.
+- Optional leading or trailing icon.
+- Full-width option.
+- Appropriate disabled behaviour.
+- Visible keyboard focus.
+
+### IconButton
+
+Requirements:
+
+- Accessible name required.
+- Consistent touch target.
+- Tooltip when useful.
+- No unlabeled icon-only actions.
+- Appropriate loading and disabled states.
+
+### Card
+
+Support:
+
+- Base card.
+- Interactive card where semantically appropriate.
+- Header.
+- Title.
+- Description.
+- Content.
+- Footer.
+
+Do not make every card clickable.
+
+### Badge
+
+Support semantic variants:
+
+- Neutral.
+- Success.
+- Warning.
+- Danger.
+- Information.
+
+Do not rely on colour alone.
+
+Avoid excessive badge usage.
+
+### Input
+
+Support:
+
+- Visible label.
+- Description.
+- Error message.
+- Required indicator.
+- Disabled state.
+- Appropriate autocomplete attributes.
+- Accessible association between label and control.
+
+### Select
+
+Support:
+
+- Keyboard navigation.
+- Accessible name.
+- Long regional-language labels.
+- Native select behaviour or properly accessible primitives.
+
+### Checkbox
+
+Support:
+
+- Checked.
+- Unchecked.
+- Disabled.
+- Associated visible label.
+
+### Switch
+
+Use only for genuine on/off preferences.
+
+Ensure:
+
+- Accessible state.
+- Keyboard interaction.
+- Clear visible label.
+- No theme toggle.
+
+### Dialog
+
+Implement using an accessible primitive or standards-compliant solution.
+
+Requirements:
+
+- Focus management.
+- Escape handling where appropriate.
+- Accessible title and description.
+- Restore focus after closing.
+- Prevent interaction with background while modal is active.
+- Clearly labelled actions.
+
+Do not implement destructive actions that are unrelated to current functionality.
+
+### Tooltip
+
+Use sparingly.
+
+Ensure critical information is available without requiring hover.
+
+### Separator
+
+Consistent visual and semantic separation.
+
+### Skeleton
+
+Use for real loading states.
+
+Respect reduced-motion preferences.
+
+### Spinner
+
+Accessible loading indicator.
+
+Provide a meaningful text alternative where appropriate.
+
+### Alert
+
+Support:
+
+- Informational.
+- Success.
+- Warning.
+- Danger.
+
+Alerts must include understandable text, not just an icon.
+
+### EmptyState
+
+Reusable empty-state component with:
+
+- Icon.
+- Heading.
+- Description.
+- Optional functional action.
+
+### ErrorState
+
+Reusable error presentation with:
+
+- Clear explanation.
+- Optional retry action.
+- Accessible error announcement.
+
+### Toast
+
+Implement a lightweight, accessible toast mechanism only if genuinely useful.
+
+Support:
+
+- Success.
+- Information.
+- Warning.
+- Error.
+
+Do not use transient toasts as the only presentation of important safety warnings.
+
+---
+
+## 15. Product-specific reusable presentation components
+
+These components may be implemented as visual primitives with typed input props, but must not claim to perform future functionality.
+
+### StatusIndicator
+
+Display states such as:
+
+- Available.
+- Unavailable.
+- Initializing.
+- Degraded.
+- Not configured.
+- Not implemented.
+
+Reuse the existing backend capability status contract.
+
+Do not create a competing status taxonomy.
+
+### RiskIndicator
+
+Presentation-only component supporting:
+
+- Low detected risk.
+- Elevated risk.
+- High risk.
+- Uncertain.
+- Monitoring unavailable.
+
+Requirements:
+
+- Explicit text label.
+- Appropriate icon.
+- Accessible colour contrast.
+- No claim that low detected risk means a verified safe caller.
+- No random or fabricated risk value.
+
+Do not connect this component to an actual risk engine yet.
+
+### VoiceActionButton
+
+Reusable large microphone-oriented action component.
+
+Props should support:
+
+- Accessible label.
+- Description.
+- Visual state.
+- Disabled state.
+- Loading state.
+- Callback when activated.
+
+Possible presentation states:
+
+- Idle.
+- Listening.
+- Processing.
+- Warning.
+- Unavailable.
+
+These states may be demonstrated in the component preview page only.
+
+Do not request microphone permission in Module 01.
+
+Do not simulate live audio processing in the actual application.
+
+### VoiceStatusDisplay
+
+Presentation component for future use in Modules 04 and 06.
+
+Requirements:
+
+- Clearly readable status.
+- Optional waveform illustration.
+- Reduced-motion support.
+- Distinct unavailable state.
+- No misleading animation when no audio is being processed.
+
+### SafetyInstructionCard
+
+Reusable prominent instruction component.
+
+Future examples:
+
+- Do not transfer money.
+- End the suspicious call.
+- Verify the caller independently.
+- Contact a trusted person.
+
+Module 01 should implement the presentation contract only.
+
+### LargeActionTile
+
+Reusable elder-friendly action tile.
+
+Support:
+
+- Icon.
+- Heading.
+- Short supporting text.
+- Large touch target.
+- Accessible button or link semantics.
+
+### PageHeader
+
+Reusable page heading component with:
+
+- Title.
+- Description.
+- Optional breadcrumb.
+- Optional actions.
+
+### FeatureAvailabilityNotice
+
+Clearly communicate when a feature is:
+
+- Not implemented.
+- Unavailable.
+- Awaiting configuration.
+
+Never imply that a disabled feature is actively protecting users.
+
+---
+
+# SUBMODULE 01.3 — RESPONSIVE NAVIGATION AND APPLICATION LAYOUT
+
+## 16. Application layout architecture
+
+Implement three reusable layout variants.
+
+### PublicLayout
+
+Used for the public product landing experience.
+
+Includes:
+
+- Responsive header.
+- Brand logo.
+- Main navigation.
+- Language selector.
+- Accessibility preferences entry.
+- Main content region.
+- Footer.
+
+### ElderLayout
+
+Used in future elder-facing protection workflows.
+
+Design principles:
+
+- Simplified navigation.
+- Large controls.
+- Clear heading.
+- Minimal distractions.
+- Easy return to a known starting point.
+- Visible accessibility controls.
+- Language selection.
+- No dense technical information.
+
+### GuardianLayout
+
+Used in future guardian workflows.
+
+Design principles:
+
+- Clear navigation.
+- Responsive content area.
+- Information-rich but uncluttered layout.
+- Desktop-friendly structure.
+- Mobile adaptation.
+- Consistent page headers.
+
+Do not implement actual guardian business functionality.
+
+Layout variants can be demonstrated through a clearly labelled component-preview route.
+
+---
+
+## 17. Responsive navigation
+
+### Desktop
+
+Implement a clean top navigation for the public application.
+
+Suggested arrangement:
+
+Left:
+
+- RUKO logo.
+
+Center or adjacent navigation:
+
+- Home.
+- How it works.
+- Accessibility or safety information where appropriate.
+
+Right:
+
+- Language selector.
+- System status or diagnostics entry.
+- Context-appropriate primary action.
+
+All navigation controls must have functional destinations.
+
+If a feature is not implemented, either omit the action or show an explicitly unavailable state.
+
+Do not create links to nonexistent working product features.
+
+### Mobile
+
+Implement a responsive header with:
+
+- Compact brand logo.
+- Accessible language control.
+- Accessible menu trigger if needed.
+
+Mobile menus must:
+
+- Be keyboard accessible.
+- Manage focus appropriately.
+- Close on navigation.
+- Avoid horizontal overflow.
+- Not hide critical actions behind excessive navigation layers.
+
+### Guardian navigation
+
+Prepare a reusable sidebar or desktop navigation component.
+
+Future destinations may include:
+
+- Overview.
+- Active incidents.
+- Trusted contacts.
+- Incident reports.
+- Settings.
+
+In Module 01, do not present these as operational business pages.
+
+Use a clearly labelled preview to demonstrate the layout.
+
+### Navigation accessibility
+
+Include:
+
+- Semantic navigation elements.
+- Current-page indication.
+- Visible focus.
+- Skip-to-content link.
+- Logical keyboard order.
+- Accessible mobile menu controls.
+
+---
+
+## 18. Actual routes for Module 01
+
+Preserve:
+
+- `/`
+- `/system`
+- Unknown-route handling.
+
+Add:
+
+- `/settings/accessibility`
+- `/ui-preview`
+
+The `/ui-preview` route is a development and component demonstration page, not a product feature.
+
+Gate it through an appropriate development/local configuration where practical.
+
+Do not expose unnecessary internal diagnostics or component-test tooling in a future public production build.
+
+Document the route.
+
+Do not implement fake operational routes such as `/protect`, `/call`, `/guardian`, `/incidents` or `/lab`.
+
+These routes will be introduced by their relevant modules.
+
+Future route names can be centralized in route configuration without creating misleading pages.
+
+---
+
+## 19. Landing page redesign
+
+Replace the temporary foundation homepage with a polished RUKO product introduction.
+
+Preserve existing backend connectivity and foundation-status functionality.
+
+The homepage should communicate both:
+
+1. The intended product vision.
+2. The honest current implementation status.
+
+### Section A — Navigation
+
+Create a clean, premium light-theme header.
+
+Requirements:
+
+- RUKO logo.
+- Functional navigation.
+- Language selector.
+- Accessible layout.
+- Appropriate mobile behaviour.
+
+### Section B — Hero
+
+Suggested headline:
+
+"When scams attack through voice, defence should speak back."
+
+Alternative headline:
+
+"Your voice. Your safety. Your peace of mind."
+
+Supporting description:
+
+"RUKO is being built to help protect elderly Indians from coercive phone scams through intelligent voice intervention and trusted-family support."
+
+The hero should establish a strong visual hierarchy.
+
+Use a restrained custom SVG illustration or component-based visual showing the product concept.
+
+Possible concept:
+
+- Incoming call.
+- Shield and waveform.
+- Family connection.
+- A simple protection workflow.
+
+Any product visual must be labelled as an illustrative concept if it represents functionality not yet implemented.
+
+Do not create animated fake scam detection.
+
+Suggested functional primary action:
+
+"View prototype status"
+
+Destination:
+
+`/system`
+
+Suggested secondary action:
+
+"Explore how RUKO works"
+
+Destination:
+
+A real section of the homepage.
+
+### Section C — The problem
+
+Explain the problem concisely:
+
+- Authority impersonation.
+- Psychological pressure.
+- Victim isolation.
+- Financial manipulation.
+
+Do not include unverified numerical statistics.
+
+Do not copy competitor claims.
+
+Use clear typography and restrained iconography.
+
+### Section D — How RUKO is intended to work
+
+Present the planned workflow:
+
+Detect → Intervene → Protect → Connect → Verify → Resolve.
+
+Create reusable workflow cards or a responsive process component.
+
+Explicitly label this as the planned protection workflow.
+
+Do not imply that these steps are implemented yet.
+
+### Section E — Designed for people
+
+Present two user experiences:
+
+#### Elder
+
+- Large controls.
+- Regional-language interaction.
+- Clear spoken guidance.
+- Accessible safety experience.
+
+#### Guardian
+
+- Clear alerts.
+- Incident context.
+- Trusted family connection.
+- Safety confirmation.
+
+Again, clearly distinguish planned product capabilities from current implementation.
+
+### Section F — Language inclusion
+
+Present the supported interface languages introduced in this module.
+
+- English.
+- हिंदी.
+- తెలుగు.
+- தமிழ்.
+- বাংলা.
+
+Make clear that interface localization does not establish that speech recognition already supports those languages.
+
+### Section G — Prototype status
+
+Use the existing real backend capability endpoint.
+
+Display:
+
+- Backend connection.
+- Current version.
+- Available foundation capability.
+- Pending product capabilities.
+
+Provide a functional link to full diagnostics.
+
+Do not fabricate availability.
+
+### Section H — Footer
+
+Include:
+
+- RUKO branding.
+- Concise product description.
+- Functional internal navigation.
+- Accessibility settings link.
+- Application version.
+- Hackathon identification.
+- Appropriate prototype limitation statement.
+
+Do not include invented social media accounts, policies, company registrations or legal claims.
+
+---
+
+## 20. Landing page visual layout
+
+Desktop design:
+
+- Maximum content width approximately 1200–1320px.
+- Strong but balanced headline.
+- Adequate whitespace.
+- Two-column hero when appropriate.
+- Compact navigation.
+- Clear visual rhythm between sections.
+- Restrained illustration.
+- Consistent section headings.
+
+Mobile design:
+
+- Single-column content.
+- Natural headline wrapping.
+- No horizontal overflow.
+- Full-width important actions where useful.
+- Readable regional-language text.
+- Appropriate touch targets.
+- No oversized decorative elements that push essential information offscreen.
+
+Avoid excessive container nesting.
+
+Avoid placing every section inside a heavy card.
+
+Use whitespace, typography and alignment to establish hierarchy.
+
+---
+
+## 21. System diagnostics redesign
+
+Preserve existing working functionality from Module 00.
+
+Refactor the presentation to use the new design system.
+
+Display:
+
+- Actual backend status.
+- Application version.
+- Runtime mode.
+- Last successful health check.
+- Real capability statuses.
+- Clear unavailable reasons.
+- Working refresh control.
+
+Handle:
+
+- Loading.
+- Connected.
+- Disconnected.
+- Invalid API response.
+- Retry.
+- Partial capability loading.
+
+Do not duplicate the API client.
+
+Do not hardcode capability values into the UI.
+
+Do not introduce mock operational statuses.
+
+---
+
+# SUBMODULE 01.4 — ELDER ACCESSIBILITY COMPONENTS
+
+## 22. Accessibility standards
+
+Use WCAG 2.2 AA as the design and testing target.
+
+Do not claim formal WCAG conformance or certification based only on automated tests.
+
+Target:
+
+- Text contrast of at least 4.5:1 for normal text.
+- At least 3:1 for qualifying large text.
+- Appropriate non-text contrast for meaningful controls.
+- Visible focus states.
+- Logical reading order.
+- Keyboard navigation.
+- Semantic headings.
+- Accessible form labels.
+- Understandable error messages.
+- Appropriate live-region announcements.
+
+For elder-facing primary interactions, exceed ordinary minimum touch-target expectations.
+
+Aim for approximately 48–56px minimum control dimensions, with larger dimensions for primary safety actions.
+
+Ensure controls are not placed so close together that accidental activation becomes likely.
+
+---
+
+## 23. Accessibility preferences
+
+Create a centralized accessibility preferences provider or equivalent typed state mechanism.
+
+Implement:
+
+### Text size
+
+Options:
+
+- Standard.
+- Large.
+- Extra large.
+
+Preferences should affect relevant typography throughout the application.
+
+Do not simply scale the entire browser viewport using CSS transforms.
+
+Use appropriate scalable typography tokens.
+
+### Enhanced contrast
+
+Provide an optional enhanced-contrast mode while remaining within the light theme.
+
+It must improve readability through:
+
+- Stronger foreground colours.
+- More visible borders.
+- Clear focus states.
+- Reduced reliance on subtle surface differences.
+
+Do not turn this into a dark theme.
+
+### Reduced motion
+
+Respect the operating system's `prefers-reduced-motion` setting.
+
+Allow the user to request reduced motion independently.
+
+Disable or simplify nonessential animations.
+
+Do not remove useful status information.
+
+### Elder interface preference
+
+Provide an option to enable larger controls and simplified presentation.
+
+This is a visual preference, not an authenticated user role.
+
+Do not use it as an authorization mechanism.
+
+### Persistence
+
+Store non-sensitive accessibility preferences locally.
+
+Use safe localStorage handling:
+
+- Validate stored data.
+- Recover from invalid or corrupted values.
+- Handle unavailable storage.
+- Avoid storing sensitive user information.
+- Provide sensible defaults.
+
+Do not introduce server-side persistence before Module 02.
+
+### Reset
+
+Provide a functional reset-to-defaults control.
+
+---
+
+## 24. Accessibility settings page
+
+Route:
+
+`/settings/accessibility`
+
+Create a polished settings page containing:
+
+- Clear page heading.
+- Short explanation.
+- Text size controls.
+- Enhanced contrast toggle.
+- Reduced motion toggle.
+- Larger controls preference.
+- Live preview of readable text and an action button.
+- Reset preferences.
+- Navigation back to the application.
+
+All controls must genuinely work.
+
+Persist preferences across reloads.
+
+Do not introduce fake settings.
+
+Use immediate application of visual preferences where appropriate.
+
+---
+
+## 25. Elder-friendly interaction primitives
+
+Implement reusable components for future modules:
+
+### ElderActionButton
+
+- Large touch target.
+- Clear verb-based label.
+- Accessible focus.
+- Appropriate icon.
+- Consistent disabled and loading states.
+
+### ElderStatusPanel
+
+- Large status heading.
+- Brief explanation.
+- Clear icon.
+- Optional functional action.
+- No dense technical terminology.
+
+### Accessible confirmation dialog
+
+- Clear question.
+- Explicit action labels.
+- Large controls.
+- Sensible default focus.
+- No ambiguous "OK" when a more descriptive label is possible.
+
+### Accessible instructions
+
+Reusable presentation for short instructions.
+
+Prefer:
+
+- One action at a time.
+- Plain language.
+- Direct statements.
+- Short sentences.
+- Visible headings.
+
+### Screen-reader announcements
+
+Provide a reusable accessible announcement mechanism where appropriate.
+
+Use:
+
+- `role="status"` or polite live regions for nonurgent updates.
+- Assertive announcements only for genuinely urgent information.
+
+Do not repeatedly announce irrelevant animation or cosmetic changes.
+
+---
+
+## 26. Accessibility edge cases
+
+Test:
+
+- Keyboard-only navigation.
+- Browser zoom at 200%.
+- Large and extra-large text preferences.
+- Long translated strings.
+- Indian-script line wrapping.
+- Mobile width of 320–360px.
+- Reduced-motion settings.
+- High-contrast preferences.
+- Focus restoration after dialog closure.
+- Input error announcements.
+- Disabled controls.
+
+Avoid clipping, overlapping text or inaccessible menus.
+
+---
+
+# SUBMODULE 01.5 — LOCALIZATION INFRASTRUCTURE
+
+## 27. Localization architecture
+
+Implement maintainable application localization using `i18next` and `react-i18next`, or an equivalently robust typed solution.
+
+Supported interface locales:
+
+| Language | Locale |
+|---|---|
+| English | en-IN |
+| Hindi | hi-IN |
+| Telugu | te-IN |
+| Tamil | ta-IN |
+| Bengali | bn-IN |
+
+Use stable locale identifiers consistently.
+
+Separate user-interface language from future speech-recognition language and future text-to-speech capability.
+
+Selecting Telugu as the interface language must not imply Telugu speech recognition is operational.
+
+---
+
+## 28. Translation resource organization
+
+Use a modular structure such as:
+
+```text
+frontend/src/i18n/
+├── index.ts
+├── config.ts
+├── types.ts
+├── languageRegistry.ts
+├── storage.ts
+└── locales/
+    ├── en-IN/
+    │   ├── common.json
+    │   ├── navigation.json
+    │   ├── landing.json
+    │   ├── system.json
+    │   └── accessibility.json
+    ├── hi-IN/
+    ├── te-IN/
+    ├── ta-IN/
+    └── bn-IN/
+```
+
+All supported languages should have equivalent namespaces.
+
+Do not create one enormous translation file containing the entire application.
+
+Future feature modules should introduce their own translation namespaces when needed.
+
+Use consistent translation keys.
+
+Example:
+
+```json
+{
+  "actions": {
+    "continue": "Continue",
+    "cancel": "Cancel",
+    "retry": "Try again",
+    "back": "Go back",
+    "close": "Close"
+  },
+  "status": {
+    "available": "Available",
+    "unavailable": "Unavailable",
+    "loading": "Loading",
+    "notImplemented": "Not implemented"
+  }
+}
+```
+
+Avoid string concatenation that creates grammatically incorrect translations.
+
+Use parameter interpolation and pluralization where appropriate.
+
+---
+
+## 29. Language selector
+
+Create a reusable language selector component.
+
+Display native language names:
+
+- English.
+- हिंदी.
+- తెలుగు.
+- தமிழ்.
+- বাংলা.
+
+Requirements:
+
+- Keyboard accessible.
+- Clearly labelled.
+- Current language visibly indicated.
+- Works on desktop and mobile.
+- Does not rely on country flags.
+- Handles long language names.
+- Persists selection.
+- Updates the document `lang` attribute.
+- Updates appropriate regional font family.
+- Preserves the current application route when changing languages.
+
+Do not reload the entire application unnecessarily.
+
+---
+
+## 30. Translation coverage
+
+Translate all user-facing strings introduced in Module 01, including:
+
+- Navigation.
+- Homepage.
+- Headings.
+- Buttons.
+- Accessibility settings.
+- Error messages.
+- Loading states.
+- Empty states.
+- Capability status labels.
+- System diagnostics headings.
+- Basic prototype limitation notices.
+- Footer.
+
+Do not leave substantial sections in English while presenting the language as fully translated.
+
+Technical identifiers such as API endpoint names and capability IDs may remain unchanged.
+
+Backend capability reasons that are not yet localized should either map to known translation keys where practical or be clearly presented using an English fallback.
+
+Do not silently fabricate localized backend content.
+
+---
+
+## 31. Regional-language quality
+
+Use natural and respectful Indian-language phrasing.
+
+Avoid literal machine-translated wording where it creates confusion.
+
+Pay particular attention to:
+
+- Safety-related terminology.
+- Scam-risk language.
+- Instructions.
+- Consent-related wording.
+- Accessibility labels.
+
+For future-facing safety text, prefer cautious wording.
+
+Do not claim:
+
+"This caller is definitely a criminal."
+
+Prefer:
+
+"This conversation may be unsafe."
+
+Maintain a glossary for consistent product terminology.
+
+Create:
+
+`docs/LOCALIZATION.md`
+
+Document:
+
+- Supported locales.
+- Translation structure.
+- Fallback behaviour.
+- Font handling.
+- Glossary.
+- How to add translations.
+- Translation review limitations.
+
+Mark translations as requiring native-speaker review before use in real-world safety-critical deployment where such review has not occurred.
+
+---
+
+## 32. Localization fallback and validation
+
+Default language:
+
+English, `en-IN`.
+
+Requirements:
+
+- Missing translation keys fall back to English.
+- Invalid stored language values recover to English.
+- Browser language detection is optional and must not override an explicit user preference.
+- Missing translation resources must not crash the application.
+- Translation keys should not appear directly in the UI.
+- Language state should remain consistent across navigation.
+
+Create a translation validation script or test that checks:
+
+- Required locales exist.
+- Required namespaces exist.
+- Required keys exist.
+- Invalid JSON is detected.
+- Missing keys are reported.
+- Unexpected locale identifiers are rejected.
+
+---
+
+# 33. PROPOSED FRONTEND FILE STRUCTURE
+
+Adapt the existing structure rather than rebuilding it.
+
+```text
+frontend/src/
+├── app/
+│   ├── App.tsx
+│   ├── providers.tsx
+│   └── router.tsx
+│
+├── components/
+│   ├── ui/
+│   │   ├── Button.tsx
+│   │   ├── IconButton.tsx
+│   │   ├── Card.tsx
+│   │   ├── Badge.tsx
+│   │   ├── Input.tsx
+│   │   ├── Select.tsx
+│   │   ├── Checkbox.tsx
+│   │   ├── Switch.tsx
+│   │   ├── Dialog.tsx
+│   │   ├── Tooltip.tsx
+│   │   ├── Alert.tsx
+│   │   ├── Skeleton.tsx
+│   │   ├── Spinner.tsx
+│   │   └── Separator.tsx
+│   │
+│   ├── brand/
+│   │   ├── RukoLogo.tsx
+│   │   └── RukoSymbol.tsx
+│   │
+│   ├── layout/
+│   │   ├── PublicLayout.tsx
+│   │   ├── ElderLayout.tsx
+│   │   ├── GuardianLayout.tsx
+│   │   ├── PageContainer.tsx
+│   │   └── PageHeader.tsx
+│   │
+│   ├── navigation/
+│   │   ├── Header.tsx
+│   │   ├── Footer.tsx
+│   │   ├── MobileMenu.tsx
+│   │   ├── GuardianSidebar.tsx
+│   │   ├── LanguageSelector.tsx
+│   │   └── SkipLink.tsx
+│   │
+│   ├── accessibility/
+│   │   ├── ElderActionButton.tsx
+│   │   ├── ElderStatusPanel.tsx
+│   │   ├── LargeActionTile.tsx
+│   │   └── LiveAnnouncement.tsx
+│   │
+│   ├── safety/
+│   │   ├── RiskIndicator.tsx
+│   │   ├── VoiceActionButton.tsx
+│   │   ├── VoiceStatusDisplay.tsx
+│   │   └── SafetyInstructionCard.tsx
+│   │
+│   └── feedback/
+│       ├── ErrorBoundary.tsx
+│       ├── ErrorState.tsx
+│       ├── EmptyState.tsx
+│       └── FeatureAvailabilityNotice.tsx
+│
+├── features/
+│   ├── foundation/
+│   │   ├── components/
+│   │   └── pages/
+│   │
+│   ├── landing/
+│   │   ├── components/
+│   │   │   ├── HeroSection.tsx
+│   │   │   ├── ProblemSection.tsx
+│   │   │   ├── WorkflowSection.tsx
+│   │   │   ├── UserExperiencesSection.tsx
+│   │   │   ├── LanguageSection.tsx
+│   │   │   └── PrototypeStatusSection.tsx
+│   │   └── pages/
+│   │       └── LandingPage.tsx
+│   │
+│   ├── accessibility/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── hooks/
+│   │   ├── storage/
+│   │   ├── types/
+│   │   └── pages/
+│   │       └── AccessibilitySettingsPage.tsx
+│   │
+│   └── ui-preview/
+│       ├── components/
+│       └── pages/
+│           └── UIPreviewPage.tsx
+│
+├── i18n/
+│   ├── index.ts
+│   ├── languageRegistry.ts
+│   └── locales/
+│
+├── styles/
+│   ├── globals.css
+│   ├── tokens.css
+│   ├── typography.css
+│   ├── accessibility.css
+│   └── animations.css
+│
+├── hooks/
+├── lib/
+├── services/
+├── config/
+├── types/
+└── test/
+```
+
+This is a responsibility reference, not a requirement to create every listed file regardless of need.
+
+Avoid empty directories and unused abstractions.
+
+Keep every handwritten source file below the maximum 500-line limit.
+
+Split large translation resources and preview sections into maintainable files.
+
+---
+
+# 34. COMPONENT PREVIEW ENVIRONMENT
+
+Implement a clearly labelled component-preview route.
+
+Purpose:
+
+- Inspect reusable components.
+- Verify visual variants.
+- Test accessibility.
+- Exercise layout variants.
+- Inspect regional-language typography.
+- Demonstrate future presentation components honestly.
+
+Include sections for:
+
+1. Brand assets.
+2. Colour tokens.
+3. Typography.
+4. Buttons and icon buttons.
+5. Cards and badges.
+6. Inputs and selection controls.
+7. Dialogs.
+8. Loading and error states.
+9. Elder accessibility components.
+10. Risk presentation components.
+11. Voice action presentation.
+12. Layout previews.
+13. Localization examples.
+
+All controls that are interactive in the preview must perform a corresponding preview action.
+
+Clearly label example data and visual states as component demonstrations.
+
+Do not generate fake business events.
+
+For example:
+
+- A high-risk component may display an explicitly labelled sample state.
+- A voice component may demonstrate its visual listening state.
+- It must not imply actual microphone capture.
+- A guardian alert example must not imply a real notification was sent.
+
+Do not add an unnecessary Storybook build system if the lightweight preview route is sufficient.
+
+---
+
+# 35. RESPONSIVE DESIGN VERIFICATION
+
+Test rendered application at:
+
+| Device class | Width |
+|---|---:|
+| Small mobile | 320px |
+| Mobile | 360px |
+| Large mobile | 430px |
+| Tablet | 768px |
+| Small desktop | 1024px |
+| Desktop | 1440px |
+| Wide desktop | 1920px |
+
+Verify:
+
+- No unintended horizontal scrolling.
+- No clipped controls.
+- No overlapping sections.
+- Appropriate text wrapping.
+- Navigation usability.
+- Correct card stacking.
+- Usable dialogs.
+- Comfortable spacing.
+- Accessibility preference compatibility.
+- Regional-language layout compatibility.
+
+Do not claim responsiveness merely because Tailwind breakpoints are present.
+
+Inspect actual rendered pages using browser automation where available.
+
+---
+
+# 36. SECURITY AND PRIVACY REQUIREMENTS
+
+Module 01 is predominantly frontend work, but it must preserve existing security commitments.
+
+Requirements:
+
+- Do not request microphone access.
+- Do not access call data.
+- Do not collect phone numbers.
+- Do not introduce authentication placeholders that appear secure.
+- Do not store sensitive data in localStorage.
+- Do not log user preference values unnecessarily.
+- Do not expose private backend configuration.
+- Do not render untrusted HTML.
+- Avoid `dangerouslySetInnerHTML`.
+- Keep system diagnostics limited to the existing safe API contracts.
+- Do not add unnecessary analytics or external trackers.
+- Do not introduce externally hosted runtime dependencies without justification.
+
+Accessibility preferences and language preferences are permitted local state.
+
+They are not security credentials.
+
+---
+
+# 37. TESTING REQUIREMENTS
+
+Preserve all existing Module 00 tests.
+
+Update tests where the intended UI changes, while preserving their original behavioural coverage.
+
+Do not delete tests simply because a redesign breaks selectors.
+
+Prefer accessible queries such as `getByRole` and visible labels.
+
+## Component tests
+
+Write representative tests for:
+
+- Button variants and interactions.
+- Disabled and loading button behaviour.
+- Accessible icon buttons.
+- Inputs and associated error messages.
+- Checkbox and switch interactions.
+- Dialog focus and keyboard behaviour.
+- Alert presentation.
+- Error and empty states.
+- Status indicators.
+- Elder action components.
+- Voice presentation components.
+
+Test meaningful behaviour rather than every cosmetic class.
+
+## Navigation tests
+
+Verify:
+
+- Public navigation works.
+- Mobile navigation opens and closes.
+- Language changes preserve the current route.
+- System diagnostics remain accessible.
+- Accessibility settings remain accessible.
+- Unknown routes render the not-found page.
+- Skip-to-content behaviour works.
+- No navigation leads to a falsely operational feature.
+
+## Accessibility preferences tests
+
+Verify:
+
+- Default preferences.
+- Text size selection.
+- Enhanced contrast selection.
+- Reduced-motion selection.
+- Elder control-size preference.
+- Persistence.
+- Invalid storage recovery.
+- Reset behaviour.
+- Storage failure handling.
+
+## Localization tests
+
+Verify:
+
+- English default.
+- All supported locales load.
+- Language switching changes visible strings.
+- Language selection persists.
+- Document language updates.
+- Missing translations fall back correctly.
+- Invalid saved locale is handled.
+- Translation namespaces contain required keys.
+
+## Foundation regression tests
+
+Preserve verification of:
+
+- Backend status.
+- Actual capability rendering.
+- Backend failure handling.
+- Refresh functionality.
+- API request cancellation.
+- Typed API error handling.
+- Unknown-route handling.
+
+---
+
+# 38. BROWSER AND ACCESSIBILITY TESTING
+
+Use Playwright or existing browser tooling if available.
+
+The previous module could not produce actual screenshots because of its reported CLI-only environment.
+
+For Module 01, attempt headless-browser verification.
+
+If Playwright browsers can be installed safely, use them for:
+
+- Actual page rendering.
+- Desktop screenshots.
+- Mobile screenshots.
+- Accessibility checks.
+- Navigation verification.
+- Locale switching.
+- Overflow detection.
+
+Use a separate browser test directory or appropriate modular test organization.
+
+Use Axe where compatible.
+
+Test the actual rendered application rather than a static screenshot mockup.
+
+Capture screenshots of:
+
+1. Landing page — desktop, English.
+2. Landing page — mobile, English.
+3. Landing page — mobile, Telugu.
+4. Landing page — mobile, Hindi.
+5. System diagnostics page.
+6. Accessibility settings page.
+7. Large-text accessibility mode.
+8. Enhanced-contrast light mode.
+9. Component preview page.
+10. Elder layout preview.
+11. Guardian layout preview.
+
+If automated screenshot tooling is genuinely unavailable, report the exact limitation.
+
+Do not fabricate screenshots.
+
+Record browser test results separately from Vitest results.
+
+Automated accessibility checks do not constitute full accessibility certification.
+
+---
+
+# 39. PERFORMANCE REQUIREMENTS
+
+The foundation should remain lightweight.
+
+Requirements:
+
+- Do not add heavy ML packages.
+- Avoid unnecessary frontend libraries.
+- Avoid importing an entire icon library when individual icons suffice.
+- Optimize font assets.
+- Use local SVG assets.
+- Avoid large raster illustrations.
+- Avoid excessive animations.
+- Do not add video backgrounds.
+- Keep initial rendering responsive.
+- Avoid unnecessary network requests.
+- Avoid loading developer preview assets in the main user experience where practical.
+
+Measure and report the actual production build asset sizes.
+
+Compare them with the previous build where evidence is available.
+
+If bundle size increases significantly, identify why.
+
+Do not invent performance measurements.
+
+---
+
+# 40. DOCKER AND REGRESSION REQUIREMENTS
+
+Preserve the verified Docker architecture.
+
+The application must still start using:
+
+`docker compose up --build`
+
+The main application must remain available at:
+
+`http://localhost:3000`
+
+Do not introduce a mandatory `.env` file.
+
+Do not introduce mandatory provider keys.
+
+Do not introduce a separate runtime font service.
+
+Verify:
+
+- Docker Compose validation.
+- Production frontend compilation.
+- Docker image build.
+- Container startup.
+- Healthy container status.
+- Non-root runtime preserved.
+- Existing API endpoints operational.
+- Direct navigation to new frontend routes.
+- Existing smoke tests pass.
+- Appropriate missing-static-asset behaviour.
+- Restart behaviour if relevant configuration changed.
+
+Extend the smoke tests where necessary to verify new application routes.
+
+The existing foundation smoke-test checks must not regress.
+
+---
+
+# 41. DOCUMENTATION REQUIREMENTS
+
+Update:
+
+- `README.md`
+- `docs/STATUS.md`
+- `docs/BUILD_LOG.md`
+- `docs/MODULE_ROADMAP.md`
+- `docs/ARCHITECTURE.md`, if applicable.
+- `docs/ENGINEERING_STANDARDS.md`, if applicable.
+
+Create:
+
+### `docs/DESIGN_SYSTEM.md`
+
+Document:
+
+- Brand personality.
+- Logo usage.
+- Colour tokens.
+- Typography.
+- Regional fonts.
+- Spacing.
+- Shape.
+- Elevation.
+- Component variants.
+- Accessibility standards.
+- Motion guidelines.
+- Responsive layout conventions.
+- How future modules should use the design system.
+
+### `docs/ACCESSIBILITY.md`
+
+Document:
+
+- Accessibility design target.
+- Elder control-size requirements.
+- Text size preferences.
+- Enhanced contrast.
+- Reduced motion.
+- Keyboard interaction.
+- Focus management.
+- Screen-reader behaviour.
+- Automated testing results.
+- Remaining manual review limitations.
+
+### `docs/LOCALIZATION.md`
+
+Document:
+
+- Supported locales.
+- Translation resource structure.
+- Language selection.
+- Persistence.
+- Fallback behaviour.
+- Font handling.
+- Translation validation.
+- Safety terminology.
+- Native-speaker review requirements.
+
+Do not mark future business modules as complete.
+
+---
+
+# 42. OUT-OF-SCOPE FEATURES
+
+Do not implement:
+
+- User authentication.
+- Database persistence for user identities.
+- Guardian pairing.
+- Trusted-contact registry.
+- Call screening backend.
+- WebRTC.
+- Audio capture.
+- Whisper.
+- Voice activity detection.
+- Scam-pattern detection.
+- Risk scoring engine.
+- Actual spoken intervention.
+- Actual guardian notification.
+- AI call takeover.
+- Cybercrime report generation.
+- Evaluation benchmarks.
+- Automatic police dispatch.
+- Native Android integrations.
+
+Do not create fake replacements for these features.
+
+The purpose of Module 01 is to create the reusable visual, interaction and accessibility foundation for them.
+
+---
+
+# 43. EXECUTION ORDER
+
+Implement in this exact general order:
+
+1. Inspect the approved repository.
+2. Read existing architecture and engineering documentation.
+3. Establish a concise implementation plan.
+4. Review dependencies.
+5. Implement centralized design tokens.
+6. Implement typography and regional fonts.
+7. Implement original branding.
+8. Implement reusable UI primitives.
+9. Implement application layouts.
+10. Implement responsive navigation.
+11. Implement accessibility preference infrastructure.
+12. Implement elder-friendly components.
+13. Implement localization infrastructure.
+14. Create translation resources.
+15. Redesign the actual landing page.
+16. Refactor system diagnostics presentation.
+17. Implement accessibility settings.
+18. Implement component preview environment.
+19. Add component and feature tests.
+20. Run frontend quality checks.
+21. Run backend regression checks.
+22. Inspect actual rendered application.
+23. Fix visual and accessibility issues.
+24. Run Docker build and smoke tests.
+25. Run source-file size checker.
+26. Complete documentation.
+27. Review Git changes.
+28. Provide the final implementation report.
+
+Do not begin Module 02.
+
+---
+
+# 44. MODULE 01 ACCEPTANCE GATE
+
+## 01.1 — Design tokens, typography and colours
+
+- [ ] Centralized semantic colour tokens exist.
+- [ ] Light theme is enforced.
+- [ ] Original RUKO brand assets exist.
+- [ ] Typography system is implemented.
+- [ ] Regional-language fonts are available.
+- [ ] Fonts do not depend on runtime external requests.
+- [ ] Spacing and radius conventions are documented.
+- [ ] Critical text colour combinations meet the intended contrast targets.
+
+## 01.2 — Reusable UI library
+
+- [ ] Reusable typed components exist.
+- [ ] Buttons have functional states.
+- [ ] Form controls have accessible labels.
+- [ ] Dialogs manage focus appropriately.
+- [ ] Loading, error and empty states are reusable.
+- [ ] Elder and safety presentation components exist.
+- [ ] No fake product functionality exists.
+- [ ] Components have meaningful tests.
+
+## 01.3 — Responsive navigation and application shell
+
+- [ ] Public layout implemented.
+- [ ] Elder layout implemented.
+- [ ] Guardian layout implemented.
+- [ ] Responsive navigation works.
+- [ ] Landing page redesigned.
+- [ ] Existing diagnostics preserved.
+- [ ] Accessibility settings route works.
+- [ ] Component preview route works.
+- [ ] Unknown routes remain handled.
+- [ ] No unintended horizontal overflow.
+
+## 01.4 — Elder accessibility
+
+- [ ] Large controls implemented.
+- [ ] Text size preference works.
+- [ ] Enhanced contrast works.
+- [ ] Reduced motion works.
+- [ ] Elder interface preference works.
+- [ ] Preferences persist.
+- [ ] Preferences reset correctly.
+- [ ] Keyboard navigation works.
+- [ ] Screen-reader semantics implemented.
+- [ ] Automated accessibility results recorded.
+- [ ] Remaining manual accessibility limitations documented.
+
+## 01.5 — Localization
+
+- [ ] English interface available.
+- [ ] Hindi interface available.
+- [ ] Telugu interface available.
+- [ ] Tamil interface available.
+- [ ] Bengali interface available.
+- [ ] Language switching works.
+- [ ] Language preference persists.
+- [ ] Document language updates.
+- [ ] Font selection handles regional scripts.
+- [ ] Translation fallback works.
+- [ ] Translation resources are validated.
+- [ ] Localization documentation exists.
+
+## Regression acceptance
+
+- [ ] Existing backend tests pass.
+- [ ] Existing frontend behaviour remains functional.
+- [ ] New frontend tests pass.
+- [ ] TypeScript strict checking passes.
+- [ ] Frontend lint passes.
+- [ ] Production build passes.
+- [ ] Docker image builds.
+- [ ] Docker container starts without credentials.
+- [ ] Docker smoke tests pass.
+- [ ] Source-file size checker passes.
+- [ ] No handwritten source file exceeds 500 lines.
+- [ ] Documentation reflects actual implementation.
+
+Do not mark an unexecuted verification as PASS.
+
+---
+
+# 45. REQUIRED FINAL IMPLEMENTATION REPORT
+
+Return the following structured report.
+
+## A. Module identification
+
+- Module: 01.
+- Name: Design System & Application Shell.
+- Status: Implemented / Partially implemented / Blocked.
+- Starting Git commit.
+- Ending working-tree status.
+
+## B. Implementation summary
+
+Describe what was actually implemented.
+
+Separate completed functionality from future presentation infrastructure.
+
+## C. Submodule completion
+
+For each submodule:
+
+- Implemented features.
+- Relevant files.
+- Verification performed.
+- Remaining limitations.
+
+## D. Repository structure
+
+Provide the resulting frontend directory tree and newly added documentation.
+
+## E. Files created and modified
+
+List relevant files and their responsibilities.
+
+## F. Source-file line counts
+
+Report:
+
+- Number of handwritten source files inspected.
+- Largest handwritten source file.
+- Source-file size violations.
+- Exact checker command and result.
+
+## G. Dependencies
+
+List:
+
+- Dependencies added.
+- Actual installed versions.
+- Reason for each dependency.
+- Any dependencies removed.
+- Any material security audit changes.
+
+## H. Design system report
+
+Describe:
+
+- Final colour tokens.
+- Typography.
+- Font assets.
+- Logo assets.
+- Spacing.
+- Component variants.
+- Light-theme enforcement.
+- Responsive layout decisions.
+
+## I. Actual screenshots
+
+Provide actual rendered screenshots from browser execution.
+
+Include desktop, mobile, regional-language, accessibility and component preview examples.
+
+Clearly distinguish actual screenshots from design concepts.
+
+## J. Accessibility report
+
+Provide:
+
+- Automated accessibility tools used.
+- Exact commands.
+- Violations found.
+- Violations fixed.
+- Unresolved violations.
+- Keyboard navigation results.
+- Focus behaviour results.
+- Zoom and text-size results.
+- Contrast verification.
+- Reduced-motion verification.
+- Manual review limitations.
+
+Do not claim formal accessibility certification.
+
+## K. Localization report
+
+Provide:
+
+- Supported locale identifiers.
+- Translation namespaces.
+- Translation-key completeness results.
+- Fallback behaviour.
+- Persistence results.
+- Document-language behaviour.
+- Regional font handling.
+- Native-speaker review limitations.
+
+## L. Functional component tests
+
+Report meaningful interaction test results.
+
+## M. Regression test results
+
+Use the following table:
+
+| Verification | Exact command | Passed | Failed | Skipped | Exit code |
+|---|---|---|---|---|---|
+
+Include:
+
+- Backend tests.
+- Backend lint and formatting.
+- Frontend tests.
+- Frontend lint.
+- Type checking.
+- Production build.
+- Browser tests.
+- Translation validation.
+- Accessibility tests.
+- Source-file size checker.
+- Docker smoke tests.
+
+## N. Production asset report
+
+Provide actual:
+
+- JavaScript build size.
+- CSS build size.
+- Font asset size.
+- Other significant assets.
+- Docker image size.
+
+Do not invent missing measurements.
+
+## O. Docker verification
+
+Report:
+
+- Build result.
+- Startup result.
+- Container health.
+- Port 3000 availability.
+- No-key startup.
+- No `.env` startup.
+- Existing smoke-test results.
+- New route verification.
+
+## P. Security and privacy
+
+Describe:
+
+- Dependency concerns.
+- Local preference storage.
+- No sensitive data collection.
+- No external tracking.
+- No premature microphone access.
+- Preservation of Module 00 safeguards.
+
+## Q. Acceptance criteria
+
+Mark every mandatory criterion as:
+
+- PASS.
+- FAIL.
+- NOT TESTED.
+
+## R. Known limitations
+
+List unresolved issues.
+
+## S. Deviations
+
+Explain every meaningful deviation from this prompt.
+
+## T. Git status
+
+Report:
+
+- Current branch.
+- Starting commit.
+- Changed files.
+- Commit status.
+
+Do not push automatically.
+
+A local implementation commit may be created after all mandatory checks pass, but do not represent it as externally approved until technical review is complete.
+
+Suggested commit message:
+
+`feat: establish RUKO light-theme design system and accessible application shell`
+
+## U. Final readiness statement
+
+State whether Module 01 is ready for external technical review.
+
+Do not begin Module 02.
+
+---
+
+# FINAL DIRECTIVE
+
+Build a distinctive, professional, accessible and genuinely reusable light-theme design system for RUKO.
+
+Every subsequent feature must be able to inherit the components, layouts, accessibility preferences, typography, localization infrastructure and visual conventions implemented here.
+
+Prioritize functional quality over decorative complexity.
+
+Prioritize accessibility over fashionable but unreadable interfaces.
+
+Prioritize truthful product presentation over fake feature demonstrations.
+
+Preserve the approved Module 00 engineering foundation.
+
+Implement Module 01 now.
 
 
 
@@ -174,7 +2705,6 @@ Two clients can establish a real audio call and independently control protection
 
 
 04Ruko Voice6 submodulesMultilingual audio-processing pipeline04.1
-
 AudioWorklet capture and resampling
 
 04.2

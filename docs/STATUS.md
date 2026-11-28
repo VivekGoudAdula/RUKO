@@ -1,8 +1,8 @@
 # RUKO — Project Status
 
 **Current Version:** `0.1.0`  
-**Active Module:** Module 03 — Ruko Screen & Communication  
-**Overall Readiness:** Modules 00–03 implemented (accelerated development mode; comprehensive E2E/Axe/Docker verification deferred to Module 10/11).
+**Active Module:** Module 06 — Ruko Interrupt  
+**Overall Readiness:** Modules 00–06 implemented (accelerated development mode; comprehensive E2E/Axe/Docker verification deferred to Module 10/11).
 
 ---
 
@@ -13,10 +13,10 @@
 | 00 | Project Foundation | Implemented | Approved baseline (`fa2c88f`). |
 | 01 | Design System & Application Shell | Implemented | Approved baseline (`164b612`, `5e93366`). |
 | 02 | Sessions, Identity & Security | Implemented | SQLite + Alembic, Argon2id auth, `HttpOnly` cookies, CSRF/Origin, two-stage guardian pairing, masked trusted contacts, consent ledger, protection sessions. |
-| 03 | Ruko Screen & Communication | Implemented | Authenticated `/ws/communication` signaling, native WebRTC audio-only P2P calling, local trusted-contact call screening, `/caller` demo console, global incoming-call overlay, `/call/:callId` live call controls, Module 04/08 stream/sender boundaries. Deferred: live two-browser microphone E2E & Docker verification. |
-| 04 | Ruko Voice | Pending | — |
-| 05 | Ruko Sense | Pending | — |
-| 06 | Ruko Interrupt | Pending | — |
+| 03 | Ruko Screen & Communication | Implemented | Authenticated `/ws/communication` signaling, native WebRTC audio-only P2P calling, local trusted-contact call screening, `/caller` demo console, incoming-call overlay, `/call/:callId`. |
+| 04 | Ruko Voice | Implemented | `AudioWorklet` 16 kHz PCM16 capture, `/ws/audio/{protection_session_id}`, Silero VAD, shared CPU `Faster-Whisper` (`base`, `int8`), Mode A (WebRTC) + Mode B (`/protect/listen` two-device speakerphone), 5-locale + `auto` speech selector, Module 05 `TranscriptSegment` dispatcher. |
+| 05 | Ruko Sense | Implemented | Hybrid multilingual coercion engine (`normalization`, 12 behavioural signals + contextual false-positive safeguards, Scikit-learn char/word TF-IDF + LogisticRegression classifier, optional ONNX semantic encoder, 240s session-isolated temporal memory, explainable 0–100 risk fusion, `/ws/audio` + `/api/sense/*`, `LiveRiskPanel` on `/call/:callId` & `/protect/listen`, 5-locale `sense` i18n, privacy cleanup on `user_stop`/revocation). |
+| 06 | Ruko Interrupt | Implemented | Session-scoped state machine, deterministic safety-policy engine, 5-locale warning library + 40 bundled MP3 assets, `speechSynthesis` fallback, cooldown/dedup scheduler, WebRTC volume ducking + speakerphone echo-gate, `/ws/audio` + `/api/interrupt/*`, `InterventionPanel` on `/call/:callId` & `/protect/listen`. |
 | 07 | Ruko Guardian | Pending | — |
 | 08 | Ruko Takeover | Pending | — |
 | 09 | Ruko Rescue | Pending | — |

@@ -7,3 +7,6 @@ sqlalchemy==2.0.36
 alembic==1.14.0
 argon2-cffi==23.1.0
 phonenumbers==8.13.52
+numpy==2.5.5
+faster-whisper==1.2.1
+scikit-learn==1.9.1

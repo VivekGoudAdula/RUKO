@@ -1,0 +1,37 @@
+{
+  "panel": {
+    "title": "Ruko Interrupt — Spoken Safety Warnings",
+    "subtitle": "Plays short spoken warnings to you locally when manipulation patterns are detected.",
+    "standby": "No active warning right now. Monitoring continues calmly.",
+    "acknowledgedNote": "Warning acknowledged. Monitoring remains active for new risks.",
+    "speakerphoneLimitation": "In speakerphone mode, spoken warnings may be audible to the other caller. End the call directly on your phone if you feel unsafe."
+  },
+  "playback": {
+    "idle": "Standby",
+    "playing": "Speaking warning",
+    "completed": "Warning played",
+    "failed": "Audio failed",
+    "unavailable": "Audio unavailable (visual only)",
+    "blocked": "Audio blocked by browser"
+  },
+  "audio": {
+    "blockedTitle": "Enable spoken warnings",
+    "blockedBody": "Your browser paused automatic audio playback. Tap below to hear spoken warnings.",
+    "enableButton": "Enable spoken warnings",
+    "unavailableTitle": "Spoken audio unavailable",
+    "unavailableBody": "Spoken playback is unavailable on this device. Please read the safety instructions above."
+  },
+  "support": {
+    "title": "Consider contacting family",
+    "body": "High-risk pressure continues. When it is safe, end the call and speak with a trusted family member."
+  },
+  "controls": {
+    "acknowledge": "I understand",
+    "repeat": "Repeat warning",
+    "stopPlayback": "Stop audio",
+    "enableSpoken": "Enable spoken warnings",
+    "disableSpoken": "Mute spoken warnings",
+    "volume": "Volume",
+    "warningLanguage": "Warning language"
+  }
+}

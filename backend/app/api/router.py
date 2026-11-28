@@ -17,9 +17,12 @@ from app.api.routes import (
     guardian_invites,
     guardian_links,
     health,
+    interrupt,
     protection_sessions,
+    sense,
     trusted_contacts,
     users,
+    voice,
 )
 
 api_router = APIRouter(prefix="/api")
@@ -34,3 +37,6 @@ api_router.include_router(trusted_contacts.router)
 api_router.include_router(consents.router)
 api_router.include_router(protection_sessions.router)
 api_router.include_router(calls.router)
+api_router.include_router(voice.router)
+api_router.include_router(sense.router)
+api_router.include_router(interrupt.router)

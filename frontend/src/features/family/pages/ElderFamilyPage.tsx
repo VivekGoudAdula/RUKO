@@ -8,13 +8,14 @@ import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Switch } from '@/components/ui/Switch';
 import { apiDelete, apiGet, apiPatch, apiPost } from '@/services/apiClient';
-import type { GuardianLink, GuardianPermissions, PairingInvite } from '@/types/api';
+import type { GuardianLink, GuardianPermission, PairingInvite } from '@/types/api';
 
-const PERMISSION_KEYS: (keyof GuardianPermissions)[] = [
-  'can_view_status',
-  'can_receive_alerts',
-  'can_join_live_session',
-  'can_view_incident_summary',
+const PERMISSION_KEYS: GuardianPermission[] = [
+  'receive_risk_alerts',
+  'view_session_status',
+  'view_incident_summary',
+  'acknowledge_alerts',
+  'request_safety_check',
 ];
 
 /**
@@ -100,16 +101,18 @@ export function ElderFamilyPage(): ReactElement {
 
   const handlePermissionToggle = async (
     link: GuardianLink,
-    key: keyof GuardianPermissions,
+    key: GuardianPermission,
     value: boolean,
   ): Promise<void> => {
     setError(null);
-    const updatedPermissions: GuardianPermissions = {
-      ...link.permissions,
-      [key]: value,
-    };
+    const nextSet = new Set(link.permissions);
+    if (value) {
+      nextSet.add(key);
+    } else {
+      nextSet.delete(key);
+    }
     const res = await apiPatch<GuardianLink>(`/guardians/links/${link.id}/permissions`, {
-      permissions: updatedPermissions,
+      permissions: Array.from(nextSet),
     });
     if (!res.ok) {
       setError(res.error);
@@ -307,7 +310,7 @@ export function ElderFamilyPage(): ReactElement {
                     <Switch
                       key={key}
                       id={`perm-${link.id}-${key}`}
-                      checked={link.permissions[key]}
+                      checked={link.permissions.includes(key)}
                       onCheckedChange={(checked) => {
                         void handlePermissionToggle(link, key, checked);
                       }}

@@ -29,6 +29,15 @@ def is_allowed_ws_origin(websocket: WebSocket) -> bool:
         return True
 
     allowed = {o.lower() for o in settings.cors_origins}
+    if not settings.is_production:
+        allowed.update(
+            {
+                "http://127.0.0.1:5173",
+                "http://127.0.0.1:3000",
+                "http://127.0.0.1:8000",
+                "http://localhost:8000",
+            }
+        )
     return origin_base in allowed
 
 

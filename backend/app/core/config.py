@@ -101,10 +101,21 @@ class Settings(BaseSettings):
     ruko_call_ring_timeout_seconds: Annotated[int, Field(ge=5, le=180)] = 45
     ruko_ws_max_message_bytes: Annotated[int, Field(ge=1024, le=262144)] = 65536
 
-    # --- Future: speech model (Module 04) ---------------------------
+    # --- Speech & Voice Processing (Module 04) ----------------------
     ruko_stt_model: str = "base"
     ruko_stt_device: str = "cpu"
     ruko_stt_compute_type: str = "int8"
+    ruko_stt_cpu_threads: Annotated[int, Field(ge=1, le=32)] = 4
+    ruko_stt_num_workers: Annotated[int, Field(ge=1, le=4)] = 1
+    ruko_stt_download_root: str | None = None
+    ruko_stt_eager_load: bool = True
+    ruko_audio_sample_rate: Annotated[int, Field(ge=8000, le=48000)] = 16000
+    ruko_audio_max_buffer_seconds: Annotated[int, Field(ge=5, le=60)] = 15
+    ruko_transcript_window_seconds: Annotated[int, Field(ge=15, le=300)] = 60
+    ruko_vad_threshold: float = 0.5
+    ruko_vad_min_speech_ms: int = 250
+    ruko_vad_min_silence_ms: int = 500
+    ruko_vad_max_chunk_seconds: float = 5.0
 
     # --- Future: optional AI providers (Modules 05 / 08) -----------
     openai_api_key: str | None = None

@@ -19,6 +19,10 @@
     "manageConsentLink": "Manage in Privacy",
     "createSessionButton": "Prepare protection session",
     "tiles": {
+      "speakerphone": {
+        "title": "Protect a speakerphone call",
+        "description": "Use this device to listen to a phone call on speakerphone."
+      },
       "family": {
         "title": "Family & guardians",
         "description": "Create pairing codes and approve or disconnect guardians."

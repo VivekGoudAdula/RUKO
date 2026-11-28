@@ -11,7 +11,7 @@ import {
 } from 'react';
 import { useAuth } from '@/features/auth/context/AuthContext';
 import { apiPatch } from '@/services/apiClient';
-import { createCall, fetchIceConfig, getCall } from '../api/callsApi';
+import { createCall, fetchIceConfig } from '../api/callsApi';
 import {
   acquireMicrophoneStream,
   setStreamMuted,
@@ -21,62 +21,11 @@ import { PeerConnectionService } from '../services/peerConnectionService';
 import { CommunicationWebSocketClient } from '../services/websocketClient';
 import type {
   CallRecord,
-  CommunicationStreamBoundary,
   IceServerConfig,
   MediaConnectionState,
   WsEnvelope,
 } from '../types/call';
-
-export interface CallContextValue extends CommunicationStreamBoundary {
-  activeCall: CallRecord | null;
-  incomingCall: CallRecord | null;
-  wsConnected: boolean;
-  muted: boolean;
-  durationSeconds: number;
-  error: string | null;
-  consentRequiredForCall: boolean;
-  autoplayBlocked: boolean;
-  startCall: (recipientUsername: string, callerPhone?: string) => Promise<boolean>;
-  answerCall: (protectionRequested: boolean) => Promise<void>;
-  grantConsentAndAnswer: () => Promise<void>;
-  declineCall: () => void;
-  cancelCall: () => void;
-  endCall: () => void;
-  toggleMute: () => void;
-  toggleProtection: (enabled: boolean) => void;
-  clearError: () => void;
-  attachRemoteAudioElement: (el: HTMLAudioElement | null) => void;
-  retryAudioPlayback: () => Promise<void>;
-}
-
-const DEFAULT_CALL_CONTEXT: CallContextValue = {
-  callId: null,
-  protectionSessionId: null,
-  protectionEnabled: false,
-  mediaConnectionState: 'idle',
-  localStream: null,
-  remoteStream: null,
-  getAudioSender: () => null,
-  activeCall: null,
-  incomingCall: null,
-  wsConnected: false,
-  muted: false,
-  durationSeconds: 0,
-  error: null,
-  consentRequiredForCall: false,
-  autoplayBlocked: false,
-  startCall: () => Promise.resolve(false),
-  answerCall: () => Promise.resolve(),
-  grantConsentAndAnswer: () => Promise.resolve(),
-  declineCall: () => undefined,
-  cancelCall: () => undefined,
-  endCall: () => undefined,
-  toggleMute: () => undefined,
-  toggleProtection: () => undefined,
-  clearError: () => undefined,
-  attachRemoteAudioElement: () => undefined,
-  retryAudioPlayback: () => Promise.resolve(),
-};
+import { DEFAULT_CALL_CONTEXT, type CallContextValue } from './CallContextDefaults';
 
 const CallContext = createContext<CallContextValue>(DEFAULT_CALL_CONTEXT);
 
@@ -115,6 +64,12 @@ export function CallProvider({
 
   const activeCallRef = useRef<CallRecord | null>(null);
   activeCallRef.current = activeCall;
+  const incomingCallRef = useRef<CallRecord | null>(null);
+  incomingCallRef.current = incomingCall;
+  const mediaStateRef = useRef<MediaConnectionState>('idle');
+  mediaStateRef.current = mediaConnectionState;
+  const onNavigateRef = useRef(onNavigateToCall);
+  onNavigateRef.current = onNavigateToCall;
   const userRef = useRef(user);
   userRef.current = user;
 
@@ -272,8 +227,8 @@ export function CallProvider({
               call_id: payload.id,
               payload: offer as unknown as Record<string, unknown>,
             });
-          } else if (onNavigateToCall) {
-            onNavigateToCall(payload.id);
+          } else if (onNavigateRef.current) {
+            onNavigateRef.current(payload.id);
           }
         })();
         return;
@@ -284,7 +239,7 @@ export function CallProvider({
         if (!callId) return;
         const sdp = envelope.payload as unknown as RTCSessionDescriptionInit;
         void (async () => {
-          if (mediaConnectionState === 'idle' && !localStreamRef.current) {
+          if (mediaStateRef.current === 'idle' && !localStreamRef.current) {
             await initPeerForCall(callId);
           }
           const answer = await pcRef.current.acceptOfferAndCreateAnswer(sdp);
@@ -315,7 +270,7 @@ export function CallProvider({
       }
 
       if (envelope.type === 'call.ended') {
-        if (incomingCall?.id === payload.id || activeCallRef.current?.id === payload.id) {
+        if (incomingCallRef.current?.id === payload.id || activeCallRef.current?.id === payload.id) {
           setIncomingCall(null);
           setActiveCall(payload);
           cleanupMediaAndPeer();
@@ -352,7 +307,7 @@ export function CallProvider({
       client.disconnect();
       cleanupMediaAndPeer();
     };
-  }, [user, cleanupMediaAndPeer, initPeerForCall, onNavigateToCall, incomingCall?.id, mediaConnectionState]);
+  }, [user, cleanupMediaAndPeer, initPeerForCall]);
 
   const startCall = useCallback(
     async (recipientUsername: string, callerPhone?: string): Promise<boolean> => {
@@ -468,13 +423,6 @@ export function CallProvider({
   const clearError = useCallback((): void => {
     setError(null);
   }, []);
-
-  // Expose getCall helper for direct /call/:callId refresh if needed.
-  useEffect(() => {
-    if (!activeCall && user) {
-      void getCall;
-    }
-  }, [activeCall, user]);
 
   const value = useMemo<CallContextValue>(
     () => ({

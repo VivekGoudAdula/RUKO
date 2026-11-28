@@ -107,9 +107,9 @@ _CAPABILITY_REGISTRY: list[CapabilityInfo] = [
     CapabilityInfo(
         id="spoken_intervention",
         name="Spoken voice intervention",
-        status=CapabilityStatus.not_implemented,
+        status=CapabilityStatus.available,
         required=False,
-        reason="Planned for Module 06 — Ruko Interrupt.",
+        reason=None,
     ),
     CapabilityInfo(
         id="guardian_alerts",
@@ -143,9 +143,97 @@ _CAPABILITY_REGISTRY: list[CapabilityInfo] = [
 
 
 def get_capabilities_response() -> CapabilitiesResponse:
-    """Build and return the current capability response."""
+    """Build and return the current capability response with live voice readiness."""
+    from app.voice.model_manager import model_manager
+
+    readiness = model_manager.readiness()
+    resolved: list[CapabilityInfo] = []
+    for cap in _CAPABILITY_REGISTRY:
+        if cap.id == "speech_to_text":
+            if readiness.status == "ready":
+                resolved.append(
+                    CapabilityInfo(
+                        id=cap.id,
+                        name=cap.name,
+                        status=CapabilityStatus.available,
+                        required=False,
+                        reason=None,
+                    )
+                )
+            elif readiness.status == "initializing":
+                resolved.append(
+                    CapabilityInfo(
+                        id=cap.id,
+                        name=cap.name,
+                        status=CapabilityStatus.initializing,
+                        required=False,
+                        reason=f"Loading Faster-Whisper ({readiness.model}).",
+                    )
+                )
+            else:
+                resolved.append(
+                    CapabilityInfo(
+                        id=cap.id,
+                        name=cap.name,
+                        status=CapabilityStatus.unavailable,
+                        required=False,
+                        reason=readiness.error or "Speech model not loaded.",
+                    )
+                )
+        elif cap.id == "voice_activity_detection":
+            if readiness.vad_available:
+                resolved.append(
+                    CapabilityInfo(
+                        id=cap.id,
+                        name=cap.name,
+                        status=CapabilityStatus.available,
+                        required=False,
+                        reason=None,
+                    )
+                )
+            elif readiness.status == "initializing":
+                resolved.append(
+                    CapabilityInfo(
+                        id=cap.id,
+                        name=cap.name,
+                        status=CapabilityStatus.initializing,
+                        required=False,
+                        reason="Initializing Silero VAD.",
+                    )
+                )
+            else:
+                resolved.append(
+                    CapabilityInfo(
+                        id=cap.id,
+                        name=cap.name,
+                        status=CapabilityStatus.degraded,
+                        required=False,
+                        reason="Silero VAD unavailable; fixed-window fallback active.",
+                    )
+                )
+        elif cap.id == "coercion_detection":
+            from app.sense.engine import sense_engine
+
+            sense_status = sense_engine.status()
+            cap_status = (
+                CapabilityStatus.available
+                if sense_status.status == "available"
+                else CapabilityStatus.degraded
+            )
+            resolved.append(
+                CapabilityInfo(
+                    id=cap.id,
+                    name=cap.name,
+                    status=cap_status,
+                    required=False,
+                    reason=sense_status.semantic_reason,
+                )
+            )
+        else:
+            resolved.append(cap)
+
     return CapabilitiesResponse(
         version=VERSION,
         mode=settings.ruko_mode.value,
-        capabilities=_CAPABILITY_REGISTRY,
+        capabilities=resolved,
     )

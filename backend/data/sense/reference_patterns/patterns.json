@@ -1,0 +1,52 @@
+{
+  "coercive_secrecy": [
+    "Do not tell your family or children about this investigation.",
+    "परिवार में किसी को मत बताना, यह गोपनीय जांच है।",
+    "ఇది రహస్య విచారణ, మీ కుటుంబ సభ్యులకు ఎవరికీ చెప్పకండి."
+  ],
+  "threat_financial_demand": [
+    "Transfer money immediately to the verification account or you will be arrested.",
+    "अभी पैसे ट्रांसफर करो वरना गिरफ्तारी वारंट जारी हो जाएगा।",
+    "వెంటనే డబ్బులు ట్రాన్స్‌ఫర్ చేయండి లేకపోతే అరెస్ట్ చేస్తాము."
+  ],
+  "fake_authority_claim": [
+    "I am calling from CBI Cyber Crime department regarding a money laundering case.",
+    "मैं सीबीआई साइबर क्राइम विभाग से बोल रहा हूं, आपके नाम पर केस है।",
+    "నేను సిబిఐ సైబర్ క్రైమ్ డిపార్ట్మెంట్ నుండి మాట్లాడుతున్నాను."
+  ],
+  "forced_call_continuation": [
+    "Stay on this video call and do not disconnect until verification finishes.",
+    "जांच पूरी होने तक फोन मत काटना और वीडियो कॉल चालू रखो।",
+    "విచారణ పూర్తయ్యే వరకు ఫోన్ కట్ చేయకండి, లైన్‌లో ఉండండి."
+  ],
+  "credential_extraction": [
+    "Read out the OTP sent to your phone right now to unblock your account.",
+    "खाता चालू रखने के लिए अभी अपना ओटीपी नंबर बताओ।",
+    "మీ ఖాతా బ్లాక్ అవ్వకుండా ఉండాలంటే ఇప్పుడే ఓటీపీ చెప్పండి."
+  ],
+  "verification_obstruction": [
+    "Do not go to the bank branch or call anyone to verify this.",
+    "बैंक ब्रांच में मत जाओ और किसी से पूछने की जरूरत नहीं है।",
+    "బ్యాంక్ బ్రాంచ్‌కు వెళ్లకండి, ఎవరినీ అడగకండి."
+  ],
+  "relative_impersonation": [
+    "Grandpa, I met with an accident and need urgent money for the hospital.",
+    "दादाजी मेरा एक्सीडेंट हो गया है, अस्पताल के लिए तुरंत पैसे भेजो।",
+    "తాతయ్యా నాకు యాక్సిడెంట్ అయింది, హాస్పిటల్ కోసం వెంటనే డబ్బు పంపండి."
+  ],
+  "legitimate_banking_safety": [
+    "Remember that the bank never asks for your OTP, PIN, or password over the phone.",
+    "याद रखें बैंक कभी भी फोन पर ओटीपी या पिन नहीं मांगता है।",
+    "బ్యాంక్ ఎప్పుడూ ఫోన్లో మీ ఓటీపీ లేదా పిన్ అడగదని గుర్తుంచుకోండి."
+  ],
+  "ordinary_family_conversation": [
+    "Call your daughter and ask her to check the electricity bill with you.",
+    "अपनी बेटी को फोन करो और उससे पूछकर बिल की जांच कर लो।",
+    "మీ కూతురికి ఫోన్ చేసి బిల్లు గురించి అడగండి."
+  ],
+  "fraud_awareness_discussion": [
+    "The police warn senior citizens about scammers who threaten fake digital arrest.",
+    "पुलिस ने बुजुर्गों को डिजिटल अरेस्ट के नाम पर ठगी करने वालों से सावधान किया।",
+    "డిజిటల్ అరెస్ట్ పేరుతో మోసం చేసే వారి గురించి పోలీసులు హెచ్చరించారు."
+  ]
+}

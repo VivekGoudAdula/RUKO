@@ -3,7 +3,7 @@
  */
 
 export async function acquireMicrophoneStream(): Promise<MediaStream> {
-  if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function') {
+  if (!('mediaDevices' in navigator)) {
     throw new Error(
       'Microphone access is unavailable in this browser context. Use HTTPS or localhost.',
     );

@@ -1,0 +1,16 @@
+{
+  "engine_version": "sense-v1",
+  "dataset_version": "synthetic-v1",
+  "synthetic_dataset": true,
+  "trained_at_utc": "2026-11-28T10:17:23.754112+00:00",
+  "train_examples": 150,
+  "holdout_examples": 20,
+  "train_scenario_families": 140,
+  "holdout_scenario_families": 20,
+  "classes": [
+    "ambiguous",
+    "genuine",
+    "suspected_scam"
+  ],
+  "model_type": "LogisticRegression(TF-IDF char_wb 3-5 + word 1-2 + 12 behavioural signals)"
+}

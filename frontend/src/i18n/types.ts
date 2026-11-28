@@ -12,7 +12,10 @@ export type TranslationNamespace =
   | 'contacts'
   | 'privacy'
   | 'sessions'
-  | 'communication';
+  | 'communication'
+  | 'voice'
+  | 'sense'
+  | 'interrupt';
 
 export interface LanguageMetadata {
   locale: SupportedLocale;

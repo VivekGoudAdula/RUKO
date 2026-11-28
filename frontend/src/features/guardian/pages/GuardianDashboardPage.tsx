@@ -94,20 +94,11 @@ export function GuardianDashboardPage(): ReactElement {
                     </Badge>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
-                    {link.permissions.can_view_status && (
-                      <Badge variant="neutral">{t('permissions.can_view_status.label')}</Badge>
-                    )}
-                    {link.permissions.can_receive_alerts && (
-                      <Badge variant="neutral">{t('permissions.can_receive_alerts.label')}</Badge>
-                    )}
-                    {link.permissions.can_join_live_session && (
-                      <Badge variant="neutral">{t('permissions.can_join_live_session.label')}</Badge>
-                    )}
-                    {link.permissions.can_view_incident_summary && (
-                      <Badge variant="neutral">
-                        {t('permissions.can_view_incident_summary.label')}
+                    {link.permissions.map((perm) => (
+                      <Badge key={perm} variant="neutral">
+                        {t(`permissions.${perm}.label`)}
                       </Badge>
-                    )}
+                    ))}
                   </div>
                 </div>
 

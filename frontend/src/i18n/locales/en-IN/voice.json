@@ -1,0 +1,66 @@
+{
+  "language": {
+    "label": "Spoken call language",
+    "description": "Independent from your app interface language. Choose Auto-detect for mixed-language calls."
+  },
+  "states": {
+    "idle": "Voice monitoring idle",
+    "initializing": "Preparing local speech model…",
+    "requesting_permission": "Requesting microphone access…",
+    "connecting": "Connecting audio stream…",
+    "listening": "Listening for speech",
+    "speech_detected": "Speech detected",
+    "transcribing": "Transcribing speech…",
+    "degraded": "Listening (degraded VAD fallback)",
+    "unavailable": "Speech model unavailable",
+    "error": "Audio monitoring error",
+    "stopped": "Monitoring stopped"
+  },
+  "modelStatus": {
+    "uninitialized": "Model {{model}} not started",
+    "initializing": "Loading {{model}}…",
+    "ready": "Model {{model}} ready",
+    "unavailable": "Model {{model}} unavailable"
+  },
+  "speakers": {
+    "caller": "Caller",
+    "elder": "You",
+    "mixed": "Ambient mic (speaker unknown)"
+  },
+  "quality": {
+    "usable": "Clear",
+    "low_confidence": "Low confidence",
+    "uncertain": "Uncertain language"
+  },
+  "transcript": {
+    "title": "Live transcript",
+    "subtitle": "Rolling 60-second memory window only — audio and full conversations are not saved.",
+    "empty": "No speech recognized yet.",
+    "rollingNotice": "Processed locally on CPU using Silero VAD + Faster-Whisper.",
+    "backpressureDetail": "Audio overload: {{count}} buffered frame(s) trimmed to prioritize recent speech."
+  },
+  "listen": {
+    "title": "Speakerphone call protection",
+    "backLabel": "Protection home",
+    "secondDeviceTitle": "Two-device speakerphone setup",
+    "secondDeviceBody": "Ordinary web browsers cannot intercept native cellular calls on the same phone. Use your main phone on speakerphone, and run RUKO on this separate device nearby.",
+    "consentRequiredTitle": "Monitoring consent required",
+    "consentRequiredBody": "Your protection monitoring consent is currently off. Grant consent below before starting microphone monitoring.",
+    "grantConsentButton": "Grant monitoring consent",
+    "setupTitle": "How to start listening",
+    "privacyNotice": "Audio is streamed only while monitoring is active and is never saved to disk.",
+    "steps": {
+      "step1": "Answer or place your normal cellular call on your other phone.",
+      "step2": "Switch that phone to speakerphone.",
+      "step3": "Ensure appropriate consent and disclosure for everyone on the call.",
+      "step4": "Place this RUKO device close to the speakerphone.",
+      "step5": "Select the spoken language below.",
+      "step6": "Press the microphone button to start listening."
+    },
+    "startButton": "Start listening",
+    "stopButton": "Stop listening",
+    "startHint": "Tap to begin capturing speakerphone audio",
+    "stopHint": "Tap to stop microphone capture immediately",
+    "retryModel": "Retry speech model load"
+  }
+}

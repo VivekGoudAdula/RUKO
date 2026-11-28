@@ -114,12 +114,12 @@ export interface PairingInvite {
 
 export type GuardianLinkStatus = 'pending' | 'active' | 'rejected' | 'revoked';
 
-export interface GuardianPermissions {
-  can_view_status: boolean;
-  can_receive_alerts: boolean;
-  can_join_live_session: boolean;
-  can_view_incident_summary: boolean;
-}
+export type GuardianPermission =
+  | 'receive_risk_alerts'
+  | 'view_session_status'
+  | 'view_incident_summary'
+  | 'acknowledge_alerts'
+  | 'request_safety_check';
 
 export interface GuardianLink {
   id: string;
@@ -130,8 +130,8 @@ export interface GuardianLink {
   guardian_username: string;
   guardian_display_name: string;
   status: GuardianLinkStatus;
-  permissions: GuardianPermissions;
-  created_at: string;
+  permissions: GuardianPermission[];
+  requested_at: string;
   approved_at: string | null;
   revoked_at: string | null;
 }

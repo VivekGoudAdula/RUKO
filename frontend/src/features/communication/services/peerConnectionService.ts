@@ -65,7 +65,7 @@ export class PeerConnectionService {
         cb.onStateChange('reconnecting');
       } else if (state === 'failed') {
         cb.onStateChange('failed');
-      } else if (state === 'closed') {
+      } else {
         cb.onStateChange('closed');
       }
     };

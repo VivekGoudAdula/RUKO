@@ -6,21 +6,25 @@
     "revoked": "বিচ্ছিন্ন"
   },
   "permissions": {
-    "can_view_status": {
-      "label": "সুরক্ষা অবস্থা দেখুন",
-      "description": "সুরক্ষা সেশন প্রস্তুত বা সক্রিয় আছে কিনা দেখুন।"
-    },
-    "can_receive_alerts": {
+    "receive_risk_alerts": {
       "label": "ঝুঁকি সতর্কতা পান",
       "description": "সম্মতি থাকলে ভবিষ্যতের প্রতারণা ঝুঁকি বিজ্ঞপ্তি পান।"
     },
-    "can_join_live_session": {
-      "label": "লাইভ সেশনে যোগ দিন",
-      "description": "আমন্ত্রিত বা অনুমোদিত হলে সুরক্ষা সেশনে যোগ দিন।"
+    "view_session_status": {
+      "label": "সুরক্ষা অবস্থা দেখুন",
+      "description": "সুরক্ষা সেশন প্রস্তুত বা সক্রিয় আছে কিনা দেখুন।"
     },
-    "can_view_incident_summary": {
+    "view_incident_summary": {
       "label": "ঘটনার সারসংক্ষেপ দেখুন",
       "description": "সম্মতি থাকলে ভবিষ্যতের ঘটনার সারসংক্ষেপ দেখুন।"
+    },
+    "acknowledge_alerts": {
+      "label": "সতর্কতা নিশ্চিত করুন",
+      "description": "যুক্ত অভিভাবকদের পাঠানো ঝুঁকি সতর্কতা নিশ্চিত করুন।"
+    },
+    "request_safety_check": {
+      "label": "নিরাপত্তা যাচাইয়ের অনুরোধ করুন",
+      "description": "পরিবারের নিরাপত্তা যাচাইয়ের অনুরোধ পাঠান।"
     }
   },
   "elder": {

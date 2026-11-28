@@ -88,6 +88,11 @@ const LiveCallPage = lazy(() =>
     default: m.LiveCallPage,
   })),
 );
+const SpeakerphoneListenPage = lazy(() =>
+  import('@/features/voice/pages/SpeakerphoneListenPage').then((m) => ({
+    default: m.SpeakerphoneListenPage,
+  })),
+);
 
 function PageLoader(): ReactElement {
   return (
@@ -131,6 +136,14 @@ const routes: RouteObject[] = [
     element: withLoader(
       <ProtectedRoute requiredRole="elder">
         <ElderProtectHomePage />
+      </ProtectedRoute>,
+    ),
+  },
+  {
+    path: '/protect/listen',
+    element: withLoader(
+      <ProtectedRoute requiredRole="elder">
+        <SpeakerphoneListenPage />
       </ProtectedRoute>,
     ),
   },
@@ -204,6 +217,7 @@ routes.push({
   element: withLoader(<NotFoundPage />),
 });
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const appRouter = createBrowserRouter(routes);
 
 export function AppRouter(): ReactElement {
