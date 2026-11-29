@@ -73,7 +73,7 @@ export function RegisterPage(): ReactElement {
   };
 
   return (
-    <PublicLayout>
+    <PublicLayout hideFooter>
       <PageContainer size="narrow" className="py-10 sm:py-14">
         <Card>
           <CardHeader>
