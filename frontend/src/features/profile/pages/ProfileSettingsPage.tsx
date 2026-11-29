@@ -71,7 +71,7 @@ export function ProfileSettingsPage(): ReactElement {
 
   return (
     <PublicLayout>
-      <PageContainer size="narrow" className="py-10 space-y-6">
+      <PageContainer size="wide" className="py-5 space-y-5">
         <PageHeader title={t('title')} description={t('subtitle')} />
 
         {statusMessage && (
@@ -85,7 +85,8 @@ export function ProfileSettingsPage(): ReactElement {
           </Alert>
         )}
 
-        <Card>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <Card className="lg:col-span-7">
           <CardHeader>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <CardTitle as="h2">{t('accountSummary.title')}</CardTitle>
@@ -130,31 +131,32 @@ export function ProfileSettingsPage(): ReactElement {
               </Button>
             </form>
           </CardContent>
-        </Card>
+          </Card>
 
-        <Card>
-          <CardHeader>
-            <CardTitle as="h2">{t('security.title')}</CardTitle>
-            <CardDescription>{t('security.description')}</CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-wrap items-center gap-3">
-            <Button
-              type="button"
-              variant="destructive"
-              onClick={() => {
-                void handleLogoutAll();
-              }}
-            >
-              {t('actions.logoutAll')}
-            </Button>
-            <Link
-              to="/settings/privacy"
-              className="min-h-[44px] inline-flex items-center px-3 text-sm font-semibold text-primary-strong hover:underline"
-            >
-              {t('actions.managePrivacy')}
-            </Link>
-          </CardContent>
-        </Card>
+          <Card className="lg:col-span-5">
+            <CardHeader>
+              <CardTitle as="h2">{t('security.title')}</CardTitle>
+              <CardDescription>{t('security.description')}</CardDescription>
+            </CardHeader>
+            <CardContent className="flex flex-wrap items-center gap-3">
+              <Button
+                type="button"
+                variant="destructive"
+                onClick={() => {
+                  void handleLogoutAll();
+                }}
+              >
+                {t('actions.logoutAll')}
+              </Button>
+              <Link
+                to="/settings/privacy"
+                className="min-h-[44px] inline-flex items-center px-3 text-sm font-semibold text-primary-strong hover:underline"
+              >
+                {t('actions.managePrivacy')}
+              </Link>
+            </CardContent>
+          </Card>
+        </div>
       </PageContainer>
     </PublicLayout>
   );

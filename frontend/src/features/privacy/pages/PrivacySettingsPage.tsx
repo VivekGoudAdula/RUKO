@@ -65,7 +65,7 @@ export function PrivacySettingsPage(): ReactElement {
 
   return (
     <PublicLayout>
-      <PageContainer size="narrow" className="py-10 space-y-6">
+      <PageContainer size="wide" className="py-5 space-y-5">
         <PageHeader title={t('title')} description={t('subtitle')} />
 
         <Alert variant="info" title={t('prototypeNotice.title')}>
@@ -78,7 +78,8 @@ export function PrivacySettingsPage(): ReactElement {
           </Alert>
         )}
 
-        <Card>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <Card className="lg:col-span-7">
           <CardHeader>
             <CardTitle as="h2">{t('controls.title')}</CardTitle>
             <CardDescription>{t('controls.description')}</CardDescription>
@@ -106,40 +107,41 @@ export function PrivacySettingsPage(): ReactElement {
               ))
             )}
           </CardContent>
-        </Card>
+          </Card>
 
-        <Card>
-          <CardHeader>
-            <CardTitle as="h2">{t('history.title')}</CardTitle>
-            <CardDescription>{t('history.description')}</CardDescription>
-          </CardHeader>
-          <CardContent>
-            {history.length === 0 ? (
-              <p className="text-sm text-text-secondary">{t('history.empty')}</p>
-            ) : (
-              <ul className="space-y-3">
-                {history.slice(0, 12).map((entry) => (
-                  <li
-                    key={entry.id}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border px-3 py-2.5 text-sm"
-                  >
-                    <div>
-                      <p className="font-medium text-text-primary">
-                        {t(`scopes.${entry.scope}.label`)}
-                      </p>
-                      <p className="text-xs text-text-muted">
-                        {new Date(entry.recorded_at).toLocaleString()} · {entry.policy_version}
-                      </p>
-                    </div>
-                    <Badge variant={entry.granted ? 'success' : 'neutral'}>
-                      {entry.granted ? t('history.granted') : t('history.withdrawn')}
-                    </Badge>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </CardContent>
-        </Card>
+          <Card className="lg:col-span-5">
+            <CardHeader>
+              <CardTitle as="h2">{t('history.title')}</CardTitle>
+              <CardDescription>{t('history.description')}</CardDescription>
+            </CardHeader>
+            <CardContent>
+              {history.length === 0 ? (
+                <p className="text-sm text-text-secondary">{t('history.empty')}</p>
+              ) : (
+                <ul className="space-y-3">
+                  {history.slice(0, 12).map((entry) => (
+                    <li
+                      key={entry.id}
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border px-3 py-2.5 text-sm"
+                    >
+                      <div>
+                        <p className="font-medium text-text-primary">
+                          {t(`scopes.${entry.scope}.label`)}
+                        </p>
+                        <p className="text-xs text-text-muted">
+                          {new Date(entry.recorded_at).toLocaleString()} · {entry.policy_version}
+                        </p>
+                      </div>
+                      <Badge variant={entry.granted ? 'success' : 'neutral'}>
+                        {entry.granted ? t('history.granted') : t('history.withdrawn')}
+                      </Badge>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </CardContent>
+          </Card>
+        </div>
       </PageContainer>
     </PublicLayout>
   );

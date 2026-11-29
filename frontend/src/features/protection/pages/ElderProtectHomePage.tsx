@@ -72,22 +72,10 @@ export function ElderProtectHomePage(): ReactElement {
 
   return (
     <ElderLayout
+      wide
       title={t('elderHome.title', { name: user?.display_name ?? '' })}
       backTo="/"
       backLabel={t('elderHome.backToPublic')}
-      headerActions={
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          onClick={() => {
-            void handleLogout();
-          }}
-          leftIcon={<LogOut className="w-4 h-4" />}
-        >
-          {t('elderHome.logout')}
-        </Button>
-      }
     >
       <Alert variant="info" title="RUKO Core Protection">
         Listen, Understand, Warn, and Report. Start speakerphone monitoring or answer a protected
@@ -100,119 +88,125 @@ export function ElderProtectHomePage(): ReactElement {
         </Alert>
       )}
 
-      <Card>
-        <CardHeader>
-          <CardTitle as="h2" className="text-xl">{t('elderHome.sessionCardTitle')}</CardTitle>
-          <CardDescription>{t('elderHome.sessionCardDescription')}</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="flex flex-wrap items-center gap-2 text-sm">
-            <span>{t('elderHome.monitoringConsentLabel')}:</span>
-            <Badge variant={monitoringConsent ? 'success' : 'neutral'}>
-              {monitoringConsent
-                ? t('elderHome.consentGranted')
-                : t('elderHome.consentNotGranted')}
-            </Badge>
-            <Link
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div className="lg:col-span-5 space-y-5">
+          <Card>
+            <CardHeader>
+              <CardTitle as="h2" className="text-xl">{t('elderHome.sessionCardTitle')}</CardTitle>
+              <CardDescription>{t('elderHome.sessionCardDescription')}</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="flex flex-wrap items-center gap-2 text-sm">
+                <span>{t('elderHome.monitoringConsentLabel')}:</span>
+                <Badge variant={monitoringConsent ? 'success' : 'neutral'}>
+                  {monitoringConsent
+                    ? t('elderHome.consentGranted')
+                    : t('elderHome.consentNotGranted')}
+                </Badge>
+                <Link
+                  to="/settings/privacy"
+                  className="text-primary-strong font-semibold hover:underline ml-1"
+                >
+                  {t('elderHome.manageConsentLink')}
+                </Link>
+              </div>
+
+              <Button
+                type="button"
+                size="elder"
+                fullWidth
+                loading={creating}
+                onClick={() => {
+                  void handleCreateSession();
+                }}
+                leftIcon={<Shield className="w-5 h-5" />}
+              >
+                {t('elderHome.createSessionButton')}
+              </Button>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle as="h2">{t('elderHome.recentSessionsTitle')}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              {sessions.length === 0 ? (
+                <p className="text-sm text-text-secondary">{t('elderHome.noSessions')}</p>
+              ) : (
+                <ul className="space-y-2.5">
+                  {sessions.slice(0, 4).map((item) => (
+                    <li
+                      key={item.id}
+                      className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border p-3"
+                    >
+                      <div>
+                        <p className="font-medium text-text-primary">
+                          {t(`status.${item.status}`)}
+                        </p>
+                        <p className="text-xs text-text-muted">
+                          {new Date(item.created_at).toLocaleString()}
+                        </p>
+                      </div>
+                      <Link
+                        to={`/protect/sessions/${item.id}`}
+                        className="min-h-[40px] inline-flex items-center rounded-md border border-border px-3 py-1.5 text-sm font-semibold text-primary-strong hover:bg-primary-soft"
+                      >
+                        {t('elderHome.openSession')}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </CardContent>
+          </Card>
+        </div>
+
+        <div className="lg:col-span-7 space-y-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <LargeActionTile
+              heading={t('elderHome.tiles.speakerphone.title')}
+              description={t('elderHome.tiles.speakerphone.description')}
+              icon={<PhoneCall className="w-6 h-6" />}
+              to="/protect/listen"
+            />
+            {features.guardianPairing && (
+              <LargeActionTile
+                heading={t('elderHome.tiles.family.title')}
+                description={t('elderHome.tiles.family.description')}
+                icon={<Users className="w-6 h-6" />}
+                to="/protect/family"
+              />
+            )}
+            <LargeActionTile
+              heading={t('elderHome.tiles.contacts.title')}
+              description={t('elderHome.tiles.contacts.description')}
+              icon={<PhoneCall className="w-6 h-6" />}
+              to="/protect/contacts"
+            />
+            <LargeActionTile
+              heading={t('rescue:homeTile.title')}
+              description={t('rescue:homeTile.description')}
+              icon={<ShieldAlert className="w-6 h-6" />}
+              to="/protect/incidents"
+            />
+            <LargeActionTile
+              heading={t('elderHome.tiles.privacy.title')}
+              description={t('elderHome.tiles.privacy.description')}
+              icon={<ShieldAlert className="w-6 h-6" />}
               to="/settings/privacy"
-              className="text-primary-strong font-semibold hover:underline ml-1"
-            >
-              {t('elderHome.manageConsentLink')}
-            </Link>
+            />
+            <LargeActionTile
+              heading={t('elderHome.tiles.profile.title')}
+              description={t('elderHome.tiles.profile.description')}
+              icon={<UserCheck className="w-6 h-6" />}
+              to="/settings/profile"
+            />
           </div>
 
-          <Button
-            type="button"
-            size="elder"
-            fullWidth
-            loading={creating}
-            onClick={() => {
-              void handleCreateSession();
-            }}
-            leftIcon={<Shield className="w-5 h-5" />}
-          >
-            {t('elderHome.createSessionButton')}
-          </Button>
-        </CardContent>
-      </Card>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <LargeActionTile
-          heading={t('elderHome.tiles.speakerphone.title')}
-          description={t('elderHome.tiles.speakerphone.description')}
-          icon={<PhoneCall className="w-6 h-6" />}
-          to="/protect/listen"
-        />
-        {features.guardianPairing && (
-          <LargeActionTile
-            heading={t('elderHome.tiles.family.title')}
-            description={t('elderHome.tiles.family.description')}
-            icon={<Users className="w-6 h-6" />}
-            to="/protect/family"
-          />
-        )}
-        <LargeActionTile
-          heading={t('elderHome.tiles.contacts.title')}
-          description={t('elderHome.tiles.contacts.description')}
-          icon={<PhoneCall className="w-6 h-6" />}
-          to="/protect/contacts"
-        />
-        <LargeActionTile
-          heading={t('elderHome.tiles.privacy.title')}
-          description={t('elderHome.tiles.privacy.description')}
-          icon={<ShieldAlert className="w-6 h-6" />}
-          to="/settings/privacy"
-        />
-        <LargeActionTile
-          heading={t('elderHome.tiles.profile.title')}
-          description={t('elderHome.tiles.profile.description')}
-          icon={<UserCheck className="w-6 h-6" />}
-          to="/settings/profile"
-        />
-        <LargeActionTile
-          heading={t('rescue:homeTile.title')}
-          description={t('rescue:homeTile.description')}
-          icon={<ShieldAlert className="w-6 h-6" />}
-          to="/protect/incidents"
-        />
+          {!features.phase3Enabled && <ComingInPhase3Section />}
+        </div>
       </div>
-
-      <Card>
-        <CardHeader>
-          <CardTitle as="h2">{t('elderHome.recentSessionsTitle')}</CardTitle>
-        </CardHeader>
-        <CardContent>
-          {sessions.length === 0 ? (
-            <p className="text-sm text-text-secondary">{t('elderHome.noSessions')}</p>
-          ) : (
-            <ul className="space-y-3">
-              {sessions.slice(0, 5).map((item) => (
-                <li
-                  key={item.id}
-                  className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border p-3"
-                >
-                  <div>
-                    <p className="font-medium text-text-primary">
-                      {t(`status.${item.status}`)}
-                    </p>
-                    <p className="text-xs text-text-muted">
-                      {new Date(item.created_at).toLocaleString()}
-                    </p>
-                  </div>
-                  <Link
-                    to={`/protect/sessions/${item.id}`}
-                    className="min-h-[44px] inline-flex items-center rounded-md border border-border px-3.5 py-2 text-sm font-semibold text-primary-strong hover:bg-primary-soft"
-                  >
-                    {t('elderHome.openSession')}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-        </CardContent>
-      </Card>
-
-      {!features.phase3Enabled && <ComingInPhase3Section />}
     </ElderLayout>
   );
 }

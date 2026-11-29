@@ -43,30 +43,32 @@ export function IncidentsListPage(): ReactElement {
           </CardTitle>
           <CardDescription>{t('list.savedSubtitle')}</CardDescription>
         </CardHeader>
-        <CardContent className="space-y-3">
+        <CardContent>
           {incidents.length === 0 ? (
             <p className="text-sm text-text-secondary">{t('list.empty')}</p>
           ) : (
-            incidents.map((inc) => (
-              <Link
-                key={inc.id}
-                to={`/protect/incidents/${inc.id}`}
-                className="flex items-center justify-between rounded-lg border border-border p-4 hover:bg-surface-muted"
-              >
-                <div className="space-y-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-semibold text-text-primary">
-                      {inc.incident_category.replace(/_/g, ' ')}
-                    </span>
-                    <Badge variant="neutral">{inc.lifecycle_state}</Badge>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {incidents.map((inc) => (
+                <Link
+                  key={inc.id}
+                  to={`/protect/incidents/${inc.id}`}
+                  className="flex items-center justify-between rounded-lg border border-border p-4 hover:bg-surface-muted"
+                >
+                  <div className="space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-semibold text-text-primary">
+                        {inc.incident_category.replace(/_/g, ' ')}
+                      </span>
+                      <Badge variant="neutral">{inc.lifecycle_state}</Badge>
+                    </div>
+                    <p className="text-xs text-text-secondary">
+                      {new Date(inc.created_at).toLocaleString()} · {inc.source_mode}
+                    </p>
                   </div>
-                  <p className="text-xs text-text-secondary">
-                    {new Date(inc.created_at).toLocaleString()} · {inc.source_mode}
-                  </p>
-                </div>
-                <ChevronRight className="w-5 h-5 text-text-secondary" aria-hidden="true" />
-              </Link>
-            ))
+                  <ChevronRight className="w-5 h-5 text-text-secondary" aria-hidden="true" />
+                </Link>
+              ))}
+            </div>
           )}
         </CardContent>
       </Card>

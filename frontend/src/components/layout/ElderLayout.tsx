@@ -36,8 +36,8 @@ export function ElderLayout({
     return (
       <div
         className={cn(
-          'mx-auto w-full px-4 sm:px-8 py-6 space-y-5',
-          wide ? 'max-w-6xl' : 'max-w-4xl',
+          'mx-auto w-full px-4 sm:px-6 lg:px-8 py-5 space-y-5',
+          wide ? 'max-w-[1440px]' : 'max-w-7xl',
         )}
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
