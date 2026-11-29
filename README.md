@@ -6,6 +6,38 @@ RUKO is a real-time voice-first protection and intervention platform being built
 
 ---
 
+## Quick Start
+
+### Prerequisites
+
+Docker Desktop or Docker Engine with Docker Compose.
+
+### Run RUKO
+
+```bash
+git clone https://github.com/VivekGoudAdula/RUKO.git
+cd RUKO
+docker compose up --build
+```
+
+Open **http://localhost:3000**.
+
+No API keys or `.env` configuration required.
+
+### Judge & User Guide
+
+- **First-Time Model Initialization:** On first startup, the backend automatically downloads the `Faster-Whisper` `base` speech model (~150 MB) and Silero VAD into persistent Docker volumes (`ruko_models` and `ruko_cache`). If the container starts offline, the app remains online and reports speech recognition as `unavailable` until internet access is available and you retry.
+- **Creating an Account:** Click **Sign in** → **Create account** (`/register`), enter a display name, username, preferred language, and passphrase (15+ characters), then enable monitoring consent in **Privacy & consent** (`/settings/privacy`).
+- **Starting Speakerphone Protection:** Open **Protection** (`/protect/listen`), select the spoken call language (or **Auto-detect**), and click **Start listening** to monitor a call placed on speakerphone on a separate device. *Note: Native cellular-call interception on the same phone is not supported by ordinary web browsers.*
+- **Trying a Protected WebRTC Call:** Open two separate browser sessions (e.g. normal + incognito), register/sign in with two accounts, open `/caller` in one session to call the second account's exact username, and accept with protection enabled (`/call/:callId`).
+- **Evaluation Lab:** Visit **`http://localhost:3000/evaluation`** to inspect the 200-scenario multilingual coercion benchmark results.
+- **Stopping the Application:** Run `docker compose down` (add `-v` only if you want to wipe saved SQLite data and cached models).
+- **Troubleshooting:**
+  - *Port 3000 already in use:* Stop any other service bound to port `3000` before running `docker compose up --build`.
+  - *Microphone permissions:* Allow microphone access in your browser for `http://localhost:3000` (localhost is treated as a secure context by Chromium/Firefox).
+
+---
+
 ## Problem
 
 India faces a serious and growing crisis of digital arrest scams, authority impersonation, banking fraud, relative impersonation and coercive telephone manipulation. Scammers exploit fear, urgency, secrecy, isolation and financial pressure. Traditional spam detection systems focus on caller reputation. RUKO aims to go beyond detection by providing active, voice-first intervention.

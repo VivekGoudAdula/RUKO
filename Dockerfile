@@ -41,7 +41,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY backend/app ./app
 COPY backend/alembic.ini ./alembic.ini
 COPY backend/alembic ./alembic
-COPY evaluation/results ./evaluation/results
+COPY evaluation ./evaluation
 
 # Copy compiled frontend into the static serving path.
 # FastAPI mounts this at /assets and falls back to index.html.
@@ -53,7 +53,8 @@ RUN addgroup --system --gid 1001 ruko \
     && adduser --system --uid 1001 --ingroup ruko --no-create-home rukouser
 
 # Give the runtime user ownership of the working directory and persistent data volume.
-RUN mkdir -p /data && chown -R rukouser:ruko /app /data
+RUN mkdir -p /data /models /cache \
+    && chown -R rukouser:ruko /app /data /models /cache
 
 USER rukouser
 
@@ -61,8 +62,11 @@ USER rukouser
 ENV RUKO_MODE=local \
     RUKO_HOST=0.0.0.0 \
     RUKO_PORT=3000 \
+    RUKO_PRODUCT_PHASE=2 \
     RUKO_LOG_LEVEL=INFO \
     RUKO_LOG_FORMAT=json \
+    RUKO_STT_DOWNLOAD_ROOT=/models \
+    HF_HOME=/cache/huggingface \
     PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1
 

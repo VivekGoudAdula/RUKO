@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, type ReactElement } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { LogOut, PhoneCall, Shield, ShieldAlert, UserCheck, Users } from 'lucide-react';
+import { PhoneCall, Shield, ShieldAlert, UserCheck, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { ElderLayout } from '@/components/layout/ElderLayout';
 import { LargeActionTile } from '@/components/accessibility/LargeActionTile';
@@ -19,7 +19,7 @@ import type { ConsentState, ProtectionSession } from '@/types/api';
  */
 export function ElderProtectHomePage(): ReactElement {
   const { t } = useTranslation('sessions');
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
   const { features } = useProductFeatures();
   const navigate = useNavigate();
 
@@ -63,11 +63,6 @@ export function ElderProtectHomePage(): ReactElement {
     }
 
     navigate(`/protect/sessions/${result.data.id}`);
-  };
-
-  const handleLogout = async (): Promise<void> => {
-    await logout();
-    navigate('/login');
   };
 
   return (

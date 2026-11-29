@@ -9,6 +9,7 @@ services:
 
     environment:
       RUKO_MODE: ${RUKO_MODE:-local}
+      RUKO_PRODUCT_PHASE: ${RUKO_PRODUCT_PHASE:-2}
       RUKO_LOG_LEVEL: ${RUKO_LOG_LEVEL:-INFO}
       RUKO_LOG_FORMAT: ${RUKO_LOG_FORMAT:-json}
       RUKO_HOST: "0.0.0.0"
@@ -17,6 +18,8 @@ services:
       RUKO_DATABASE_URL: ${RUKO_DATABASE_URL:-sqlite:////data/ruko.db}
       RUKO_INSTALLATION_KEY_PATH: ${RUKO_INSTALLATION_KEY_PATH:-/data/ruko.key}
       RUKO_COOKIE_SECURE: ${RUKO_COOKIE_SECURE:-false}
+      RUKO_STT_DOWNLOAD_ROOT: /models
+      HF_HOME: /cache/huggingface
       # Optional future provider keys — empty by default.
       # Setting them here does NOT enable unimplemented features.
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
@@ -25,6 +28,8 @@ services:
 
     volumes:
       - ruko_data:/data
+      - ruko_models:/models
+      - ruko_cache:/cache
 
     restart: unless-stopped
 
@@ -41,3 +46,5 @@ services:
 
 volumes:
   ruko_data:
+  ruko_models:
+  ruko_cache:
