@@ -37,7 +37,7 @@ export function ComingInPhase3Section(): ReactElement {
           <CardTitle as="h2" className="text-lg">
             Coming in Round 3
           </CardTitle>
-          <Badge variant="neutral">Unavailable in Round 2</Badge>
+          <Badge variant="neutral">Unavailable now</Badge>
         </div>
         <CardDescription>
           Connect, Family Intervention, and Authorized Voice Takeover are built and reserved for

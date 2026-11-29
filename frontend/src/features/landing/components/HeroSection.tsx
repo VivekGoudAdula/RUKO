@@ -73,12 +73,12 @@ export function HeroSection(): ReactElement {
                   <div className="rounded-lg border border-border bg-surface p-3.5 space-y-1">
                     <Shield className="w-5 h-5 text-primary" aria-hidden="true" />
                     <p className="text-sm font-semibold text-text-primary">Voice Guidance</p>
-                    <p className="text-xs text-text-muted">Planned (Module 06)</p>
+                    <p className="text-xs text-text-muted">Available now</p>
                   </div>
                   <div className="rounded-lg border border-border bg-surface p-3.5 space-y-1">
                     <Users className="w-5 h-5 text-primary" aria-hidden="true" />
                     <p className="text-sm font-semibold text-text-primary">Family Alerts</p>
-                    <p className="text-xs text-text-muted">Planned (Module 07)</p>
+                    <p className="text-xs text-text-muted">Coming in Round 3</p>
                   </div>
                 </div>
 

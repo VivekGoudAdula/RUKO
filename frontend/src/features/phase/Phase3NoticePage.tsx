@@ -19,7 +19,7 @@ export interface Phase3NoticePageProps {
  */
 export function Phase3NoticePage({
   title = 'Guardian & Family Features — Coming in Round 3',
-  description = 'Your account and permissions are safely preserved. Guardian pairing, family alerts, and remote safety checks are scheduled for Round 3 and are disabled in the current Round 2 release.',
+  description = 'Your account and permissions are safely preserved. Guardian pairing, family alerts, and remote safety checks are scheduled for Round 3 and are currently disabled.',
 }: Phase3NoticePageProps): ReactElement {
   const { user, logout } = useAuth();
   const isGuardian = user?.role === 'guardian';
@@ -39,8 +39,8 @@ export function Phase3NoticePage({
         </CardHeader>
 
         <CardContent className="space-y-4">
-          <Alert variant="info" title="Active in Round 2 (RUKO Core)">
-            RUKO Round 2 focuses on standalone elder protection: Listen, Understand, Warn, and
+          <Alert variant="info" title="Active in RUKO Core">
+            RUKO Core focuses on standalone elder protection: Listen, Understand, Warn, and
             Report. Protected WebRTC calling, speakerphone monitoring, scam detection, spoken
             warnings, and incident PDF reporting remain active.
           </Alert>

@@ -5,7 +5,7 @@
     "subtitle": "Available now: Listen, Understand, Warn, and Report. Coming in Round 3: Connect, Family Intervention, and Authorized Voice Takeover.",
     "primaryCta": "View system status",
     "secondaryCta": "Explore how RUKO works",
-    "conceptLabel": "Round 2 Core Protection — Listen, Understand, Warn, Report",
+    "conceptLabel": "Core Protection — Listen, Understand, Warn, Report",
     "conceptCallTitle": "Controlled WebRTC & Speakerphone Screening",
     "conceptCallNote": "Available now: RUKO screens WebRTC and speakerphone audio for coercion patterns, delivers spoken safety warnings, and prepares incident reports."
   },
@@ -65,7 +65,7 @@
     "heading": "Designed for people, not just alerts",
     "subheading": "Separate experiences tailored for elderly users and their trusted family guardians.",
     "elder": {
-      "badge": "Available now · Round 2",
+      "badge": "Available now",
       "title": "For elderly individuals",
       "points": [
         "Large, clear controls with high-contrast light surfaces",
@@ -87,7 +87,7 @@
   },
   "languages": {
     "heading": "Interface language inclusion",
-    "subheading": "Module 01 introduces 5-language interface localization. Speech recognition and voice synthesis for these languages are planned for Modules 04 and 06.",
+    "subheading": "RUKO supports 5 Indian languages across its interface, speech recognition, and spoken safety warnings.",
     "note": "Selecting a language here updates the interface immediately; it does not enable voice transcription yet."
   },
   "statusSection": {

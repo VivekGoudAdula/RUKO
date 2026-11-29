@@ -49,7 +49,7 @@
   "caller": {
     "title": "Controlled caller console",
     "subtitle": "Initiate a real browser-to-browser WebRTC audio call to a registered RUKO account.",
-    "controlledNoticeTitle": "Controlled calling environment (Module 03)",
+    "controlledNoticeTitle": "Controlled WebRTC calling environment",
     "controlledNoticeBody": "This console initiates genuine WebRTC audio calls between authenticated RUKO accounts. Any phone number entered below is unverified demonstration metadata.",
     "formTitle": "Start a test call",
     "formDescription": "Enter the recipient's exact RUKO username.",

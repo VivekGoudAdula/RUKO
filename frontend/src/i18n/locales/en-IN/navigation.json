@@ -26,8 +26,8 @@
   },
   "footer": {
     "description": "Voice-first protection platform being built to help elderly Indians disengage from coercive phone scams.",
-    "prototypeNotice": "Development prototype (Module 02 — Sessions, Identity & Security). Voice calling, speech recognition, scam detection, and automated family alerts are not yet implemented.",
-    "hackathon": "Scaler × Wispr — India Runs on Voice (Round 2)",
+    "prototypeNotice": "RUKO Core provides real-time call screening, speakerphone monitoring, spoken safety warnings, and incident report preparation.",
+    "hackathon": "Scaler × Wispr — India Runs on Voice",
     "version": "Version {{version}}"
   }
 }

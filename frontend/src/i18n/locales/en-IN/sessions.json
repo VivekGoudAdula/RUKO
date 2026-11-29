@@ -9,7 +9,7 @@
     "title": "Welcome, {{name}}",
     "backToPublic": "Public home",
     "logout": "Sign out",
-    "honestNoticeTitle": "Module 02 — Identity & Session Foundation",
+    "honestNoticeTitle": "RUKO Core Protection",
     "honestNoticeBody": "You can prepare protection sessions, manage family approvals, save trusted contacts, and set privacy consent. Live audio streaming and scam detection begin in Modules 03–05.",
     "sessionCardTitle": "Protection session",
     "sessionCardDescription": "Create a verified session record before future voice protection starts.",
@@ -47,7 +47,7 @@
   "detail": {
     "title": "Protection session",
     "backLabel": "Back",
-    "futureAudioTitle": "Audio & call streaming start in Module 03",
+    "futureAudioTitle": "Audio & call streaming",
     "futureAudioBody": "This page manages verified session state and authorized participants without simulating audio capture.",
     "loading": "Loading session details…",
     "summaryTitle": "Session status",

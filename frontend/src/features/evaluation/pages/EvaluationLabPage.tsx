@@ -106,7 +106,7 @@ export function EvaluationLabPage(): ReactElement {
         <header className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-text-secondary">
-              Module 10 · Ruko Evaluation Lab
+              Ruko Evaluation Lab
             </p>
             <h1 className="text-2xl font-bold text-text-primary">Reproducible Benchmark &amp; Verification</h1>
           </div>

@@ -89,7 +89,7 @@ export function ElderProtectHomePage(): ReactElement {
         </Button>
       }
     >
-      <Alert variant="info" title="RUKO Core — Round 2 Active">
+      <Alert variant="info" title="RUKO Core Protection">
         Listen, Understand, Warn, and Report. Start speakerphone monitoring or answer a protected
         WebRTC call directly — no family pairing required.
       </Alert>
