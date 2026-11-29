@@ -14,6 +14,7 @@ export interface ElderLayoutProps {
   backLabel?: string;
   previewMode?: boolean;
   headerActions?: ReactNode;
+  wide?: boolean;
 }
 
 /**
@@ -27,12 +28,18 @@ export function ElderLayout({
   backLabel = 'Return home',
   previewMode = false,
   headerActions,
+  wide = false,
 }: ElderLayoutProps): ReactElement {
   const insideAuthShell = useIsInsideAuthenticatedShell();
 
   if (insideAuthShell && !previewMode) {
     return (
-      <div className="mx-auto w-full max-w-4xl px-4 sm:px-8 py-6 sm:py-8 space-y-6">
+      <div
+        className={cn(
+          'mx-auto w-full px-4 sm:px-8 py-6 space-y-5',
+          wide ? 'max-w-6xl' : 'max-w-4xl',
+        )}
+      >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="font-display text-3xl font-bold text-text-primary leading-tight">
             {title}

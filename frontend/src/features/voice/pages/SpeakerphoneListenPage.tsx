@@ -155,17 +155,7 @@ export function SpeakerphoneListenPage(): ReactElement {
   })();
 
   return (
-    <ElderLayout title={t('listen.title')} backTo="/protect" backLabel={t('listen.backLabel')}>
-      <Alert variant="info" title={t('listen.secondDeviceTitle')}>
-        {t('listen.secondDeviceBody')}
-      </Alert>
-
-      {features.aiCallerTakeover && (
-        <Alert variant="warning" title={t('takeover:speakerphone.unavailableTitle')}>
-          {t('takeover:speakerphone.unavailableBody')}
-        </Alert>
-      )}
-
+    <ElderLayout wide title={t('listen.title')} backTo="/protect" backLabel={t('listen.backLabel')}>
       {hasConsent === false && (
         <Alert variant="warning" title={t('listen.consentRequiredTitle')}>
           <div className="space-y-3">
@@ -189,116 +179,137 @@ export function SpeakerphoneListenPage(): ReactElement {
         </Alert>
       )}
 
-      <Card>
-        <CardHeader>
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-display text-lg font-semibold leading-snug text-text-primary">
-              {t('listen.setupTitle')}
-            </h2>
-            {modelReadiness && (
-              <Badge variant={modelReadiness.status === 'ready' ? 'success' : 'warning'}>
-                {t(`modelStatus.${modelReadiness.status}`, {
-                  model: modelReadiness.model,
-                })}
-              </Badge>
-            )}
-          </div>
-          <CardDescription>{t('listen.privacyNotice')}</CardDescription>
-        </CardHeader>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div className="lg:col-span-5 space-y-5">
+          <Card>
+            <CardHeader className="pb-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="font-display text-lg font-semibold leading-snug text-text-primary">
+                  {t('listen.setupTitle')}
+                </h2>
+                {modelReadiness && (
+                  <Badge variant={modelReadiness.status === 'ready' ? 'success' : 'warning'}>
+                    {t(`modelStatus.${modelReadiness.status}`, {
+                      model: modelReadiness.model,
+                    })}
+                  </Badge>
+                )}
+              </div>
+              <CardDescription>{t('listen.privacyNotice')}</CardDescription>
+            </CardHeader>
 
-        <CardContent className="space-y-5">
-          <ol className="list-decimal list-inside space-y-1.5 text-sm text-text-secondary">
-            <li>{t('listen.steps.step1')}</li>
-            <li>{t('listen.steps.step2')}</li>
-            <li>{t('listen.steps.step3')}</li>
-            <li>{t('listen.steps.step4')}</li>
-            <li>{t('listen.steps.step5')}</li>
-            <li>{t('listen.steps.step6')}</li>
-          </ol>
+            <CardContent className="space-y-4">
+              <SpeechLanguageSelect
+                id="listen-speech-language"
+                value={language}
+                onChange={setLanguage}
+              />
 
-          <SpeechLanguageSelect
-            id="listen-speech-language"
-            value={language}
-            onChange={setLanguage}
-          />
+              <div className="flex flex-col items-center gap-3 pt-1">
+                <VoiceActionButton
+                  label={isListening ? t('listen.stopButton') : t('listen.startButton')}
+                  description={isListening ? t('listen.stopHint') : t('listen.startHint')}
+                  state={buttonState}
+                  disabled={hasConsent === false}
+                  onActivate={() => {
+                    void handleToggleMonitoring();
+                  }}
+                />
 
-          <div className="flex flex-col items-center gap-3 pt-2">
-            <VoiceActionButton
-              label={isListening ? t('listen.stopButton') : t('listen.startButton')}
-              description={isListening ? t('listen.stopHint') : t('listen.startHint')}
-              state={buttonState}
-              disabled={hasConsent === false}
-              onActivate={() => {
-                void handleToggleMonitoring();
+                {modelReadiness?.status === 'unavailable' && (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    leftIcon={<RefreshCw className="w-4 h-4" />}
+                    onClick={() => {
+                      void handleRetryModel();
+                    }}
+                  >
+                    {t('listen.retryModel')}
+                  </Button>
+                )}
+              </div>
+
+              <details className="rounded-lg border border-border bg-surface-muted/40 px-3.5 py-2.5 text-sm">
+                <summary className="cursor-pointer font-medium text-text-primary">
+                  {t('listen.secondDeviceTitle')}
+                </summary>
+                <div className="mt-2.5 space-y-2 text-xs text-text-secondary leading-relaxed">
+                  <p>{t('listen.secondDeviceBody')}</p>
+                  <ol className="list-decimal list-inside space-y-1">
+                    <li>{t('listen.steps.step1')}</li>
+                    <li>{t('listen.steps.step2')}</li>
+                    <li>{t('listen.steps.step3')}</li>
+                    <li>{t('listen.steps.step4')}</li>
+                    <li>{t('listen.steps.step5')}</li>
+                    <li>{t('listen.steps.step6')}</li>
+                  </ol>
+                </div>
+              </details>
+            </CardContent>
+          </Card>
+
+          {features.aiCallerTakeover && (
+            <Alert variant="warning" title={t('takeover:speakerphone.unavailableTitle')}>
+              {t('takeover:speakerphone.unavailableBody')}
+            </Alert>
+          )}
+
+          {lastSessionId && (
+            <Button
+              type="button"
+              variant="outline"
+              size="lg"
+              fullWidth
+              leftIcon={<FileText className="w-5 h-5" />}
+              onClick={() => {
+                void createIncidentForSession(lastSessionId, 'speakerphone').then((res) => {
+                  if (res.ok) {
+                    navigate(`/protect/incidents/${res.data.id}`);
+                  } else {
+                    setSessionError(res.error);
+                  }
+                });
               }}
+            >
+              {t('rescue:prepareButton')}
+            </Button>
+          )}
+        </div>
+
+        <div className="lg:col-span-7 space-y-5">
+          <InterventionPanel
+            intervention={intervention.activeIntervention}
+            playbackStatus={intervention.playbackStatus}
+            acknowledged={intervention.acknowledged}
+            supportRecommended={intervention.supportRecommended}
+            spokenEnabled={intervention.spokenEnabled}
+            volume={intervention.volume}
+            warningLocale={intervention.warningLocale}
+            isSpeakerphoneMode
+            onEnableAudio={() => {
+              void intervention.enableSpokenAudio();
+            }}
+            onAcknowledge={intervention.acknowledgeWarning}
+            onRepeat={intervention.repeatWarning}
+            onStopWarning={() => {
+              intervention.stopPlayback(true);
+            }}
+            onToggleSpoken={intervention.toggleSpoken}
+            onVolumeChange={intervention.setVolume}
+            onLocaleChange={intervention.setWarningLocale}
+          />
+          <LiveRiskPanel assessment={riskAssessment} senseStatus={senseStatus} />
+          <TranscriptPanel state={state} segments={segments} backpressureCount={backpressureCount} />
+          {features.automaticFamilyAlerts && (
+            <FamilySupportPanel
+              protectionSessionId={sessionIdRef.current}
+              incomingGuardianEvent={latestGuardianEvent}
             />
-
-            {modelReadiness?.status === 'unavailable' && (
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                leftIcon={<RefreshCw className="w-4 h-4" />}
-                onClick={() => {
-                  void handleRetryModel();
-                }}
-              >
-                {t('listen.retryModel')}
-              </Button>
-            )}
-          </div>
-        </CardContent>
-      </Card>
-
-      <InterventionPanel
-        intervention={intervention.activeIntervention}
-        playbackStatus={intervention.playbackStatus}
-        acknowledged={intervention.acknowledged}
-        supportRecommended={intervention.supportRecommended}
-        spokenEnabled={intervention.spokenEnabled}
-        volume={intervention.volume}
-        warningLocale={intervention.warningLocale}
-        isSpeakerphoneMode
-        onEnableAudio={() => {
-          void intervention.enableSpokenAudio();
-        }}
-        onAcknowledge={intervention.acknowledgeWarning}
-        onRepeat={intervention.repeatWarning}
-        onStopWarning={() => {
-          intervention.stopPlayback(true);
-        }}
-        onToggleSpoken={intervention.toggleSpoken}
-        onVolumeChange={intervention.setVolume}
-        onLocaleChange={intervention.setWarningLocale}
-      />
-      <LiveRiskPanel assessment={riskAssessment} senseStatus={senseStatus} />
-      {features.automaticFamilyAlerts && (
-        <FamilySupportPanel
-          protectionSessionId={sessionIdRef.current}
-          incomingGuardianEvent={latestGuardianEvent}
-        />
-      )}
-      {lastSessionId && (
-        <Button
-          type="button"
-          variant="outline"
-          size="lg"
-          fullWidth
-          leftIcon={<FileText className="w-5 h-5" />}
-          onClick={() => {
-            void createIncidentForSession(lastSessionId, 'speakerphone').then((res) => {
-              if (res.ok) {
-                navigate(`/protect/incidents/${res.data.id}`);
-              } else {
-                setSessionError(res.error);
-              }
-            });
-          }}
-        >
-          {t('rescue:prepareButton')}
-        </Button>
-      )}
-      <TranscriptPanel state={state} segments={segments} backpressureCount={backpressureCount} />
+          )}
+        </div>
+      </div>
     </ElderLayout>
   );
 }
