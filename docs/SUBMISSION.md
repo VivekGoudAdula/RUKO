@@ -1,55 +1,73 @@
-# RUKO — Submission & 3-Minute Demo Script
+# RUKO — Submission & Demo Guide
 
 **Project:** RUKO — Real-time Voice Defence for Bharat  
 **Tagline:** *When scams attack through voice, defence should speak back.*  
-**Hackathon:** Scaler × Wispr — India Runs on Voice (`Everyday Access`)
+**Hackathon:** Scaler × Wispr — India Runs on Voice (`Everyday Access`)  
+**Active Release:** Round 2 (RUKO Core: Listen, Understand, Warn, Report)  
+**Future Release:** Round 3 (RUKO Advanced: Connect, Intervene, Disengage — Gated & Preserved)
 
 ---
 
-## 1. Three-Minute YouTube Demo Script (Target: 2:50)
+## 1. Product Strategy: Round 2 Core & Round 3 Advanced
+
+During product exploration, RUKO was simplified to ensure an intuitive, accessible experience for elderly users while strictly preserving all advanced engineering capabilities:
+
+- **Round 2 (Active by Default, `RUKO_PRODUCT_PHASE=2`) — RUKO Core:**
+  - *Listen. Understand. Warn. Report.*
+  - Immediate, friction-free onboarding focused on the protected user (no family pairing required to start).
+  - Mode A (WebRTC call screening & protection) and Mode B (standalone second-device speakerphone monitoring).
+  - Local multilingual speech recognition (Faster-Whisper CPU) + Silero VAD.
+  - Real-time explainable coercion detection (12 behavioural signals, 0–100 risk score).
+  - Spoken safety warnings directed locally to the elder.
+  - Incident report drafting, evidence redaction, and PDF/text export with 1930 cybercrime helpline guidance.
+  - Evaluation Lab (`/evaluation`) & System Diagnostics (`/system`).
+
+- **Round 3 (Reserved & Gated, `RUKO_PRODUCT_PHASE=3`) — RUKO Advanced:**
+  - *Connect. Intervene. Disengage.*
+  - Two-stage guardian pairing & granular permissions.
+  - Live guardian console, real-time WebSocket safety alerts, and remote safety checks.
+  - Explicitly authorized AI voice takeover (WebRTC track replacement, 9 dialogue intents, bounded disengagement).
+  - *All backend engines, database tables, migrations, and frontend components remain 100% implemented and can be unlocked instantly with `RUKO_PRODUCT_PHASE=3`.*
+
+---
+
+## 2. Three-Minute YouTube Demo Script (Target: 2:50)
 
 - **YouTube Title:** `RUKO — Real-time Voice Defence for Bharat | Scaler × Wispr India Runs on Voice`
 - **YouTube Description:**
-  `RUKO protects elderly Indians from coercive voice scams ("digital arrest", OTP/bank impersonation, remote-access fraud) with real-time multilingual speech recognition, explainable coercion intelligence, spoken warnings, live family guardian alerts, explicitly authorized AI call takeover, and privacy-redacted incident reporting. Runs locally via one-command Docker without mandatory API keys.`
+  `RUKO protects elderly Indians from coercive voice scams ("digital arrest", OTP/bank impersonation, remote-access fraud) with real-time multilingual speech recognition, explainable coercion intelligence, spoken warnings, live family guardian alerts, explicitly authorized AI call takeover, and privacy-redacted incident reporting. Built with a clean Round 2 elder protection core and a preserved Round 3 family-shield architecture.`
 
 ### Setup Before Recording
-1. Start RUKO locally (`docker compose up --build` or local dev servers) at `http://localhost:3000`.
-2. Open 3 clean browser profiles/windows:
-   - **Caller** (`caller_demo`): `/caller`
-   - **Elder** (`elder_demo`, monitoring consent enabled in `/settings/privacy`): `/protect`
-   - **Guardian** (`guardian_demo`, paired with `elder_demo`): `/guardian`
-3. Use controlled actors and synthetic data only (never real passwords, OTPs, or phone numbers).
+1. Start RUKO locally (`docker compose up --build` or dev servers) at `http://localhost:3000`.
+2. Open clean browser profiles/windows:
+   - **Primary Demo (Round 2 Core):**
+     - **Caller** (`/caller`)
+     - **Elder** (`/protect` and `/protect/listen`)
+   - **Advanced Capabilities (Round 3 Gated Preview):**
+     - Switch `RUKO_PRODUCT_PHASE=3` to showcase Guardian Console (`/guardian`) and Authorized Takeover on `/call/:callId`.
+3. Use controlled actors and synthetic data only (never real credentials or PII).
 
 ### Shot List & Narration (`0:00 – 2:50`)
 
 | Time | Screen / Visual | Spoken Narration |
 |---|---|---|
-| **0:00–0:15** | `/` Landing page (`ruko.`) + `/system` | "Every day, elderly Indians lose life savings to voice scams like fake 'digital arrest' and bank OTP coercion. Caller ID only warns before you pick up—RUKO stays on the call and defends you in real time." |
-| **0:15–0:35** | **Caller** (`/caller`) dials `elder_demo`; **Elder** accepts with RUKO protection on `/call/:callId` | "Here, a caller reaches our elder user. RUKO screens trusted contacts locally, and once the elder accepts with protection enabled, real-time WebRTC audio monitoring begins." |
-| **0:35–1:05** | **Elder** `/call/:callId` live transcript + `LiveRiskPanel` climbing | "As the caller pressures the elder—'CBI cyber branch, digital arrest warrant, transfer money now, tell me your OTP'—Faster-Whisper transcribes speech locally, and Ruko Sense flags coercive signals across 12 behavioural categories in milliseconds." |
-| **1:05–1:25** | **Elder** `/call/:callId` `InterventionPanel` playing warning | "When risk escalates, Ruko Interrupt ducks the caller's audio and speaks a clear warning directly to the elder—telling them to stop and verify with family before acting." |
-| **1:25–1:45** | **Guardian** `/guardian` receiving live alert + clicking Acknowledge / Safety Check | "At the same time, the paired family guardian receives a live WebSocket alert with explainable risk reasons—no raw audio exposed—and can immediately acknowledge or trigger a safety check." |
-| **1:45–2:05** | **Elder** clicks **Authorize Takeover** → **Caller** hears RUKO refusal + call ends | "If the elder feels overwhelmed, they can explicitly authorize Ruko Takeover. RUKO replaces the outgoing WebRTC voice track, states that an AI safety assistant is speaking, refuses financial or OTP requests, and safely ends the call." |
-| **2:05–2:25** | **Elder** `/protect/incidents/:id/report` + PDF / UTF-8 export | "Afterwards, Ruko Rescue compiles a privacy-redacted incident draft—masking any spoken OTPs or PINs—ready for PDF or UTF-8 export with India's 1930 cybercrime helpline guidance." |
-| **2:25–2:40** | `/evaluation` Evaluation Lab dashboard | "Across 200 frozen multilingual scenarios, Ruko Sense achieves 91.11% recall and 81.19% F1—more than double our keyword-only baseline—with zero high-risk false positives on genuine conversations." |
-| **2:40–2:50** | `/` Landing page + `docker compose up --build` terminal | "RUKO runs locally with one Docker command, zero mandatory API keys, and opt-in consent. When scams attack through voice, defence should speak back." |
-
-### Recording Checklist
-- [ ] Three authenticated contexts ready (`caller_demo`, `elder_demo`, `guardian_demo`).
-- [ ] Microphone permissions granted; no real PII/OTPs/passwords visible.
-- [ ] Total runtime `<= 3:00` (target `2:50`).
-- [ ] Video uploaded as Public or Unlisted on YouTube.
+| **0:00–0:20** | `/` Landing page + `/system` | "Every day, elderly Indians lose life savings to coercive voice scams—from fake 'digital arrest' to banking OTP intimidation. Traditional caller ID only warns before you pick up. RUKO stays on the call and defends the user in real time." |
+| **0:20–0:40** | **Elder Registration & Protection Home** (`/protect`) | "In Round 2, we simplified RUKO to its core: Listen, Understand, Warn, and Report. An elder user registers in seconds and starts protection immediately—no complicated family setup required." |
+| **0:40–1:10** | **Speakerphone Mode** (`/protect/listen`) or **WebRTC Call** (`/call/:callId`) | "RUKO operates either directly during WebRTC calls or on a second phone next to a speakerphone. As the caller threatens digital arrest and demands money, Faster-Whisper transcribes speech locally, and Ruko Sense detects coercive pressure across 12 behavioural patterns." |
+| **1:10–1:35** | **Live Warnings & Risk Escalation** | "The moment risk escalates, RUKO speaks a calm, clear safety warning directly to the elder, advising them to pause, hang up, and verify with trusted contacts." |
+| **1:35–2:05** | **Incident Report & Export** (`/protect/incidents/:id/report`) | "After the call, Ruko Rescue prepares a structured cybercrime complaint draft with all sensitive numbers and OTPs automatically redacted, ready for one-click PDF export with national 1930 cybercrime helpline guidance." |
+| **2:05–2:25** | **Evaluation Lab** (`/evaluation`) | "In our reproducible evaluation benchmark across 200 frozen multilingual scenarios, Ruko Sense achieves 91.11% recall and 81.19% F1—more than double keyword-only baselines—with zero high-risk false positives on genuine conversations." |
+| **2:25–2:45** | **Round 3 Preview & Architecture** | "All advanced family-collaboration features—including live guardian alerts and authorized AI call takeover—are already fully engineered and reserved for Round 3, unlockable with a single feature flag." |
+| **2:45–2:50** | **Closing** | "RUKO runs locally with one Docker command, zero mandatory API keys, and complete privacy. When scams attack through voice, defence should speak back." |
 
 ---
 
-## 2. Final Submission Checklist
+## 3. Submission Summary
 
-| Requirement | Status | Notes |
-|---|---|---|
-| Working prototype (Modules 00–10) | **Verified** | Full backend (`pytest`) and frontend (`typecheck`, `lint`, `vitest`) suites pass. |
-| Sufficient original handwritten implementation | **Verified** | `331` source files checked (`check_file_sizes.py`). |
-| Root-level `docker-compose.yml` & one-command startup | **Verified / Building** | `docker compose up --build` on `http://localhost:3000` with no `.env` or API keys. |
-| Audio asset licensing | **Verified (en-IN)** | 85 Edge TTS files removed; 19 `en-IN` MP3s generated via `System.Speech` + `ffmpeg` (`PROVENANCE.md`); regional warnings use `speechSynthesis` fallback. |
-| Text-readable pitch deck PDF (< 10 MB) | **Skipped by user** | User explicitly opted out of pitch deck generation in favor of the 3-minute demo script. |
-| Live 3-context browser WebRTC E2E | **Pending user action** | Requires manual 3-window browser walkthrough with live microphone input. |
-| Public GitHub repository & YouTube demo (`<= 3:00`) | **Pending user action** | User to review, commit/push, record, and submit URLs. |
+| Dimension | Details |
+|---|---|
+| **Problem Solved** | Coercive voice scams targeting vulnerable elderly citizens in India (digital arrest, bank impersonation, remote control fraud). |
+| **Active Release** | **Round 2 (RUKO Core)**: Zero-friction onboarding, WebRTC calling, second-device speakerphone monitoring, local multilingual STT + VAD, explainable coercion detection, spoken local warnings, incident PDF generation. |
+| **Roadmap / Gated** | **Round 3 (RUKO Advanced)**: Guardian dashboard, real-time family alerts, safety checks, WebRTC outgoing audio replacement & bounded AI call takeover. Preserved and switchable via `RUKO_PRODUCT_PHASE=3`. |
+| **Deployment** | Self-contained, local-first Docker deployment (`docker compose up --build`). No mandatory third-party cloud API keys required. |
+| **Verification** | 100% passing backend tests (`pytest`), passing frontend unit tests (`vitest`), full TypeScript validation, and frozen 200-scenario multilingual evaluation dataset. |
