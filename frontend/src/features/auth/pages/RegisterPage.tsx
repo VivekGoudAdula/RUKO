@@ -10,6 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/
 import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
 import { useAuth } from '@/features/auth/context/AuthContext';
+import { useProductFeatures } from '@/features/phase/ProductPhaseContext';
 import { SUPPORTED_LANGUAGES } from '@/i18n/languageRegistry';
 import { cn } from '@/lib/cn';
 import type { UserRole } from '@/types/api';
@@ -23,6 +24,7 @@ const MIN_PASSPHRASE_LENGTH = 15;
 export function RegisterPage(): ReactElement {
   const { t, i18n } = useTranslation('auth');
   const { user, register } = useAuth();
+  const { features } = useProductFeatures();
   const navigate = useNavigate();
 
   const [role, setRole] = useState<UserRole>('elder');
@@ -95,56 +97,58 @@ export function RegisterPage(): ReactElement {
                 </Alert>
               )}
 
-              <fieldset className="space-y-2.5">
-                <legend className="text-sm font-medium text-text-primary">
-                  {t('register.rolePrompt')}
-                </legend>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <button
-                    type="button"
-                    aria-pressed={role === 'elder'}
-                    onClick={() => {
-                      setRole('elder');
-                    }}
-                    className={cn(
-                      'min-h-[76px] rounded-lg border p-4 text-left transition-colors cursor-pointer space-y-1',
-                      role === 'elder'
-                        ? 'border-primary bg-primary-soft text-primary-strong'
-                        : 'border-border bg-surface hover:bg-surface-muted',
-                    )}
-                  >
-                    <div className="flex items-center gap-2 font-semibold text-base">
-                      <Shield className="w-5 h-5 shrink-0" aria-hidden="true" />
-                      <span>{t('register.roles.elder.title')}</span>
-                    </div>
-                    <p className="text-xs text-text-secondary">
-                      {t('register.roles.elder.description')}
-                    </p>
-                  </button>
+              {features.guardianExperience && (
+                <fieldset className="space-y-2.5">
+                  <legend className="text-sm font-medium text-text-primary">
+                    {t('register.rolePrompt')}
+                  </legend>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button
+                      type="button"
+                      aria-pressed={role === 'elder'}
+                      onClick={() => {
+                        setRole('elder');
+                      }}
+                      className={cn(
+                        'min-h-[76px] rounded-lg border p-4 text-left transition-colors cursor-pointer space-y-1',
+                        role === 'elder'
+                          ? 'border-primary bg-primary-soft text-primary-strong'
+                          : 'border-border bg-surface hover:bg-surface-muted',
+                      )}
+                    >
+                      <div className="flex items-center gap-2 font-semibold text-base">
+                        <Shield className="w-5 h-5 shrink-0" aria-hidden="true" />
+                        <span>{t('register.roles.elder.title')}</span>
+                      </div>
+                      <p className="text-xs text-text-secondary">
+                        {t('register.roles.elder.description')}
+                      </p>
+                    </button>
 
-                  <button
-                    type="button"
-                    aria-pressed={role === 'guardian'}
-                    onClick={() => {
-                      setRole('guardian');
-                    }}
-                    className={cn(
-                      'min-h-[76px] rounded-lg border p-4 text-left transition-colors cursor-pointer space-y-1',
-                      role === 'guardian'
-                        ? 'border-primary bg-primary-soft text-primary-strong'
-                        : 'border-border bg-surface hover:bg-surface-muted',
-                    )}
-                  >
-                    <div className="flex items-center gap-2 font-semibold text-base">
-                      <Users className="w-5 h-5 shrink-0" aria-hidden="true" />
-                      <span>{t('register.roles.guardian.title')}</span>
-                    </div>
-                    <p className="text-xs text-text-secondary">
-                      {t('register.roles.guardian.description')}
-                    </p>
-                  </button>
-                </div>
-              </fieldset>
+                    <button
+                      type="button"
+                      aria-pressed={role === 'guardian'}
+                      onClick={() => {
+                        setRole('guardian');
+                      }}
+                      className={cn(
+                        'min-h-[76px] rounded-lg border p-4 text-left transition-colors cursor-pointer space-y-1',
+                        role === 'guardian'
+                          ? 'border-primary bg-primary-soft text-primary-strong'
+                          : 'border-border bg-surface hover:bg-surface-muted',
+                      )}
+                    >
+                      <div className="flex items-center gap-2 font-semibold text-base">
+                        <Users className="w-5 h-5 shrink-0" aria-hidden="true" />
+                        <span>{t('register.roles.guardian.title')}</span>
+                      </div>
+                      <p className="text-xs text-text-secondary">
+                        {t('register.roles.guardian.description')}
+                      </p>
+                    </button>
+                  </div>
+                </fieldset>
+              )}
 
               <Input
                 id="register-display-name"

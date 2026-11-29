@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, Request, Response
 from sqlalchemy.orm import Session
 
 from app.core.exceptions import ErrorCode
+from app.core.features import is_phase3_enabled, require_phase3_feature
 from app.database.session import get_db
 from app.domains.authentication.schemas import (
     CsrfResponse,
@@ -45,6 +46,8 @@ def register(
 ) -> UserPublicResponse:
     """Register a new elder or guardian account."""
     validate_request_origin(request)
+    if getattr(payload.role, "value", payload.role) == "guardian" and not is_phase3_enabled():
+        require_phase3_feature("guardian_experience")
     rate_limiter.check_and_record(
         f"register:{get_client_key(request)}",
         limit=20,

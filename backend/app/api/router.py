@@ -14,13 +14,16 @@ from app.api.routes import (
     calls,
     capabilities,
     consents,
+    evaluation,
     guardian_alerts,
     guardian_invites,
     guardian_links,
     health,
     interrupt,
     protection_sessions,
+    rescue,
     sense,
+    takeover,
     trusted_contacts,
     users,
     voice,
@@ -42,3 +45,6 @@ api_router.include_router(voice.router)
 api_router.include_router(sense.router)
 api_router.include_router(interrupt.router)
 api_router.include_router(guardian_alerts.router)
+api_router.include_router(takeover.router)
+api_router.include_router(rescue.router)
+api_router.include_router(evaluation.router)

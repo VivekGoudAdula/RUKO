@@ -80,10 +80,12 @@ frontend/coverage/
 # --- Audio / Model caches -----------------------------------
 *.wav
 *.mp3
+!frontend/public/audio/**/*.mp3
 *.ogg
 *.flac
 *.m4a
 models/
+.piper_cache/
 *.pt
 *.bin
 *.onnx

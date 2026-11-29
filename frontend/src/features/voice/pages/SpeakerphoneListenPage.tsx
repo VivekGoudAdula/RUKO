@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactElement } from 'react';
-import { RefreshCw } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { FileText, RefreshCw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { ElderLayout } from '@/components/layout/ElderLayout';
 import { VoiceActionButton, type VoiceActionState } from '@/components/safety/VoiceActionButton';
@@ -8,6 +9,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/Card';
 import { useAuth } from '@/features/auth/context/AuthContext';
+import { useProductFeatures } from '@/features/phase/ProductPhaseContext';
 import { apiGet, apiPatch, apiPost } from '@/services/apiClient';
 import type { ConsentState, ProtectionSession } from '@/types/api';
 import { SpeechLanguageSelect } from '../components/SpeechLanguageSelect';
@@ -16,6 +18,7 @@ import { useVoiceMonitor } from '../hooks/useVoiceMonitor';
 import { FamilySupportPanel } from '@/features/guardian/components/FamilySupportPanel';
 import { InterventionPanel } from '@/features/interrupt/components/InterventionPanel';
 import { useIntervention } from '@/features/interrupt/hooks/useIntervention';
+import { createIncidentForSession } from '@/features/rescue/api/rescueApi';
 import { LiveRiskPanel } from '@/features/sense/components/LiveRiskPanel';
 import type { ModelReadiness, SpeechLanguage } from '../types/voice';
 
@@ -33,7 +36,9 @@ function defaultSpeechLang(locale?: string): SpeechLanguage {
  */
 export function SpeakerphoneListenPage(): ReactElement {
   const { t } = useTranslation('voice');
+  const navigate = useNavigate();
   const { user } = useAuth();
+  const { features } = useProductFeatures();
   const interventionRef = useRef<((type: string, payload: Record<string, unknown>) => void) | null>(null);
   const {
     state,
@@ -65,6 +70,7 @@ export function SpeakerphoneListenPage(): ReactElement {
   const [hasConsent, setHasConsent] = useState<boolean | null>(null);
   const [sessionError, setSessionError] = useState<string | null>(null);
   const sessionIdRef = useRef<string | null>(null);
+  const [lastSessionId, setLastSessionId] = useState<string | null>(null);
 
   useEffect(() => {
     void refreshModelReadiness();
@@ -125,6 +131,7 @@ export function SpeakerphoneListenPage(): ReactElement {
     }
 
     sessionIdRef.current = readyRes.data.id;
+    setLastSessionId(readyRes.data.id);
     await startMonitoring({
       protectionSessionId: readyRes.data.id,
       source: 'ambient_microphone',
@@ -152,6 +159,12 @@ export function SpeakerphoneListenPage(): ReactElement {
       <Alert variant="info" title={t('listen.secondDeviceTitle')}>
         {t('listen.secondDeviceBody')}
       </Alert>
+
+      {features.aiCallerTakeover && (
+        <Alert variant="warning" title={t('takeover:speakerphone.unavailableTitle')}>
+          {t('takeover:speakerphone.unavailableBody')}
+        </Alert>
+      )}
 
       {hasConsent === false && (
         <Alert variant="warning" title={t('listen.consentRequiredTitle')}>
@@ -259,10 +272,32 @@ export function SpeakerphoneListenPage(): ReactElement {
         onLocaleChange={intervention.setWarningLocale}
       />
       <LiveRiskPanel assessment={riskAssessment} senseStatus={senseStatus} />
-      <FamilySupportPanel
-        protectionSessionId={sessionIdRef.current}
-        incomingGuardianEvent={latestGuardianEvent}
-      />
+      {features.automaticFamilyAlerts && (
+        <FamilySupportPanel
+          protectionSessionId={sessionIdRef.current}
+          incomingGuardianEvent={latestGuardianEvent}
+        />
+      )}
+      {lastSessionId && (
+        <Button
+          type="button"
+          variant="outline"
+          size="lg"
+          fullWidth
+          leftIcon={<FileText className="w-5 h-5" />}
+          onClick={() => {
+            void createIncidentForSession(lastSessionId, 'speakerphone').then((res) => {
+              if (res.ok) {
+                navigate(`/protect/incidents/${res.data.id}`);
+              } else {
+                setSessionError(res.error);
+              }
+            });
+          }}
+        >
+          {t('rescue:prepareButton')}
+        </Button>
+      )}
       <TranscriptPanel state={state} segments={segments} backpressureCount={backpressureCount} />
     </ElderLayout>
   );

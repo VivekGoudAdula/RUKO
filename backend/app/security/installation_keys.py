@@ -85,7 +85,8 @@ def init_installation_key(
     new_key = secrets.token_bytes(_KEY_BYTES)
     tmp_path = key_path.with_suffix(".key.tmp")
 
-    fd = os.open(str(tmp_path), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC | getattr(os, "O_BINARY", 0)
+    fd = os.open(str(tmp_path), flags, 0o600)
     try:
         os.write(fd, new_key)
     finally:

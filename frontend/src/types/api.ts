@@ -54,6 +54,7 @@ export interface HealthResponse {
 
 export type CapabilityStatus =
   | 'available'
+  | 'disabled'
   | 'unavailable'
   | 'not_configured'
   | 'not_implemented'
@@ -71,6 +72,8 @@ export interface CapabilityInfo {
 export interface CapabilitiesResponse {
   version: string;
   mode: string;
+  product_phase?: number;
+  features?: Record<string, boolean | number>;
   capabilities: CapabilityInfo[];
 }
 

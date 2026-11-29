@@ -4,9 +4,14 @@ from __future__ import annotations
 
 from pathlib import Path
 
+_BACKEND_ROOT = Path(__file__).resolve().parents[2]
 REPO_ROOT = Path(__file__).resolve().parents[3]
 WARNINGS_RESOURCE_PATH = Path(__file__).resolve().parent / "resources" / "warnings.json"
-FRONTEND_WARNING_AUDIO_DIR = REPO_ROOT / "frontend" / "public" / "audio" / "warnings"
+_DEV_WARNING_AUDIO_DIR = REPO_ROOT / "frontend" / "public" / "audio" / "warnings"
+_STATIC_WARNING_AUDIO_DIR = _BACKEND_ROOT / "static" / "dist" / "audio" / "warnings"
+FRONTEND_WARNING_AUDIO_DIR = (
+    _DEV_WARNING_AUDIO_DIR if _DEV_WARNING_AUDIO_DIR.is_dir() else _STATIC_WARNING_AUDIO_DIR
+)
 
 # Initial engineering defaults (not validated behavioural thresholds).
 ELEVATED_COOLDOWN_SECONDS = 30.0

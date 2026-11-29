@@ -24,6 +24,8 @@ import enVoice from './locales/en-IN/voice.json';
 import enSense from './locales/en-IN/sense.json';
 import enInterrupt from './locales/en-IN/interrupt.json';
 import enGuardian from './locales/en-IN/guardian.json';
+import enTakeover from './locales/en-IN/takeover.json';
+import enRescue from './locales/en-IN/rescue.json';
 
 import hiCommon from './locales/hi-IN/common.json';
 import hiNavigation from './locales/hi-IN/navigation.json';
@@ -41,6 +43,8 @@ import hiVoice from './locales/hi-IN/voice.json';
 import hiSense from './locales/hi-IN/sense.json';
 import hiInterrupt from './locales/hi-IN/interrupt.json';
 import hiGuardian from './locales/hi-IN/guardian.json';
+import hiTakeover from './locales/hi-IN/takeover.json';
+import hiRescue from './locales/hi-IN/rescue.json';
 
 import teCommon from './locales/te-IN/common.json';
 import teNavigation from './locales/te-IN/navigation.json';
@@ -58,6 +62,8 @@ import teVoice from './locales/te-IN/voice.json';
 import teSense from './locales/te-IN/sense.json';
 import teInterrupt from './locales/te-IN/interrupt.json';
 import teGuardian from './locales/te-IN/guardian.json';
+import teTakeover from './locales/te-IN/takeover.json';
+import teRescue from './locales/te-IN/rescue.json';
 
 import taCommon from './locales/ta-IN/common.json';
 import taNavigation from './locales/ta-IN/navigation.json';
@@ -75,6 +81,8 @@ import taVoice from './locales/ta-IN/voice.json';
 import taSense from './locales/ta-IN/sense.json';
 import taInterrupt from './locales/ta-IN/interrupt.json';
 import taGuardian from './locales/ta-IN/guardian.json';
+import taTakeover from './locales/ta-IN/takeover.json';
+import taRescue from './locales/ta-IN/rescue.json';
 
 import bnCommon from './locales/bn-IN/common.json';
 import bnNavigation from './locales/bn-IN/navigation.json';
@@ -92,6 +100,8 @@ import bnVoice from './locales/bn-IN/voice.json';
 import bnSense from './locales/bn-IN/sense.json';
 import bnInterrupt from './locales/bn-IN/interrupt.json';
 import bnGuardian from './locales/bn-IN/guardian.json';
+import bnTakeover from './locales/bn-IN/takeover.json';
+import bnRescue from './locales/bn-IN/rescue.json';
 
 export const resources = {
   'en-IN': {
@@ -111,6 +121,8 @@ export const resources = {
     sense: enSense,
     interrupt: enInterrupt,
     guardian: enGuardian,
+    takeover: enTakeover,
+    rescue: enRescue,
   },
   'hi-IN': {
     common: hiCommon,
@@ -129,6 +141,8 @@ export const resources = {
     sense: hiSense,
     interrupt: hiInterrupt,
     guardian: hiGuardian,
+    takeover: hiTakeover,
+    rescue: hiRescue,
   },
   'te-IN': {
     common: teCommon,
@@ -147,6 +161,8 @@ export const resources = {
     sense: teSense,
     interrupt: teInterrupt,
     guardian: teGuardian,
+    takeover: teTakeover,
+    rescue: teRescue,
   },
   'ta-IN': {
     common: taCommon,
@@ -165,6 +181,8 @@ export const resources = {
     sense: taSense,
     interrupt: taInterrupt,
     guardian: taGuardian,
+    takeover: taTakeover,
+    rescue: taRescue,
   },
   'bn-IN': {
     common: bnCommon,
@@ -183,6 +201,8 @@ export const resources = {
     sense: bnSense,
     interrupt: bnInterrupt,
     guardian: bnGuardian,
+    takeover: bnTakeover,
+    rescue: bnRescue,
   },
 } as const;
 

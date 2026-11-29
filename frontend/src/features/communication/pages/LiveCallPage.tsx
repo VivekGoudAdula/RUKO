@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactElement } from 'react';
-import { useParams } from 'react-router-dom';
-import { Mic, MicOff, PhoneOff, Shield, ShieldOff, Volume2 } from 'lucide-react';
+import { useNavigate, useParams } from 'react-router-dom';
+import { FileText, Mic, MicOff, PhoneOff, Shield, ShieldOff, Volume2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { ElderLayout } from '@/components/layout/ElderLayout';
 import { Alert } from '@/components/ui/Alert';
@@ -9,9 +9,13 @@ import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/Card';
 import { useAuth } from '@/features/auth/context/AuthContext';
 import { FamilySupportPanel } from '@/features/guardian/components/FamilySupportPanel';
+import { useProductFeatures } from '@/features/phase/ProductPhaseContext';
 import { InterventionPanel } from '@/features/interrupt/components/InterventionPanel';
 import { useIntervention } from '@/features/interrupt/hooks/useIntervention';
 import { LiveRiskPanel } from '@/features/sense/components/LiveRiskPanel';
+import { createIncidentForSession } from '@/features/rescue/api/rescueApi';
+import { TakeoverPanel } from '@/features/takeover/components/TakeoverPanel';
+import { useTakeover } from '@/features/takeover/hooks/useTakeover';
 import { SpeechLanguageSelect } from '@/features/voice/components/SpeechLanguageSelect';
 import { TranscriptPanel } from '@/features/voice/components/TranscriptPanel';
 import { useVoiceMonitor } from '@/features/voice/hooks/useVoiceMonitor';
@@ -30,12 +34,15 @@ function formatDuration(seconds: number): string {
  */
 export function LiveCallPage(): ReactElement {
   const { callId } = useParams<{ callId: string }>();
+  const navigate = useNavigate();
   const { t } = useTranslation('communication');
   const { user } = useAuth();
+  const { features } = useProductFeatures();
   const {
     activeCall,
     mediaConnectionState,
     remoteStream,
+    getAudioSender,
     muted,
     durationSeconds,
     error,
@@ -50,6 +57,7 @@ export function LiveCallPage(): ReactElement {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const prevVolumeRef = useRef<number>(1.0);
   const interventionHandlerRef = useRef<((type: string, payload: Record<string, unknown>) => void) | null>(null);
+  const takeoverHandlerRef = useRef<((type: string, payload: Record<string, unknown>) => void) | null>(null);
 
   const {
     state: voiceState,
@@ -65,9 +73,26 @@ export function LiveCallPage(): ReactElement {
     stopMonitoring,
     clearSegments,
     sendClientEvent,
-  } = useVoiceMonitor('auto', (evType, payload) => {
-    interventionHandlerRef.current?.(evType, payload);
+  } = useVoiceMonitor(
+    'auto',
+    (evType, payload) => {
+      interventionHandlerRef.current?.(evType, payload);
+    },
+    (evType, payload) => {
+      if (features.aiCallerTakeover) {
+        takeoverHandlerRef.current?.(evType, payload);
+      }
+    },
+  );
+
+  const takeover = useTakeover({
+    callId: activeCall?.id ?? callId ?? null,
+    getAudioSender,
+    sendClientEvent,
+    endCall,
+    defaultLocale: user?.preferred_locale ?? 'en-IN',
   });
+  takeoverHandlerRef.current = takeover.handleServerTakeoverEvent;
 
   const intervention = useIntervention({
     sendClientEvent,
@@ -302,10 +327,57 @@ export function LiveCallPage(): ReactElement {
                 onLocaleChange={intervention.setWarningLocale}
               />
               <LiveRiskPanel assessment={riskAssessment} senseStatus={senseStatus} />
-              <FamilySupportPanel
-                protectionSessionId={call.protection_session_id}
-                incomingGuardianEvent={latestGuardianEvent}
-              />
+              {features.aiCallerTakeover && (
+                <TakeoverPanel
+                  eligible={isActive && mediaConnectionState === 'connected'}
+                  highRiskActive={riskAssessment?.risk_level === 'high'}
+                  state={takeover.state}
+                  dialogOpen={takeover.dialogOpen}
+                  activeSpokenText={takeover.activeSpokenText}
+                  micIsolated={takeover.micIsolated}
+                  trackReplaced={takeover.trackReplaced}
+                  remainingSeconds={takeover.remainingSeconds}
+                  error={takeover.error}
+                  onOpenDialog={() => {
+                    takeover.setDialogOpen(true);
+                  }}
+                  onCloseDialog={() => {
+                    takeover.setDialogOpen(false);
+                  }}
+                  onAuthorize={(chosenScope) => {
+                    void takeover.startAuthorizedTakeover(chosenScope);
+                  }}
+                  onCancelTakeover={() => {
+                    void takeover.cancelAndRestore();
+                  }}
+                  onEndCall={endCall}
+                />
+              )}
+              {features.automaticFamilyAlerts && (
+                <FamilySupportPanel
+                  protectionSessionId={call.protection_session_id}
+                  incomingGuardianEvent={latestGuardianEvent}
+                />
+              )}
+              {call.protection_session_id && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="lg"
+                  fullWidth
+                  leftIcon={<FileText className="w-5 h-5" />}
+                  onClick={() => {
+                    if (!call.protection_session_id) return;
+                    void createIncidentForSession(call.protection_session_id, 'webrtc').then((res) => {
+                      if (res.ok) {
+                        navigate(`/protect/incidents/${res.data.id}`);
+                      }
+                    });
+                  }}
+                >
+                  {t('rescue:prepareButton')}
+                </Button>
+              )}
               <TranscriptPanel
                 state={voiceState}
                 segments={segments}

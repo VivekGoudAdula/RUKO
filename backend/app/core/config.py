@@ -57,6 +57,7 @@ class Settings(BaseSettings):
 
     # --- Core (Module 00) -------------------------------------------
     ruko_mode: RuntimeMode = RuntimeMode.local
+    ruko_product_phase: int = 2
     ruko_host: str = "0.0.0.0"
     ruko_port: Annotated[int, Field(ge=1, le=65535)] = 3000
     ruko_log_level: LogLevel = LogLevel.info
@@ -158,6 +159,18 @@ class Settings(BaseSettings):
         if timeout <= 0:
             raise ValueError(f"RUKO_REQUEST_TIMEOUT_SECONDS must be positive, got: {timeout}")
         return timeout
+
+    @field_validator("ruko_product_phase", mode="before")
+    @classmethod
+    def validate_product_phase(cls, value: object) -> int:
+        """Coerce string product phase from environment and restrict to Phase 2 or 3."""
+        try:
+            phase = int(str(value))
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"RUKO_PRODUCT_PHASE must be 2 or 3, got: {value!r}") from exc
+        if phase not in (2, 3):
+            raise ValueError(f"RUKO_PRODUCT_PHASE must be 2 or 3, got: {phase}")
+        return phase
 
     @model_validator(mode="after")
     def validate_production_security(self) -> Settings:

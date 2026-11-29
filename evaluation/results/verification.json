@@ -1,0 +1,43 @@
+{
+  "verified_at_utc": "2026-11-28T14:41:00+00:00",
+  "checks": {
+    "backend_full_pytest": {
+      "status": "passed",
+      "passed": 62,
+      "failed": 0,
+      "duration_s": 42.03
+    },
+    "frontend_typecheck": {
+      "status": "passed",
+      "errors": 0
+    },
+    "frontend_lint": {
+      "status": "passed",
+      "errors": 0,
+      "warnings": 0
+    },
+    "frontend_vitest": {
+      "status": "passed",
+      "test_files": 10,
+      "tests": 45
+    },
+    "file_size_check": {
+      "status": "passed",
+      "files_checked": 331,
+      "limit_lines": 500
+    },
+    "live_browser_webrtc_e2e": {
+      "status": "pending_manual",
+      "notes": "Playwright and Chrome CLI binaries unavailable in automated shell; 2-3 context live WebRTC + audio + guardian + takeover E2E requires manual browser execution."
+    }
+  },
+  "audio_licensing_blocker": {
+    "status": "open_module_11_blocker",
+    "in_git_history": false,
+    "gitignored": true,
+    "asset_count": 85,
+    "warnings_mp3": 40,
+    "takeover_mp3": 45,
+    "notes": "85 Edge TTS MP3 assets in frontend/public/audio/{warnings,takeover} are gitignored (*.mp3) and absent from Git history. Browser speechSynthesis fallback remains active; commercial/redistribution clearance or replacement recordings required before public release."
+  }
+}

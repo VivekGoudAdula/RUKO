@@ -1,0 +1,166 @@
+{
+  "evaluation_timestamp_utc": "2026-11-28T13:26:16.912415+00:00",
+  "dataset_path": "evaluation/datasets/evaluation.jsonl",
+  "dataset_sha256": "0b40a6c7465e8b73",
+  "model_artifact_sha256": "6c81bef247c44715",
+  "git_revision": "52030c5",
+  "engine_version": "sense-v1",
+  "classifier_loaded": true,
+  "semantic_available": false,
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.1",
+    "cpu_count": 8
+  },
+  "counts": {
+    "total_cases": 200,
+    "suspected_scam": 90,
+    "genuine": 90,
+    "ambiguous": 20
+  },
+  "sense_elevated_or_high": {
+    "tp": 82,
+    "tn": 60,
+    "fp": 30,
+    "fn": 8,
+    "precision": 0.7321,
+    "recall": 0.9111,
+    "f1": 0.8119,
+    "accuracy": 0.7889,
+    "fpr": 0.3333,
+    "fnr": 0.0889
+  },
+  "sense_high_only": {
+    "tp": 55,
+    "tn": 90,
+    "fp": 0,
+    "fn": 35,
+    "precision": 1.0,
+    "recall": 0.6111,
+    "f1": 0.7586,
+    "accuracy": 0.8056,
+    "fpr": 0.0,
+    "fnr": 0.3889
+  },
+  "keyword_baseline": {
+    "tp": 33,
+    "tn": 45,
+    "fp": 45,
+    "fn": 57,
+    "precision": 0.4231,
+    "recall": 0.3667,
+    "f1": 0.3929,
+    "accuracy": 0.4333,
+    "fpr": 0.5,
+    "fnr": 0.6333
+  },
+  "ambiguous_breakdown": {
+    "total": 20,
+    "uncertain": 18,
+    "low": 2,
+    "escalated": 0
+  },
+  "uncertain_counts": {
+    "uncertain_on_scam": 0,
+    "uncertain_on_genuine": 0
+  },
+  "per_language": {
+    "bn": {
+      "tp": 10,
+      "tn": 5,
+      "fp": 5,
+      "fn": 0,
+      "precision": 0.6667,
+      "recall": 1.0,
+      "f1": 0.8,
+      "accuracy": 0.75,
+      "fpr": 0.5,
+      "fnr": 0.0,
+      "total": 20
+    },
+    "en": {
+      "tp": 22,
+      "tn": 35,
+      "fp": 5,
+      "fn": 8,
+      "precision": 0.8148,
+      "recall": 0.7333,
+      "f1": 0.7719,
+      "accuracy": 0.8143,
+      "fpr": 0.125,
+      "fnr": 0.2667,
+      "total": 70
+    },
+    "hi": {
+      "tp": 25,
+      "tn": 10,
+      "fp": 10,
+      "fn": 0,
+      "precision": 0.7143,
+      "recall": 1.0,
+      "f1": 0.8333,
+      "accuracy": 0.7778,
+      "fpr": 0.5,
+      "fnr": 0.0,
+      "total": 45
+    },
+    "ta": {
+      "tp": 10,
+      "tn": 5,
+      "fp": 5,
+      "fn": 0,
+      "precision": 0.6667,
+      "recall": 1.0,
+      "f1": 0.8,
+      "accuracy": 0.75,
+      "fpr": 0.5,
+      "fnr": 0.0,
+      "total": 20
+    },
+    "te": {
+      "tp": 15,
+      "tn": 5,
+      "fp": 5,
+      "fn": 0,
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.8571,
+      "accuracy": 0.8,
+      "fpr": 0.5,
+      "fnr": 0.0,
+      "total": 25
+    }
+  },
+  "per_category": {
+    "bank_otp_impersonation": {
+      "total": 30,
+      "detected": 25
+    },
+    "coercive_isolation": {
+      "total": 5,
+      "detected": 5
+    },
+    "digital_arrest": {
+      "total": 30,
+      "detected": 30
+    },
+    "financial_pressure": {
+      "total": 5,
+      "detected": 2
+    },
+    "relative_emergency": {
+      "total": 10,
+      "detected": 10
+    },
+    "remote_access_scam": {
+      "total": 10,
+      "detected": 10
+    }
+  },
+  "latency_ms": {
+    "cold_first_segment_ms": 93.19,
+    "warm_median_ms": 8.87,
+    "warm_p95_ms": 17.33,
+    "max_ms": 93.19
+  }
+}

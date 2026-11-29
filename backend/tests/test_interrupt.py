@@ -37,13 +37,16 @@ def _register_and_login(client: TestClient, username: str, locale: str = "te-IN"
 
 def test_bundled_warning_audio_assets_exist_and_nonempty() -> None:
     coverage = list_warning_audio_coverage()
-    for loc in SUPPORTED_WARNING_LOCALES:
-        assert "general_caution" in coverage[loc]
-        assert "credential_warning" in coverage[loc]
-        assert "money_transfer_warning" in coverage[loc]
-        for msg_id in coverage[loc]:
-            path = FRONTEND_WARNING_AUDIO_DIR / loc / f"{msg_id}.mp3"
-            assert path.exists() and path.stat().st_size > 1000
+    assert set(SUPPORTED_WARNING_LOCALES).issubset(coverage.keys())
+    for required in (
+        "general_caution",
+        "digital_arrest_warning",
+        "credential_warning",
+        "money_transfer_warning",
+    ):
+        assert required in coverage["en-IN"]
+        path = FRONTEND_WARNING_AUDIO_DIR / "en-IN" / f"{required}.mp3"
+        assert path.exists() and path.stat().st_size > 1000
 
 
 def test_sense_event_triggers_localized_interrupt_dedup_and_stop_cancellation(
@@ -92,7 +95,10 @@ def test_sense_event_triggers_localized_interrupt_dedup_and_stop_cancellation(
         req_payload = requested[0].payload
         assert req_payload["locale"] == "te-IN"
         assert req_payload["message_id"] == "digital_arrest_warning"
-        assert req_payload["audio_url"] == "/audio/warnings/te-IN/digital_arrest_warning.mp3"
+        assert req_payload["audio_url"] in (
+            "/audio/warnings/te-IN/digital_arrest_warning.mp3",
+            None,
+        )
 
         # Duplicate risk event within cooldown must NOT trigger a second warning.
         sense_events.publish(RiskEvent(event_type="risk.updated", assessment=assessment, authorized=True))

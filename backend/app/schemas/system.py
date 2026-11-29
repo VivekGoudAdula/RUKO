@@ -15,6 +15,7 @@ class CapabilityStatus(str, Enum):
     Machine-readable status values for capability reporting.
 
     - available:        The capability is implemented and operational.
+    - disabled:         Implemented for a future phase and currently disabled by configuration.
     - unavailable:      Installed but non-functional (e.g., missing config).
     - not_configured:   The integration exists but lacks required credentials.
     - not_implemented:  Planned for a future module; not yet built.
@@ -23,6 +24,7 @@ class CapabilityStatus(str, Enum):
     """
 
     available = "available"
+    disabled = "disabled"
     unavailable = "unavailable"
     not_configured = "not_configured"
     not_implemented = "not_implemented"
@@ -64,4 +66,6 @@ class CapabilitiesResponse(BaseModel):
 
     version: str
     mode: str
+    product_phase: int = 2
+    features: dict[str, bool | int] = {}
     capabilities: list[CapabilityInfo]

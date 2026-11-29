@@ -1,0 +1,46 @@
+{
+  "panel": {
+    "title": "Ruko Takeover — Automated Call Assistant",
+    "subtitle": "Optional WebRTC-only voice assistant that speaks safety refusals for you.",
+    "ctaButton": "Let Ruko speak for you",
+    "micIsolatedTitle": "Microphone temporarily isolated",
+    "micIsolatedBody": "Your microphone is muted from the caller while Ruko speaks ({{seconds}}s remaining).",
+    "assistantSaying": "Ruko is saying to the caller:",
+    "stopAndRestore": "Stop Ruko and return control",
+    "endCallNow": "End call"
+  },
+  "states": {
+    "unavailable": "Unavailable",
+    "available": "Available",
+    "authorization_pending": "Awaiting confirmation",
+    "authorized": "Authorized",
+    "preparing": "Replacing audio...",
+    "active": "Ruko active on call",
+    "speaking": "Ruko speaking",
+    "disengaging": "Disengaging...",
+    "restoring": "Restoring microphone...",
+    "completed": "Completed",
+    "cancelled": "Cancelled",
+    "failed": "Failed"
+  },
+  "dialog": {
+    "title": "Let Ruko speak for you?",
+    "subtitle": "Review how Ruko will handle this controlled WebRTC call before authorizing.",
+    "points": {
+      "replaceMic": "Ruko will temporarily replace your outgoing microphone audio.",
+      "identifyAssistant": "Ruko will identify itself as an automated safety assistant.",
+      "refuseRequests": "Ruko will refuse suspicious payment or OTP requests and advise independent verification.",
+      "cancelAnytime": "You can stop Ruko and take back control at any time."
+    },
+    "speakOnlyTitle": "Speak on my behalf",
+    "speakOnlyBody": "Ruko delivers safe refusals, then returns control of the call to you.",
+    "speakAndEndTitle": "Speak and safely end this call",
+    "speakAndEndBody": "Ruko delivers safe refusals and automatically ends this WebRTC call afterward.",
+    "confirmButton": "Authorize Ruko Takeover",
+    "cancelButton": "Cancel"
+  },
+  "speakerphone": {
+    "unavailableTitle": "Cellular call takeover is not available",
+    "unavailableBody": "In speakerphone mode, Ruko can speak warnings aloud to you, but it cannot control or hang up your cellular phone call. End the call directly on your phone or contact family."
+  }
+}

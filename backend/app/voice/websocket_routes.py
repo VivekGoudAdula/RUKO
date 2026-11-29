@@ -11,6 +11,7 @@ from pydantic import ValidationError
 
 from app.communication.authorization import authenticate_websocket
 from app.core.config import settings
+from app.core.features import is_phase3_enabled
 from app.database.session import get_session_factory
 from app.guardian.events import guardian_events
 from app.interrupt.engine import interrupt_engine
@@ -19,6 +20,9 @@ from app.interrupt.schemas import InterventionClientEvent
 from app.sense.authorization import session_lifecycle
 from app.sense.engine import sense_engine
 from app.sense.events import RiskEvent, sense_events
+from app.takeover.engine import takeover_engine
+from app.takeover.events import takeover_events
+from app.takeover.schemas import TakeoverClientEvent
 from app.voice.audio_buffer import BoundedAudioBuffer
 from app.voice.authorization import validate_audio_stream_authorization
 from app.voice.inference_worker import run_transcription_job
@@ -93,6 +97,12 @@ async def audio_stream_websocket(websocket: WebSocket, protection_session_id: st
     unregister_risk_ws = None
     unregister_interrupt_ws = None
     unregister_guardian_ws = None
+    unregister_takeover_ws = None
+
+    def _on_takeover_event(ev_type: str, payload: dict) -> None:
+        if stopped:
+            return
+        asyncio.create_task(websocket.send_json({"type": ev_type, "payload": payload}))
 
     def _on_guardian_elder_event(ev_type: str, payload: dict) -> None:
         if stopped:
@@ -241,11 +251,17 @@ async def audio_stream_websocket(websocket: WebSocket, protection_session_id: st
                         asyncio.get_running_loop(),
                         _on_interrupt_event,
                     )
-                    unregister_guardian_ws = guardian_events.register_elder_session_hook(
-                        protection_session_id,
-                        asyncio.get_running_loop(),
-                        _on_guardian_elder_event,
-                    )
+                    if is_phase3_enabled():
+                        unregister_guardian_ws = guardian_events.register_elder_session_hook(
+                            protection_session_id,
+                            asyncio.get_running_loop(),
+                            _on_guardian_elder_event,
+                        )
+                        unregister_takeover_ws = takeover_events.register_ws_listener(
+                            protection_session_id,
+                            asyncio.get_running_loop(),
+                            _on_takeover_event,
+                        )
                     readiness = model_manager.readiness()
                     await websocket.send_json(
                         {
@@ -264,6 +280,22 @@ async def audio_stream_websocket(websocket: WebSocket, protection_session_id: st
                             "payload": sense_engine.status().model_dump(mode="json"),
                         }
                     )
+                    continue
+
+                if isinstance(raw, dict) and str(raw.get("type", "")).startswith("takeover."):
+                    if not is_phase3_enabled():
+                        await _send_voice_error(
+                            websocket,
+                            "CAPABILITY_UNAVAILABLE",
+                            "Voice takeover is reserved for Round 3 and is disabled in Round 2.",
+                        )
+                        continue
+                    try:
+                        t_ev = TakeoverClientEvent.model_validate(raw)
+                    except ValidationError:
+                        await _send_voice_error(websocket, "VALIDATION_ERROR", "Invalid takeover event.")
+                        continue
+                    takeover_engine.handle_client_event(protection_session_id, t_ev)
                     continue
 
                 if isinstance(raw, dict) and str(raw.get("type", "")).startswith("intervention."):
@@ -315,6 +347,7 @@ async def audio_stream_websocket(websocket: WebSocket, protection_session_id: st
                     stopped = True
                     sense_engine.clear_session_state(protection_session_id)
                     interrupt_engine.clear_session(protection_session_id)
+                    takeover_engine.clear_for_protection_session(protection_session_id, reason="user_stop")
                     buffer.clear()
                     vad.reset()
                     for t in list(active_tasks):
@@ -393,6 +426,8 @@ async def audio_stream_websocket(websocket: WebSocket, protection_session_id: st
             unregister_interrupt_ws()
         if unregister_guardian_ws is not None:
             unregister_guardian_ws()
+        if unregister_takeover_ws is not None:
+            unregister_takeover_ws()
         for t in list(active_tasks):
             if not t.done():
                 t.cancel()

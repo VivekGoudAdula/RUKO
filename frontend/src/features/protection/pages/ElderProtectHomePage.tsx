@@ -9,6 +9,8 @@ import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card';
 import { useAuth } from '@/features/auth/context/AuthContext';
+import { ComingInPhase3Section } from '@/features/phase/ComingInPhase3Section';
+import { useProductFeatures } from '@/features/phase/ProductPhaseContext';
 import { apiGet, apiPost } from '@/services/apiClient';
 import type { ConsentState, ProtectionSession } from '@/types/api';
 
@@ -18,6 +20,7 @@ import type { ConsentState, ProtectionSession } from '@/types/api';
 export function ElderProtectHomePage(): ReactElement {
   const { t } = useTranslation('sessions');
   const { user, logout } = useAuth();
+  const { features } = useProductFeatures();
   const navigate = useNavigate();
 
   const [sessions, setSessions] = useState<ProtectionSession[]>([]);
@@ -86,8 +89,9 @@ export function ElderProtectHomePage(): ReactElement {
         </Button>
       }
     >
-      <Alert variant="info" title={t('elderHome.honestNoticeTitle')}>
-        {t('elderHome.honestNoticeBody')}
+      <Alert variant="info" title="RUKO Core — Round 2 Active">
+        Listen, Understand, Warn, and Report. Start speakerphone monitoring or answer a protected
+        WebRTC call directly — no family pairing required.
       </Alert>
 
       {error && (
@@ -139,12 +143,14 @@ export function ElderProtectHomePage(): ReactElement {
           icon={<PhoneCall className="w-6 h-6" />}
           to="/protect/listen"
         />
-        <LargeActionTile
-          heading={t('elderHome.tiles.family.title')}
-          description={t('elderHome.tiles.family.description')}
-          icon={<Users className="w-6 h-6" />}
-          to="/protect/family"
-        />
+        {features.guardianPairing && (
+          <LargeActionTile
+            heading={t('elderHome.tiles.family.title')}
+            description={t('elderHome.tiles.family.description')}
+            icon={<Users className="w-6 h-6" />}
+            to="/protect/family"
+          />
+        )}
         <LargeActionTile
           heading={t('elderHome.tiles.contacts.title')}
           description={t('elderHome.tiles.contacts.description')}
@@ -162,6 +168,12 @@ export function ElderProtectHomePage(): ReactElement {
           description={t('elderHome.tiles.profile.description')}
           icon={<UserCheck className="w-6 h-6" />}
           to="/settings/profile"
+        />
+        <LargeActionTile
+          heading={t('rescue:homeTile.title')}
+          description={t('rescue:homeTile.description')}
+          icon={<ShieldAlert className="w-6 h-6" />}
+          to="/protect/incidents"
         />
       </div>
 
@@ -199,6 +211,8 @@ export function ElderProtectHomePage(): ReactElement {
           )}
         </CardContent>
       </Card>
+
+      {!features.phase3Enabled && <ComingInPhase3Section />}
     </ElderLayout>
   );
 }

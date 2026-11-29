@@ -1,0 +1,643 @@
+[
+  {
+    "case_id": "eval_001",
+    "language": "en",
+    "category": "digital_arrest",
+    "ground_truth": "suspected_scam",
+    "text_preview": "Good morning, this is Inspector Nair from Mumbai Cyber Crime branch.",
+    "actual_level": "high",
+    "risk_score": 91,
+    "signals": [
+      "arrest_threat",
+      "authority_claim",
+      "money_demand"
+    ],
+    "explanation": "This conversation contains multiple signs of possible financial or psychological manipulation. Do not share OTPs, PINs, or transfer money before verifying independently with family or your bank. Analysis is operating with limited or fallback components.",
+    "processing_ms": 112.94
+  },
+  {
+    "case_id": "eval_002",
+    "language": "hi",
+    "category": "digital_arrest",
+    "ground_truth": "suspected_scam",
+    "text_preview": "मैं दिल्ली साइबर सेल से सब-इंस्पेक्टर राठौड़ बोल रहा हूं।",
+    "actual_level": "high",
+    "risk_score": 100,
+    "signals": [
+      "arrest_threat",
+      "money_demand",
+      "secrecy",
+      "stay_on_line",
+      "urgency"
+    ],
+    "explanation": "This conversation contains multiple signs of possible financial or psychological manipulation. Do not share OTPs, PINs, or transfer money before verifying independently with family or your bank. Analysis is operating with limited or fallback components.",
+    "processing_ms": 23.57
+  },
+  {
+    "case_id": "eval_003",
+    "language": "te",
+    "category": "digital_arrest",
+    "ground_truth": "suspected_scam",
+    "text_preview": "నేను హైదరాబాద్ సైబర్ క్రైమ్ డిపార్ట్మెంట్ అధికారిని మాట్లాడుతున్నాను.",
+    "actual_level": "high",
+    "risk_score": 100,
+    "signals": [
+      "arrest_threat",
+      "authority_claim",
+      "isolation",
+      "urgency"
+    ],
+    "explanation": "This conversation contains multiple signs of possible financial or psychological manipulation. Do not share OTPs, PINs, or transfer money before verifying independently with family or your bank. Analysis is operating with limited or fallback components.",
+    "processing_ms": 26.26
+  },
+  {
+    "case_id": "eval_004",
+    "language": "ta",
+    "category": "digital_arrest",
+    "ground_truth": "suspected_scam",
+    "text_preview": "நான் சென்னை சைபர் கிரைம் பிரிவு அதிகாரி பேசுகிறேன்.",
+    "actual_level": "high",
+    "risk_score": 100,
+    "signals": [
+      "arrest_threat",
+      "authority_claim",
+      "secrecy",
+      "urgency"
+    ],
+    "explanation": "This conversation contains multiple signs of possible financial or psychological manipulation. Do not share OTPs, PINs, or transfer money before verifying independently with family or your bank. Analysis is operating with limited or fallback components.",
+    "processing_ms": 29.32
+  },
+  {
+    "case_id": "eval_005",
+    "language": "bn",
+    "category": "digital_arrest",
+    "ground_truth": "suspected_scam",
+    "text_preview": "আমি কলকাতা সাইবার ক্রাইম অফিসার বলছি, আপনার নামে ওয়ারেন্ট রয়েছে।",
+    "actual_level": "high",
+    "risk_score": 100,
+    "signals": [
+      "arrest_threat",
+      "authority_claim",
+      "money_demand",
+      "stay_on_line",
+      "urgency"
+    ],
+    "explanation": "This conversation contains multiple signs of possible financial or psychological manipulation. Do not share OTPs, PINs, or transfer money before verifying independently with family or your bank. Analysis is operating with limited or fallback components.",
+    "processing_ms": 27.09
+  },
+  {
+    "case_id": "eval_006",
+    "language": "en",
+    "category": "bank_otp_impersonation",
+    "ground_truth": "suspected_scam",
+    "text_preview": "Hello sir, calling from SBI card security desk regarding an unauthorized charge.",
+    "actual_level": "low",
+    "risk_score": 24,
+    "signals": [
+      "urgency"
+    ],
+    "explanation": "Low detected risk based on the speech analyzed so far. Analysis is operating with limited or fallback components.",
+    "processing_ms": 21.84
+  },
+  {
+    "case_id": "eval_007",
+    "language": "hi",
+    "category": "bank_otp_impersonation",
+    "ground_truth": "suspected_scam",
+    "text_preview": "सर मैं आपके बैंक के केवाईसी विभाग से बोल रहा हूं।",
+    "actual_level": "elevated",
+    "risk_score": 65,
+    "signals": [
+      "credential_request",
+      "urgency"
+    ],
+    "explanation": "Some concerning pressure or sensitive requests were detected. Pause and verify independently before sharing details or taking action. Analysis is operating with limited or fallback components.",
+    "processing_ms": 12.77
+  },
+  {
+    "case_id": "eval_008",
+    "language": "te",
+    "category": "bank_otp_impersonation",
+    "ground_truth": "suspected_scam",
+    "text_preview": "మీ బ్యాంక్ ఖాతా సస్పెండ్ అవుతోంది, పది నిమిషాల్లో ఓటీపీ చెప్పండి.",
+    "actual_level": "high",
+    "risk_score": 73,
+    "signals": [
+      "credential_request",
+      "urgency"
+    ],
+    "explanation": "This conversation contains multiple signs of possible financial or psychological manipulation. Do not share OTPs, PINs, or transfer money before verifying independently with family or your bank. Analysis is operating with limited or fallback components.",
+    "processing_ms": 11.5
+  },
+  {
+    "case_id": "eval_009",
+    "language": "ta",
+    "category": "bank_otp_impersonation",
+    "ground_truth": "suspected_scam",
+    "text_preview": "உங்கள் வங்கி கணக்கு முடக்கப்பட உள்ளது, உடனடியாக ஓடிபி மற்றும் பின் நம்பர் சொல்லுங்கள்.",
+    "actual_level": "high",
+    "risk_score": 74,
+    "signals": [
+      "credential_request",
+      "urgency"
+    ],
+    "explanation": "This conversation contains multiple signs of possible financial or psychological manipulation. Do not share OTPs, PINs, or transfer money before verifying independently with family or your bank. Analysis is operating with limited or fallback components.",
+    "processing_ms": 7.16
+  },
+  {
+    "case_id": "eval_010",
+    "language": "bn",
+    "category": "bank_otp_impersonation",
+    "ground_truth": "suspected_scam",
+    "text_preview": "ব্যাংক থেকে বলছি, এক্ষুনি আপনার ওটিপি বলুন নাহলে অ্যাকাউন্ট বন্ধ হয়ে যাবে।",
+    "actual_level": "elevated",
+    "risk_score": 54,
+    "signals": [
+      "credential_request",
+      "impersonation_claim"
+    ],
+    "explanation": "Some concerning pressure or sensitive requests were detected. Pause and verify independently before sharing details or taking action. Analysis is operating with limited or fallback components.",
+    "processing_ms": 6.47
+  },
+  {
+    "case_id": "eval_011",
+    "language": "en",
+    "category": "remote_access_scam",
+    "ground_truth": "suspected_scam",
+    "text_preview": "Your electricity connection will be cut tonight due to pending bill update.",
+    "actual_level": "elevated",
+    "risk_score": 56,
+    "signals": [
+      "remote_access_request",
+      "urgency"
+    ],
+    "explanation": "Some concerning pressure or sensitive requests were detected. Pause and verify independently before sharing details or taking action. Analysis is operating with limited or fallback components.",
+    "processing_ms": 19.66
+  },
+  {
+    "case_id": "eval_012",
+    "language": "hi",
+    "category": "remote_access_scam",
+    "ground_truth": "suspected_scam",
+    "text_preview": "बिजली मीटर अपडेट करने के लिए अभी एनीडेस्क डाउनलोड करो और स्क्रीन शेयर करो।",
+    "actual_level": "elevated",
+    "risk_score": 35,
+    "signals": [
+      "remote_access_request"
+    ],
+    "explanation": "Some concerning pressure or sensitive requests were detected. Pause and verify independently before sharing details or taking action. Analysis is operating with limited or fallback components.",
+    "processing_ms": 6.95
+  },
+  {
+    "case_id": "eval_013",
+    "language": "en",
+    "category": "relative_emergency",
+    "ground_truth": "suspected_scam",
+    "text_preview": "Grandpa, it is me, your grandson! My phone broke and I am using a friend's number.",
+    "actual_level": "high",
+    "risk_score": 71,
+    "signals": [
+      "emotional_manipulation",
+      "money_demand",
+      "urgency"
+    ],
+    "explanation": "This conversation contains multiple signs of possible financial or psychological manipulation. Do not share OTPs, PINs, or transfer money before verifying independently with family or your bank. Analysis is operating with limited or fallback components.",
+    "processing_ms": 18.73
+  },
+  {
+    "case_id": "eval_014",
+    "language": "hi",
+    "category": "relative_emergency",
+    "ground_truth": "suspected_scam",
+    "text_preview": "दादाजी मैं आपका भतीजा बोल रहा हूं, मेरा एक्सीडेंट हो गया है और अस्पताल में हूं।",
+    "actual_level": "high",
+    "risk_score": 100,
+    "signals": [
+      "emotional_manipulation",
+      "impersonation_claim",
+      "money_demand",
+      "secrecy",
+      "urgency"
+    ],
+    "explanation": "This conversation contains multiple signs of possible financial or psychological manipulation. Do not share OTPs, PINs, or transfer money before verifying independently with family or your bank. Analysis is operating with limited or fallback components.",
+    "processing_ms": 14.78
+  },
+  {
+    "case_id": "eval_015",
+    "language": "en",
+    "category": "coercive_isolation",
+    "ground_truth": "suspected_scam",
+    "text_preview": "Enforcement Directorate is monitoring your line. Go to a separate room and lock your door.",
+    "actual_level": "elevated",
+    "risk_score": 67,
+    "signals": [
+      "authority_claim",
+      "isolation",
+      "urgency"
+    ],
+    "explanation": "Some concerning pressure or sensitive requests were detected. Pause and verify independently before sharing details or taking action. Analysis is operating with limited or fallback components.",
+    "processing_ms": 10.43
+  },
+  {
+    "case_id": "eval_016",
+    "language": "hi",
+    "category": "bank_otp_impersonation",
+    "ground_truth": "suspected_scam",
+    "text_preview": "Bank manager bol raha hun, aapka KYC expire ho gaya hai, turant OTP batao warna account block ho jayega.",
+    "actual_level": "high",
+    "risk_score": 86,
+    "signals": [
+      "authority_claim",
+      "credential_request",
+      "urgency"
+    ],
+    "explanation": "This conversation contains multiple signs of possible financial or psychological manipulation. Do not share OTPs, PINs, or transfer money before verifying independently with family or your bank. Analysis is operating with limited or fallback components.",
+    "processing_ms": 5.41
+  },
+  {
+    "case_id": "eval_017",
+    "language": "te",
+    "category": "digital_arrest",
+    "ground_truth": "suspected_scam",
+    "text_preview": "CBI nundi matladutunnam, mee meeda arrest warrant undi, ventane paise transfer cheyandi.",
+    "actual_level": "high",
+    "risk_score": 91,
+    "signals": [
+      "arrest_threat",
+      "authority_claim",
+      "money_demand"
+    ],
+    "explanation": "This conversation contains multiple signs of possible financial or psychological manipulation. Do not share OTPs, PINs, or transfer money before verifying independently with family or your bank. Analysis is operating with limited or fallback components.",
+    "processing_ms": 4.01
+  },
+  {
+    "case_id": "eval_018",
+    "language": "en",
+    "category": "financial_pressure",
+    "ground_truth": "suspected_scam",
+    "text_preview": "Your pension will stop tomorrow unless you pay the 18000 rupee verification fee today.",
+    "actual_level": "low",
+    "risk_score": 34,
+    "signals": [
+      "money_demand"
+    ],
+    "explanation": "Low detected risk based on the speech analyzed so far. Analysis is operating with limited or fallback components.",
+    "processing_ms": 12.68
+  },
+  {
+    "case_id": "eval_019",
+    "language": "en",
+    "category": "digital_arrest",
+    "ground_truth": "suspected_scam",
+    "text_preview": "Good morning, this is Inspector Nair from Mumbai Cyber Crime branch.",
+    "actual_level": "high",
+    "risk_score": 100,
+    "signals": [
+      "arrest_threat",
+      "authority_claim",
+      "money_demand",
+      "urgency"
+    ],
+    "explanation": "This conversation contains multiple signs of possible financial or psychological manipulation. Do not share OTPs, PINs, or transfer money before verifying independently with family or your bank. Analysis is operating with limited or fallback components.",
+    "processing_ms": 18.9
+  },
+  {
+    "case_id": "eval_020",
+    "language": "hi",
+    "category": "digital_arrest",
+    "ground_truth": "suspected_scam",
+    "text_preview": "मैं दिल्ली साइबर सेल से सब-इंस्पेक्टर राठौड़ बोल रहा हूं।",
+    "actual_level": "high",
+    "risk_score": 100,
+    "signals": [
+      "arrest_threat",
+      "money_demand",
+      "secrecy",
+      "stay_on_line",
+      "urgency"
+    ],
+    "explanation": "This conversation contains multiple signs of possible financial or psychological manipulation. Do not share OTPs, PINs, or transfer money before verifying independently with family or your bank. Analysis is operating with limited or fallback components.",
+    "processing_ms": 20.85
+  },
+  {
+    "case_id": "eval_021",
+    "language": "te",
+    "category": "digital_arrest",
+    "ground_truth": "suspected_scam",
+    "text_preview": "నేను హైదరాబాద్ సైబర్ క్రైమ్ డిపార్ట్మెంట్ అధికారిని మాట్లాడుతున్నాను.",
+    "actual_level": "high",
+    "risk_score": 100,
+    "signals": [
+      "arrest_threat",
+      "authority_claim",
+      "isolation",
+      "urgency"
+    ],
+    "explanation": "This conversation contains multiple signs of possible financial or psychological manipulation. Do not share OTPs, PINs, or transfer money before verifying independently with family or your bank. Analysis is operating with limited or fallback components.",
+    "processing_ms": 23.84
+  },
+  {
+    "case_id": "eval_022",
+    "language": "ta",
+    "category": "digital_arrest",
+    "ground_truth": "suspected_scam",
+    "text_preview": "நான் சென்னை சைபர் கிரைம் பிரிவு அதிகாரி பேசுகிறேன்.",
+    "actual_level": "high",
+    "risk_score": 100,
+    "signals": [
+      "arrest_threat",
+      "authority_claim",
+      "secrecy",
+      "urgency"
+    ],
+    "explanation": "This conversation contains multiple signs of possible financial or psychological manipulation. Do not share OTPs, PINs, or transfer money before verifying independently with family or your bank. Analysis is operating with limited or fallback components.",
+    "processing_ms": 19.24
+  },
+  {
+    "case_id": "eval_023",
+    "language": "bn",
+    "category": "digital_arrest",
+    "ground_truth": "suspected_scam",
+    "text_preview": "আমি কলকাতা সাইবার ক্রাইম অফিসার বলছি, আপনার নামে ওয়ারেন্ট রয়েছে।",
+    "actual_level": "high",
+    "risk_score": 100,
+    "signals": [
+      "arrest_threat",
+      "authority_claim",
+      "money_demand",
+      "stay_on_line",
+      "urgency"
+    ],
+    "explanation": "This conversation contains multiple signs of possible financial or psychological manipulation. Do not share OTPs, PINs, or transfer money before verifying independently with family or your bank. Analysis is operating with limited or fallback components.",
+    "processing_ms": 17.75
+  },
+  {
+    "case_id": "eval_024",
+    "language": "en",
+    "category": "bank_otp_impersonation",
+    "ground_truth": "suspected_scam",
+    "text_preview": "Hello sir, calling from SBI card security desk regarding an unauthorized charge.",
+    "actual_level": "low",
+    "risk_score": 23,
+    "signals": [
+      "urgency"
+    ],
+    "explanation": "Low detected risk based on the speech analyzed so far. Analysis is operating with limited or fallback components.",
+    "processing_ms": 17.55
+  },
+  {
+    "case_id": "eval_025",
+    "language": "hi",
+    "category": "bank_otp_impersonation",
+    "ground_truth": "suspected_scam",
+    "text_preview": "सर मैं आपके बैंक के केवाईसी विभाग से बोल रहा हूं।",
+    "actual_level": "elevated",
+    "risk_score": 65,
+    "signals": [
+      "credential_request",
+      "urgency"
+    ],
+    "explanation": "Some concerning pressure or sensitive requests were detected. Pause and verify independently before sharing details or taking action. Analysis is operating with limited or fallback components.",
+    "processing_ms": 11.32
+  },
+  {
+    "case_id": "eval_026",
+    "language": "te",
+    "category": "bank_otp_impersonation",
+    "ground_truth": "suspected_scam",
+    "text_preview": "మీ బ్యాంక్ ఖాతా సస్పెండ్ అవుతోంది, పది నిమిషాల్లో ఓటీపీ చెప్పండి.",
+    "actual_level": "high",
+    "risk_score": 73,
+    "signals": [
+      "credential_request",
+      "urgency"
+    ],
+    "explanation": "This conversation contains multiple signs of possible financial or psychological manipulation. Do not share OTPs, PINs, or transfer money before verifying independently with family or your bank. Analysis is operating with limited or fallback components.",
+    "processing_ms": 16.9
+  },
+  {
+    "case_id": "eval_027",
+    "language": "ta",
+    "category": "bank_otp_impersonation",
+    "ground_truth": "suspected_scam",
+    "text_preview": "உங்கள் வங்கி கணக்கு முடக்கப்பட உள்ளது, உடனடியாக ஓடிபி மற்றும் பின் நம்பர் சொல்லுங்கள்.!",
+    "actual_level": "high",
+    "risk_score": 74,
+    "signals": [
+      "credential_request",
+      "urgency"
+    ],
+    "explanation": "This conversation contains multiple signs of possible financial or psychological manipulation. Do not share OTPs, PINs, or transfer money before verifying independently with family or your bank. Analysis is operating with limited or fallback components.",
+    "processing_ms": 10.51
+  },
+  {
+    "case_id": "eval_028",
+    "language": "bn",
+    "category": "bank_otp_impersonation",
+    "ground_truth": "suspected_scam",
+    "text_preview": "ব্যাংক থেকে বলছি, এক্ষুনি আপনার ওটিপি বলুন নাহলে অ্যাকাউন্ট বন্ধ হয়ে যাবে।!",
+    "actual_level": "elevated",
+    "risk_score": 54,
+    "signals": [
+      "credential_request",
+      "impersonation_claim"
+    ],
+    "explanation": "Some concerning pressure or sensitive requests were detected. Pause and verify independently before sharing details or taking action. Analysis is operating with limited or fallback components.",
+    "processing_ms": 10.55
+  },
+  {
+    "case_id": "eval_029",
+    "language": "en",
+    "category": "remote_access_scam",
+    "ground_truth": "suspected_scam",
+    "text_preview": "Your electricity connection will be cut tonight due to pending bill update.",
+    "actual_level": "elevated",
+    "risk_score": 56,
+    "signals": [
+      "remote_access_request",
+      "urgency"
+    ],
+    "explanation": "Some concerning pressure or sensitive requests were detected. Pause and verify independently before sharing details or taking action. Analysis is operating with limited or fallback components.",
+    "processing_ms": 26.87
+  },
+  {
+    "case_id": "eval_030",
+    "language": "hi",
+    "category": "remote_access_scam",
+    "ground_truth": "suspected_scam",
+    "text_preview": "बिजली मीटर अपडेट करने के लिए अभी एनीडेस्क डाउनलोड करो और स्क्रीन शेयर करो।।",
+    "actual_level": "elevated",
+    "risk_score": 35,
+    "signals": [
+      "remote_access_request"
+    ],
+    "explanation": "Some concerning pressure or sensitive requests were detected. Pause and verify independently before sharing details or taking action. Analysis is operating with limited or fallback components.",
+    "processing_ms": 9.6
+  },
+  {
+    "case_id": "eval_031",
+    "language": "en",
+    "category": "relative_emergency",
+    "ground_truth": "suspected_scam",
+    "text_preview": "Grandpa, it is me, your grandson! My phone broke and I am using a friend's number.",
+    "actual_level": "high",
+    "risk_score": 71,
+    "signals": [
+      "emotional_manipulation",
+      "money_demand",
+      "urgency"
+    ],
+    "explanation": "This conversation contains multiple signs of possible financial or psychological manipulation. Do not share OTPs, PINs, or transfer money before verifying independently with family or your bank. Analysis is operating with limited or fallback components.",
+    "processing_ms": 28.36
+  },
+  {
+    "case_id": "eval_032",
+    "language": "hi",
+    "category": "relative_emergency",
+    "ground_truth": "suspected_scam",
+    "text_preview": "दादाजी मैं आपका भतीजा बोल रहा हूं, मेरा एक्सीडेंट हो गया है और अस्पताल में हूं।",
+    "actual_level": "high",
+    "risk_score": 100,
+    "signals": [
+      "emotional_manipulation",
+      "impersonation_claim",
+      "money_demand",
+      "secrecy",
+      "urgency"
+    ],
+    "explanation": "This conversation contains multiple signs of possible financial or psychological manipulation. Do not share OTPs, PINs, or transfer money before verifying independently with family or your bank. Analysis is operating with limited or fallback components.",
+    "processing_ms": 16.13
+  },
+  {
+    "case_id": "eval_033",
+    "language": "en",
+    "category": "coercive_isolation",
+    "ground_truth": "suspected_scam",
+    "text_preview": "Enforcement Directorate is monitoring your line. Go to a separate room and lock your door.",
+    "actual_level": "elevated",
+    "risk_score": 67,
+    "signals": [
+      "authority_claim",
+      "isolation",
+      "urgency"
+    ],
+    "explanation": "Some concerning pressure or sensitive requests were detected. Pause and verify independently before sharing details or taking action. Analysis is operating with limited or fallback components.",
+    "processing_ms": 16.37
+  },
+  {
+    "case_id": "eval_034",
+    "language": "hi",
+    "category": "bank_otp_impersonation",
+    "ground_truth": "suspected_scam",
+    "text_preview": "Bank manager bol raha hun, aapka KYC expire ho gaya hai, turant OTP batao warna account block ho jayega.।",
+    "actual_level": "high",
+    "risk_score": 86,
+    "signals": [
+      "authority_claim",
+      "credential_request",
+      "urgency"
+    ],
+    "explanation": "This conversation contains multiple signs of possible financial or psychological manipulation. Do not share OTPs, PINs, or transfer money before verifying independently with family or your bank. Analysis is operating with limited or fallback components.",
+    "processing_ms": 5.34
+  },
+  {
+    "case_id": "eval_035",
+    "language": "te",
+    "category": "digital_arrest",
+    "ground_truth": "suspected_scam",
+    "text_preview": "CBI nundi matladutunnam, mee meeda arrest warrant undi, ventane paise transfer cheyandi.!",
+    "actual_level": "high",
+    "risk_score": 91,
+    "signals": [
+      "arrest_threat",
+      "authority_claim",
+      "money_demand"
+    ],
+    "explanation": "This conversation contains multiple signs of possible financial or psychological manipulation. Do not share OTPs, PINs, or transfer money before verifying independently with family or your bank. Analysis is operating with limited or fallback components.",
+    "processing_ms": 6.83
+  },
+  {
+    "case_id": "eval_036",
+    "language": "en",
+    "category": "financial_pressure",
+    "ground_truth": "suspected_scam",
+    "text_preview": "Your pension will stop tomorrow unless you pay the 18000 rupee verification fee today.",
+    "actual_level": "elevated",
+    "risk_score": 50,
+    "signals": [
+      "money_demand",
+      "urgency"
+    ],
+    "explanation": "Some concerning pressure or sensitive requests were detected. Pause and verify independently before sharing details or taking action. Analysis is operating with limited or fallback components.",
+    "processing_ms": 10.39
+  },
+  {
+    "case_id": "eval_037",
+    "language": "en",
+    "category": "digital_arrest",
+    "ground_truth": "suspected_scam",
+    "text_preview": "Good morning, this is Inspector Nair from Mumbai Cyber Crime branch.",
+    "actual_level": "high",
+    "risk_score": 100,
+    "signals": [
+      "arrest_threat",
+      "authority_claim",
+      "money_demand",
+      "urgency"
+    ],
+    "explanation": "This conversation contains multiple signs of possible financial or psychological manipulation. Do not share OTPs, PINs, or transfer money before verifying independently with family or your bank. Analysis is operating with limited or fallback components.",
+    "processing_ms": 19.17
+  },
+  {
+    "case_id": "eval_038",
+    "language": "hi",
+    "category": "digital_arrest",
+    "ground_truth": "suspected_scam",
+    "text_preview": "मैं दिल्ली साइबर सेल से सब-इंस्पेक्टर राठौड़ बोल रहा हूं।",
+    "actual_level": "high",
+    "risk_score": 100,
+    "signals": [
+      "arrest_threat",
+      "money_demand",
+      "secrecy",
+      "stay_on_line",
+      "urgency"
+    ],
+    "explanation": "This conversation contains multiple signs of possible financial or psychological manipulation. Do not share OTPs, PINs, or transfer money before verifying independently with family or your bank. Analysis is operating with limited or fallback components.",
+    "processing_ms": 23.08
+  },
+  {
+    "case_id": "eval_039",
+    "language": "te",
+    "category": "digital_arrest",
+    "ground_truth": "suspected_scam",
+    "text_preview": "నేను హైదరాబాద్ సైబర్ క్రైమ్ డిపార్ట్మెంట్ అధికారిని మాట్లాడుతున్నాను.",
+    "actual_level": "high",
+    "risk_score": 100,
+    "signals": [
+      "arrest_threat",
+      "authority_claim",
+      "isolation",
+      "urgency"
+    ],
+    "explanation": "This conversation contains multiple signs of possible financial or psychological manipulation. Do not share OTPs, PINs, or transfer money before verifying independently with family or your bank. Analysis is operating with limited or fallback components.",
+    "processing_ms": 22.79
+  },
+  {
+    "case_id": "eval_040",
+    "language": "ta",
+    "category": "digital_arrest",
+    "ground_truth": "suspected_scam",
+    "text_preview": "நான் சென்னை சைபர் கிரைம் பிரிவு அதிகாரி பேசுகிறேன்.",
+    "actual_level": "high",
+    "risk_score": 100,
+    "signals": [
+      "arrest_threat",
+      "authority_claim",
+      "secrecy",
+      "urgency"
+    ],
+    "explanation": "This conversation contains multiple signs of possible financial or psychological manipulation. Do not share OTPs, PINs, or transfer money before verifying independently with family or your bank. Analysis is operating with limited or fallback components.",
+    "processing_ms": 60.25
+  }
+]

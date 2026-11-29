@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { APP_VERSION, ENABLE_UI_PREVIEW } from '@/config/appConfig';
 import { RukoLogo } from '@/components/brand/RukoLogo';
+import { LanguageSelector } from './LanguageSelector';
 
 /**
  * Honest, accessible footer with internal links and prototype notice.
@@ -21,46 +22,49 @@ export function Footer(): ReactElement {
             </p>
           </div>
 
-          <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-6 gap-y-2">
-            <Link
-              to="/"
-              className="min-h-[44px] inline-flex items-center text-sm font-medium text-text-secondary hover:text-primary"
-            >
-              {t('links.home')}
-            </Link>
-            <Link
-              to="/login"
-              className="min-h-[44px] inline-flex items-center text-sm font-medium text-text-secondary hover:text-primary"
-            >
-              {t('links.login')}
-            </Link>
-            <Link
-              to="/register"
-              className="min-h-[44px] inline-flex items-center text-sm font-medium text-text-secondary hover:text-primary"
-            >
-              {t('links.register')}
-            </Link>
-            <Link
-              to="/settings/accessibility"
-              className="min-h-[44px] inline-flex items-center text-sm font-medium text-text-secondary hover:text-primary"
-            >
-              {t('links.accessibility')}
-            </Link>
-            <Link
-              to="/system"
-              className="min-h-[44px] inline-flex items-center text-sm font-medium text-text-secondary hover:text-primary"
-            >
-              {t('links.system')}
-            </Link>
-            {ENABLE_UI_PREVIEW && (
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+            <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-6 gap-y-2">
               <Link
-                to="/ui-preview"
+                to="/login"
                 className="min-h-[44px] inline-flex items-center text-sm font-medium text-text-secondary hover:text-primary"
               >
-                {t('links.uiPreview')}
+                {t('links.login')}
               </Link>
-            )}
-          </nav>
+              <Link
+                to="/register"
+                className="min-h-[44px] inline-flex items-center text-sm font-medium text-text-secondary hover:text-primary"
+              >
+                {t('links.register')}
+              </Link>
+              <Link
+                to="/settings/accessibility"
+                className="min-h-[44px] inline-flex items-center text-sm font-medium text-text-secondary hover:text-primary"
+              >
+                {t('links.accessibility')}
+              </Link>
+              <Link
+                to="/system"
+                className="min-h-[44px] inline-flex items-center text-sm font-medium text-text-secondary hover:text-primary"
+              >
+                {t('links.system')}
+              </Link>
+              <Link
+                to="/evaluation"
+                className="min-h-[44px] inline-flex items-center text-sm font-medium text-text-secondary hover:text-primary"
+              >
+                Evaluation Lab
+              </Link>
+              {ENABLE_UI_PREVIEW && (
+                <Link
+                  to="/ui-preview"
+                  className="min-h-[44px] inline-flex items-center text-sm font-medium text-text-secondary hover:text-primary"
+                >
+                  {t('links.uiPreview')}
+                </Link>
+              )}
+            </nav>
+            <LanguageSelector id="footer-lang" compact />
+          </div>
         </div>
 
         <div className="border-t border-border pt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-text-muted">

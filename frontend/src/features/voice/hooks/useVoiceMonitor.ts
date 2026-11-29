@@ -26,6 +26,7 @@ export interface StartVoiceMonitorOptions {
 export function useVoiceMonitor(
   initialLanguage: SpeechLanguage = 'auto',
   onInterventionEvent?: (type: string, payload: Record<string, unknown>) => void,
+  onTakeoverEvent?: (type: string, payload: Record<string, unknown>) => void,
 ) {
   const [state, setState] = useState<VoicePipelineState>('idle');
   const [modelReadiness, setModelReadiness] = useState<ModelReadiness | null>(null);
@@ -47,6 +48,8 @@ export function useVoiceMonitor(
   const activeSourceRef = useRef<AudioSourceType | null>(null);
   const onInterventionRef = useRef(onInterventionEvent);
   onInterventionRef.current = onInterventionEvent;
+  const onTakeoverRef = useRef(onTakeoverEvent);
+  onTakeoverRef.current = onTakeoverEvent;
   const languageRef = useRef<SpeechLanguage>(initialLanguage);
   languageRef.current = language;
 
@@ -163,6 +166,9 @@ export function useVoiceMonitor(
           },
           onGuardianEvent: (evType, payload) => {
             setLatestGuardianEvent({ type: evType, payload });
+          },
+          onTakeoverEvent: (evType, payload) => {
+            onTakeoverRef.current?.(evType, payload);
           },
           onBackpressure: () => {
             setBackpressureCount((c) => c + 1);

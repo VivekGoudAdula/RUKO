@@ -12,16 +12,60 @@ India faces a serious and growing crisis of digital arrest scams, authority impe
 
 ## Current Status
 
-> **Module 02 — Sessions, Identity & Security**
+> **Modules 00–11 Implemented — Submission & Evaluation Ready**
 >
-> SQLite + Alembic persistence, Argon2id passphrase authentication (`HttpOnly` cookies + CSRF/Origin protection), two-stage guardian pairing with scoped permissions, HMAC-fingerprinted/masked trusted contacts, opt-in consent ledger, and deterministic protection session lifecycle are implemented. Voice calling, speech recognition, scam detection, automated guardian alerts and AI call takeover remain **not yet implemented**.
+> RUKO implements end-to-end voice fraud defence across WebRTC audio calls (`/call/:callId`) and standalone speakerphone monitoring (`/protect/listen`): Argon2id passphrase auth (`HttpOnly` cookies + CSRF/Origin), two-stage guardian pairing, trusted-contact screening, Silero VAD + CPU `Faster-Whisper` transcription, Ruko Sense multilingual coercion intelligence, automated spoken warnings, live WebSocket family guardian alerts, explicitly authorized WebRTC voice takeover, privacy-redacted incident reporting (PDF + UTF-8 `.txt`), and the reproducible Evaluation Lab (`/evaluation`).
 
 | Module | Status |
 |--------|--------|
 | 00 — Project Foundation | ✅ Implemented |
 | 01 — Design System & Application Shell | ✅ Implemented |
 | 02 — Sessions, Identity & Security | ✅ Implemented |
-| 03–11 — All other modules | 🔲 Pending |
+| 03 — Ruko Screen & Communication | ✅ Implemented |
+| 04 — Ruko Voice (VAD + Faster-Whisper) | ✅ Implemented |
+| 05 — Ruko Sense (Coercion Intelligence) | ✅ Implemented |
+| 06 — Ruko Interrupt (Spoken Warnings) | ✅ Implemented |
+| 07 — Ruko Guardian (Family Alerts) | ✅ Implemented |
+| 08 — Ruko Takeover (Authorized Voice Track) | ✅ Implemented |
+| 09 — Ruko Rescue (Redacted Report & PDF) | ✅ Implemented |
+| 10 — Ruko Evaluation Lab | ✅ Implemented |
+| 11 — Production Packaging & Submission | ✅ Implemented |
+
+---
+
+## Protection Workflow (Caller, Elder & Guardian)
+
+1. **Two-Mode Audio Defence:**
+   - **Controlled WebRTC Calling (`/caller` → `/call/:callId`):** Browser-to-browser P2P audio with trusted-contact screening, live monitoring, spoken warnings (with caller audio ducking), guardian alerts, and explicit elder-authorized `RTCRtpSender.replaceTrack()` voice takeover. *This is a controlled WebRTC feature, not native cellular-call interception.*
+   - **Standalone Speakerphone Monitoring (`/protect/listen`):** Captures room microphone audio during a real cellular phone call on speakerphone, runs live VAD + transcription + coercion risk scoring + spoken warnings + guardian alerts + incident drafting.
+2. **Trying It Locally:**
+   - **Elder** (`elder` role): Register at `/register`, enable monitoring consent in `/settings/privacy`, generate a pairing code in `/protect/family`, and open `/protect` or `/protect/listen`.
+   - **Guardian** (`guardian` role): Register, redeem the elder's code at `/guardian/connect`, get elder approval, and monitor live alerts at `/guardian`.
+   - **Caller** (second account): Open `/caller` and call the elder's exact RUKO username.
+
+---
+
+## Reproducible Evaluation & Measured Trade-Offs
+
+Open **`http://localhost:3000/evaluation`** or reproduce locally:
+
+```bash
+./backend/.venv/Scripts/python.exe scripts/evaluate_sense.py
+./backend/.venv/Scripts/python.exe scripts/evaluate_audio.py
+```
+
+Across **200 frozen synthetic scenarios** (`evaluation/datasets/evaluation.jsonl`: 90 scam, 90 genuine, 20 ambiguous across `en`, `hi`, `te`, `ta`, `bn` + Hinglish):
+
+| Metric | Ruko Sense (`elevated`/`high`) | Ruko Sense (`high` only) | Keyword Baseline |
+|---|---:|---:|---:|
+| **Recall** | **91.11%** | 61.11% | 36.67% |
+| **Precision** | 73.21% | **100.00%** | 42.31% |
+| **F1 Score** | **81.19%** | 75.86% | 39.29% |
+| **False-Positive Rate** | 33.33% | **0.00%** | 50.00% |
+
+- **Latency:** `8.87 ms` warm median Sense processing (`93.19 ms` cold first segment); `5.3%` mean English WER across 10 synthetic TTS WAV samples (`9604.4 ms` mean CPU `Faster-Whisper` latency).
+- **Honest Disclosure:** These are synthetic text/TTS benchmarks, not real-world validated fraud-detection guarantees. All 30 elevated-level false positives occurred on multilingual hard-negative fraud-awareness phrases. Regional spoken audio (`hi`, `te`, `ta`, `bn`) remains untested locally.
+- **Audio Assets & Fallbacks:** 19 `en-IN` warning/takeover MP3 assets (`System.Speech` + `ffmpeg`, see `frontend/public/audio/PROVENANCE.md`) ship with the build; regional warnings fall back to browser `speechSynthesis`, and outgoing WebRTC takeover falls back to `en-IN` MP3 audio. `Faster-Whisper` downloads its `base` model on first audio use (~150 MB); if unavailable, the web app and Evaluation Lab remain online with honest degraded status.
 
 ---
 

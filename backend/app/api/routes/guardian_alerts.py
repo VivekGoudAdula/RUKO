@@ -9,6 +9,7 @@ from collections import deque
 from fastapi import APIRouter, Depends, HTTPException, Response, status
 from sqlalchemy.orm import Session
 
+from app.core.features import phase3_dependency
 from app.database.models.user import User
 from app.database.session import get_db
 from app.domains.consent.schemas import ConsentScope
@@ -50,7 +51,10 @@ from app.security.authorization import (
     require_guardian,
 )
 
-router = APIRouter(tags=["Guardian Alerts"])
+router = APIRouter(
+    tags=["Guardian Alerts"],
+    dependencies=[Depends(phase3_dependency("guardian_alerts"))],
+)
 
 _MANUAL_LOCK = threading.Lock()
 _MANUAL_TIMESTAMPS: dict[str, deque[float]] = {}

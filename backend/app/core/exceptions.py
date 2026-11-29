@@ -137,3 +137,17 @@ class CapabilityUnavailableError(RukoError):
             message=f"Capability '{capability_id}' is not available in this build.",
             status_code=503,
         )
+
+
+class PhaseFeatureDisabledError(RukoError):
+    """Requested feature is implemented for a future product phase and currently disabled."""
+
+    def __init__(self, feature_name: str, required_phase: int = 3) -> None:
+        super().__init__(
+            code=ErrorCode.CAPABILITY_UNAVAILABLE,
+            message=(
+                f"Feature '{feature_name}' is reserved for Round {required_phase} "
+                "and is disabled in the current release."
+            ),
+            status_code=503,
+        )

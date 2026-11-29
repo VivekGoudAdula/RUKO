@@ -1,13 +1,13 @@
 {
   "hero": {
-    "badge": "Development prototype — Design System & Application Shell",
+    "badge": "RUKO Core — Round 2 Active",
     "title": "When scams attack through voice, defence should speak back.",
-    "subtitle": "RUKO is being built to help protect elderly Indians from coercive phone scams through intelligent voice intervention and trusted-family support.",
-    "primaryCta": "View prototype status",
+    "subtitle": "Available now: Listen, Understand, Warn, and Report. Coming in Round 3: Connect, Family Intervention, and Authorized Voice Takeover.",
+    "primaryCta": "View system status",
     "secondaryCta": "Explore how RUKO works",
-    "conceptLabel": "Illustrative product concept — not active call protection",
-    "conceptCallTitle": "Controlled WebRTC Call Screening",
-    "conceptCallNote": "In future modules, RUKO will analyze authorized call audio for coercion patterns and alert trusted family members."
+    "conceptLabel": "Round 2 Core Protection — Listen, Understand, Warn, Report",
+    "conceptCallTitle": "Controlled WebRTC & Speakerphone Screening",
+    "conceptCallNote": "Available now: RUKO screens WebRTC and speakerphone audio for coercion patterns, delivers spoken safety warnings, and prepares incident reports."
   },
   "problem": {
     "heading": "Why voice defence matters",
@@ -32,8 +32,8 @@
     }
   },
   "workflow": {
-    "heading": "Planned protection workflow",
-    "subheading": "Six coordinated stages planned across Modules 03–09 (not yet operational in Module 01).",
+    "heading": "How RUKO protects",
+    "subheading": "Available now: Listen, Understand, Warn, and Report. Coming in Round 3: Connect, Family Intervention, and Authorized Voice Takeover.",
     "steps": {
       "detect": {
         "title": "Detect",
@@ -65,7 +65,7 @@
     "heading": "Designed for people, not just alerts",
     "subheading": "Separate experiences tailored for elderly users and their trusted family guardians.",
     "elder": {
-      "badge": "Planned elder experience",
+      "badge": "Available now · Round 2",
       "title": "For elderly individuals",
       "points": [
         "Large, clear controls with high-contrast light surfaces",
@@ -75,7 +75,7 @@
       ]
     },
     "guardian": {
-      "badge": "Planned guardian experience",
+      "badge": "Coming in Round 3",
       "title": "For family guardians",
       "points": [
         "Clear incident status and risk explanations without jargon",

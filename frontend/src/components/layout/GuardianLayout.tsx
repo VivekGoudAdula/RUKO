@@ -11,6 +11,7 @@ import { LanguageSelector } from '@/components/navigation/LanguageSelector';
 import { SkipLink } from '@/components/navigation/SkipLink';
 import { useAuth } from '@/features/auth/context/AuthContext';
 import { cn } from '@/lib/cn';
+import { useIsInsideAuthenticatedShell } from './ShellContext';
 
 export interface GuardianLayoutProps {
   title: string;
@@ -32,6 +33,19 @@ export function GuardianLayout({
   const navigate = useNavigate();
   const { user, logout } = useAuth();
   const { t } = useTranslation('navigation');
+  const insideAuthShell = useIsInsideAuthenticatedShell();
+
+  if (insideAuthShell && !previewMode) {
+    return (
+      <div className="mx-auto w-full max-w-5xl px-4 sm:px-8 py-6 sm:py-8 space-y-5">
+        <div className="space-y-1">
+          <h1 className="font-display text-2xl font-bold text-text-primary">{title}</h1>
+          {subtitle && <p className="text-sm text-text-secondary">{subtitle}</p>}
+        </div>
+        {children}
+      </div>
+    );
+  }
 
   const sidebarItems = previewMode
     ? undefined

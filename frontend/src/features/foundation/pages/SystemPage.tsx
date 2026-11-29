@@ -17,6 +17,7 @@ import { StatusIndicator } from '@/components/safety/StatusIndicator';
 
 const STATUS_KEY_MAP: Record<CapabilityStatus, string> = {
   available: 'status.available',
+  disabled: 'status.disabled',
   unavailable: 'status.unavailable',
   not_configured: 'status.notConfigured',
   not_implemented: 'status.notImplemented',

@@ -20,6 +20,7 @@ from contextlib import asynccontextmanager
 
 from app import SERVICE_NAME, VERSION
 from app.core.config import settings
+from app.core.features import is_phase3_enabled
 from app.core.logging import configure_logging, get_logger
 from app.database.migrations import run_startup_migrations
 from app.database.session import (
@@ -30,8 +31,10 @@ from app.database.session import (
 from app.guardian.engine import guardian_engine
 from app.interrupt.engine import interrupt_engine
 from app.maintenance.cleanup import run_startup_cleanup
+from app.rescue.evidence_collector import evidence_collector
 from app.security.installation_keys import init_installation_key
 from app.sense.engine import sense_engine
+from app.takeover.engine import takeover_engine
 from app.voice.model_manager import model_manager
 from fastapi import FastAPI
 from sqlalchemy import text
@@ -83,12 +86,17 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
     sense_engine.start()
     interrupt_engine.start()
-    guardian_engine.start()
+    if is_phase3_enabled():
+        guardian_engine.start()
+        takeover_engine.start()
+    evidence_collector.start()
     if settings.ruko_stt_eager_load:
         model_manager.start_background_load()
 
     yield
 
+    evidence_collector.stop()
+    takeover_engine.stop()
     guardian_engine.stop()
     interrupt_engine.stop()
     sense_engine.stop()

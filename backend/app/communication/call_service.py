@@ -289,6 +289,9 @@ def transition_call_status(
     if target == CallStatus.CANCELLED and call.caller_user_id != user.id:
         raise ForbiddenError(message="Only the caller can cancel a ringing call.")
 
+    if target == CallStatus.CONNECTED and call.status == CallStatus.CONNECTED.value:
+        return _to_call_response(db, call)
+
     validate_call_transition(call.status, target)
     now: datetime = utcnow()
     call.status = target.value

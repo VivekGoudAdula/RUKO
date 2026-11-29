@@ -36,3 +36,14 @@ export const LOADING_DEBOUNCE_MS = 300;
  */
 export const ENABLE_UI_PREVIEW =
   (import.meta.env['VITE_ENABLE_UI_PREVIEW'] as string | undefined) !== 'false';
+
+/**
+ * Active RUKO product release phase (2 = Core, 3 = Advanced).
+ * Defaults to Phase 2 without requiring an .env file.
+ */
+function resolveInitialProductPhase(): 2 | 3 {
+  const raw = import.meta.env['VITE_RUKO_PRODUCT_PHASE'] as string | undefined;
+  return raw === '3' ? 3 : 2;
+}
+
+export const PRODUCT_PHASE: 2 | 3 = resolveInitialProductPhase();

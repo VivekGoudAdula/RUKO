@@ -133,9 +133,11 @@ def end_session(
     )
     from app.interrupt.engine import interrupt_engine
     from app.sense.engine import sense_engine
+    from app.takeover.engine import takeover_engine
 
     sense_engine.clear_session_state(session_id)
     interrupt_engine.clear_session(session_id)
+    takeover_engine.clear_for_protection_session(session_id, reason="session_ended")
     response.headers["Cache-Control"] = "no-store"
     return updated
 
@@ -158,8 +160,10 @@ def cancel_session(
     )
     from app.interrupt.engine import interrupt_engine
     from app.sense.engine import sense_engine
+    from app.takeover.engine import takeover_engine
 
     sense_engine.clear_session_state(session_id)
     interrupt_engine.clear_session(session_id)
+    takeover_engine.clear_for_protection_session(session_id, reason="session_ended")
     response.headers["Cache-Control"] = "no-store"
     return updated

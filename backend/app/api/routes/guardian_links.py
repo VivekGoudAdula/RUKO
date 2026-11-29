@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 
 from app.core.config import settings
 from app.core.exceptions import ErrorCode
+from app.core.features import phase3_dependency
 from app.database.models.user import User
 from app.database.session import get_db
 from app.domains.guardians.schemas import (
@@ -34,7 +35,11 @@ from app.security.authorization import (
 )
 from app.security.rate_limiting import get_client_key, rate_limiter
 
-router = APIRouter(prefix="/guardians", tags=["Guardian Links"])
+router = APIRouter(
+    prefix="/guardians",
+    tags=["Guardian Links"],
+    dependencies=[Depends(phase3_dependency("guardian_pairing"))],
+)
 
 
 @router.post("/pair", response_model=GuardianLinkResponse, status_code=201)

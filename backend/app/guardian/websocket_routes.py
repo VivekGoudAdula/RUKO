@@ -8,6 +8,7 @@ import json
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 
 from app.communication.authorization import authenticate_websocket
+from app.core.features import is_phase3_enabled
 from app.database.session import get_session_factory
 from app.guardian.delivery_service import confirm_delivery_receipt, deliver_pending_on_connect
 from app.guardian.events import guardian_events
@@ -21,6 +22,10 @@ async def guardian_websocket(websocket: WebSocket) -> None:
     Authenticated WebSocket for connected guardian devices (/ws/guardian).
     Supports multiple tabs, pending reconnect delivery, and delivery receipts.
     """
+    if not is_phase3_enabled():
+        await websocket.close(code=4403, reason="Guardian alerts are reserved for Round 3")
+        return
+
     db = get_session_factory()()
     try:
         auth = authenticate_websocket(websocket, db)

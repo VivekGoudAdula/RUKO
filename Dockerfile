@@ -37,10 +37,11 @@ WORKDIR /app
 COPY backend/requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy backend source and database migrations.
+# Copy backend source, database migrations, and frozen evaluation results.
 COPY backend/app ./app
 COPY backend/alembic.ini ./alembic.ini
 COPY backend/alembic ./alembic
+COPY evaluation/results ./evaluation/results
 
 # Copy compiled frontend into the static serving path.
 # FastAPI mounts this at /assets and falls back to index.html.

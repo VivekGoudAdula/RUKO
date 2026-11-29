@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, Request, Response
 from sqlalchemy.orm import Session
 
 from app.core.exceptions import ErrorCode
+from app.core.features import phase3_dependency
 from app.database.session import get_db
 from app.domains.guardians.schemas import (
     PairingInviteCreatedResponse,
@@ -23,7 +24,11 @@ from app.security.authorization import (
 )
 from app.security.rate_limiting import rate_limiter
 
-router = APIRouter(prefix="/guardians/invites", tags=["Guardian Pairing"])
+router = APIRouter(
+    prefix="/guardians/invites",
+    tags=["Guardian Pairing"],
+    dependencies=[Depends(phase3_dependency("guardian_pairing"))],
+)
 
 
 @router.post("", response_model=PairingInviteCreatedResponse, status_code=201)

@@ -25,12 +25,12 @@ def test_capabilities_backend_api_is_available(client: TestClient) -> None:
     assert caps["backend_api"]["status"] == "available"
 
 
-def test_capabilities_future_modules_not_implemented(client: TestClient) -> None:
-    """Voice, detection and guardian capabilities must not be available."""
+def test_capabilities_implemented_modules_registered(client: TestClient) -> None:
+    """Modules 00-10 capabilities must be registered with valid runtime statuses."""
     data = client.get("/api/capabilities").json()
     caps = {c["id"]: c for c in data["capabilities"]}
 
-    not_yet_implemented = [
+    expected_registered = [
         "voice_calling",
         "speech_to_text",
         "coercion_detection",
@@ -40,10 +40,11 @@ def test_capabilities_future_modules_not_implemented(client: TestClient) -> None
         "incident_reporting",
         "evaluation_lab",
     ]
-    for cap_id in not_yet_implemented:
+    valid_statuses = {"available", "disabled", "initializing", "degraded", "unavailable"}
+    for cap_id in expected_registered:
         assert cap_id in caps, f"Capability '{cap_id}' missing from registry"
-        assert caps[cap_id]["status"] == "not_implemented", (
-            f"Capability '{cap_id}' must be 'not_implemented', " f"got: {caps[cap_id]['status']}"
+        assert caps[cap_id]["status"] in valid_statuses, (
+            f"Capability '{cap_id}' has unexpected status: {caps[cap_id]['status']}"
         )
 
 
@@ -62,20 +63,19 @@ def test_capabilities_version_matches_health(client: TestClient) -> None:
     assert caps["version"] == health["version"]
 
 
-def test_provider_key_does_not_make_unimplemented_capability_available(
-    client: TestClient, monkeypatch: object
+def test_provider_key_does_not_alter_local_capability_status(
+    client: TestClient,
 ) -> None:
     """
-    Even if an API key env var is set, unimplemented capabilities
-    must remain 'not_implemented'.
+    Setting an external API key env var must not alter local-only capability statuses.
     """
     import os
 
+    before = {c["id"]: c["status"] for c in client.get("/api/capabilities").json()["capabilities"]}
     os.environ["OPENAI_API_KEY"] = "sk-fake-key-for-test"
     try:
-        data = client.get("/api/capabilities").json()
-        caps = {c["id"]: c for c in data["capabilities"]}
-        # coercion_detection uses AI but is not implemented.
-        assert caps["coercion_detection"]["status"] == "not_implemented"
+        after = {c["id"]: c["status"] for c in client.get("/api/capabilities").json()["capabilities"]}
+        assert after["coercion_detection"] == before["coercion_detection"]
+        assert after["backend_api"] == before["backend_api"]
     finally:
         os.environ.pop("OPENAI_API_KEY", None)

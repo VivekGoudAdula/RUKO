@@ -7,6 +7,7 @@ from datetime import timedelta
 
 from sqlalchemy.orm import Session
 
+from app.core.features import is_phase3_enabled
 from app.database.models.guardian_alert import GuardianAlert, GuardianAlertDelivery
 from app.database.models.user import User
 from app.database.session import get_session_factory
@@ -31,6 +32,8 @@ def _schedule_secondary_escalation(alert_id: str) -> None:
     """If primary guardian has not acknowledged within 30s, notify secondary authorized guardian."""
 
     def _run() -> None:
+        if not is_phase3_enabled():
+            return
         db = get_session_factory()()
         try:
             alert = db.query(GuardianAlert).filter(GuardianAlert.id == alert_id).one_or_none()
@@ -90,6 +93,8 @@ def create_guardian_alert(
     Create a deduplicated GuardianAlert and per-guardian delivery rows,
     dispatching immediately to the primary authorized guardian (and others if manual).
     """
+    if not is_phase3_enabled():
+        return None
     existing = (
         db.query(GuardianAlert)
         .filter(

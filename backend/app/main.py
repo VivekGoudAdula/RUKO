@@ -28,7 +28,6 @@ from pydantic import ValidationError
 from app import VERSION
 from app.api.router import api_router
 from app.communication.websocket_routes import ws_router
-from app.guardian.websocket_routes import guardian_ws_router
 from app.core.config import settings
 from app.core.exceptions import ErrorCode, RukoError
 from app.core.lifecycle import lifespan
@@ -216,6 +215,18 @@ _STATIC_ASSET_EXTENSIONS = {
     ".woff2",
     ".json",
     ".txt",
+    ".mp3",
+    ".wav",
+}
+
+_EXPLICIT_MIME_TYPES = {
+    ".js": "application/javascript",
+    ".mjs": "application/javascript",
+    ".css": "text/css",
+    ".svg": "image/svg+xml",
+    ".mp3": "audio/mpeg",
+    ".wav": "audio/wav",
+    ".json": "application/json",
 }
 
 
@@ -262,7 +273,8 @@ def _mount_static_frontend(app: FastAPI) -> None:
                 candidate.resolve().relative_to(_FRONTEND_DIST.resolve())
             except ValueError as exc:
                 raise HTTPException(status_code=404, detail="Not found.") from exc
-            mime, _ = mimetypes.guess_type(str(candidate))
+            suffix = candidate.suffix.lower()
+            mime = _EXPLICIT_MIME_TYPES.get(suffix) or mimetypes.guess_type(str(candidate))[0]
             return FileResponse(str(candidate), media_type=mime or "application/octet-stream")
 
         # Missing static assets should return 404, not index.html.

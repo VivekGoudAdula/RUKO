@@ -1,0 +1,64 @@
+{
+  "prepareButton": "Prepare incident report",
+  "homeTile": {
+    "title": "Incident reports",
+    "description": "Review redacted call evidence, generate a complaint draft, and export a PDF."
+  },
+  "list": {
+    "title": "Incident reports",
+    "backLabel": "Back to protection",
+    "savedTitle": "Your saved incident drafts",
+    "savedSubtitle": "Exporting a PDF does not submit an official complaint automatically.",
+    "empty": "No incident reports prepared yet."
+  },
+  "detail": {
+    "title": "Prepare incident report",
+    "backLabel": "Back to incidents",
+    "summaryTitle": "Incident details",
+    "savedNotice": "Details saved. Review the complaint draft before exporting.",
+    "saveButton": "Save details",
+    "nextReportButton": "Review complaint & export PDF",
+    "fields": {
+      "claimedIdentity": "Claimed caller identity",
+      "callerPhone": "Caller phone number (manual)",
+      "moneyRequested": "Was money requested?",
+      "moneyTransferred": "Was money transferred?",
+      "lossAmount": "Confirmed financial loss",
+      "txRef": "Transaction reference (optional)",
+      "description": "What happened (your words)"
+    }
+  },
+  "evidence": {
+    "title": "Redacted evidence review",
+    "subtitle": "Select which redacted observations to include. OTPs, PINs, and phones are masked.",
+    "empty": "No retained evidence excerpts for this incident."
+  },
+  "complaint": {
+    "title": "Editable complaint narrative",
+    "subtitle": "Review and edit carefully. Changing the draft requires re-confirming before export.",
+    "saveDraft": "Save draft",
+    "regenerate": "Regenerate from details",
+    "copyText": "Copy text",
+    "copied": "Copied"
+  },
+  "report": {
+    "title": "Review & export report",
+    "backLabel": "Back to details",
+    "exportTitle": "Final confirmation & PDF export",
+    "exportSubtitle": "Confirm you have reviewed the draft, then download the A4 PDF.",
+    "reviewedBadge": "Reviewed",
+    "draftBadge": "Draft — review required",
+    "confirmButton": "Confirm reviewed report",
+    "downloadPdf": "Download PDF report",
+    "deleteButton": "Delete incident",
+    "deleteNotice": "Deleting removes the saved server copy, but cannot recall previously downloaded PDFs."
+  },
+  "guidance": {
+    "title": "Official reporting channels (India)",
+    "subtitle": "Do not delay urgent financial fraud reporting.",
+    "call1930": "Call 1930 (Cyber Crime Helpline)",
+    "openPortal": "Open cybercrime.gov.in",
+    "noticeTitle": "Important notice",
+    "noticeBody": "Clicking these links or downloading a PDF does not file a police complaint automatically. Contact your bank directly and report via 1930 or cybercrime.gov.in."
+  }
+}

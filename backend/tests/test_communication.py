@@ -8,7 +8,7 @@ from starlette.websockets import WebSocketDisconnect
 
 def _register_and_login(
     client: TestClient, username: str, role: str, display_name: str
-) -> dict[str, str]:
+) -> tuple[dict[str, str], str]:
     reg = client.post(
         "/api/auth/register",
         json={
@@ -25,23 +25,25 @@ def _register_and_login(
         json={"username": username, "password": "mango river lotus bridge"},
     )
     assert login.status_code == 200
+    cookie_val = login.cookies.get("ruko_session") or client.cookies.get("ruko_session") or ""
     csrf = client.get("/api/auth/csrf").json()["csrf_token"]
-    return {"X-CSRF-Token": csrf}
+    return {"X-CSRF-Token": csrf, "Cookie": f"ruko_session={cookie_val}"}, cookie_val
 
 
 def test_websocket_rejects_unauthenticated_and_cross_origin(client: TestClient) -> None:
+    client.cookies.clear()
     try:
         with client.websocket_connect("/ws/communication"):
             raise AssertionError("Unauthenticated WebSocket must be rejected")
     except WebSocketDisconnect as exc:
         assert exc.code == 4401
 
-    headers = _register_and_login(client, "ws_elder", "elder", "WS Elder")
+    headers, _ = _register_and_login(client, "ws_elder", "elder", "WS Elder")
     assert "X-CSRF-Token" in headers
     try:
         with client.websocket_connect(
             "/ws/communication",
-            headers={"Origin": "https://evil.example"},
+            headers={"Origin": "https://evil.example", "Cookie": headers["Cookie"]},
         ):
             raise AssertionError("Cross-origin WebSocket must be rejected")
     except WebSocketDisconnect as exc:
@@ -60,16 +62,12 @@ def test_ice_config_requires_auth(client: TestClient) -> None:
 
 
 def test_call_screening_signaling_isolation_and_consent(client: TestClient) -> None:
-    elder_client = TestClient(client.app)
-    caller_client = TestClient(client.app)
-    stranger_client = TestClient(client.app)
-
-    elder_hdrs = _register_and_login(elder_client, "asha_m03", "elder", "Asha Devi")
-    caller_hdrs = _register_and_login(caller_client, "meera_m03", "guardian", "Meera")
-    _register_and_login(stranger_client, "stranger_m03", "guardian", "Stranger")
+    elder_hdrs, elder_cookie = _register_and_login(client, "asha_m03", "elder", "Asha Devi")
+    caller_hdrs, caller_cookie = _register_and_login(client, "meera_m03", "guardian", "Meera")
+    stranger_hdrs, stranger_cookie = _register_and_login(client, "stranger_m03", "guardian", "Stranger")
 
     # Add Meera's demo phone to Asha's trusted contacts.
-    contact = elder_client.post(
+    contact = client.post(
         "/api/trusted-contacts",
         json={
             "display_name": "Meera",
@@ -81,12 +79,12 @@ def test_call_screening_signaling_isolation_and_consent(client: TestClient) -> N
     assert contact.status_code == 201
 
     with (
-        elder_client.websocket_connect("/ws/communication") as elder_ws,
-        caller_client.websocket_connect("/ws/communication") as caller_ws,
-        stranger_client.websocket_connect("/ws/communication") as stranger_ws,
+        client.websocket_connect("/ws/communication", headers={"Cookie": f"ruko_session={elder_cookie}"}) as elder_ws,
+        client.websocket_connect("/ws/communication", headers={"Cookie": f"ruko_session={caller_cookie}"}) as caller_ws,
+        client.websocket_connect("/ws/communication", headers={"Cookie": f"ruko_session={stranger_cookie}"}) as stranger_ws,
     ):
         # 1. Caller initiates call -> Elder receives call.incoming with familiar_contact screening.
-        call_res = caller_client.post(
+        call_res = client.post(
             "/api/calls",
             json={
                 "recipient_username": "asha_m03",
@@ -105,7 +103,7 @@ def test_call_screening_signaling_isolation_and_consent(client: TestClient) -> N
         assert incoming["call_id"] == call_id
 
         # 2. Stranger cannot view or signal into the call.
-        stranger_get = stranger_client.get(f"/api/calls/{call_id}")
+        stranger_get = client.get(f"/api/calls/{call_id}", headers=stranger_hdrs)
         assert stranger_get.status_code == 403, stranger_get.text
         stranger_ws.send_json(
             {
@@ -130,7 +128,7 @@ def test_call_screening_signaling_isolation_and_consent(client: TestClient) -> N
         assert consent_err["payload"]["code"] == "CONSENT_REQUIRED"
 
         # 4. Grant monitoring consent and accept with RUKO -> creates ProtectionSession.
-        consent_ok = elder_client.patch(
+        consent_ok = client.patch(
             "/api/consents/protection_monitoring",
             json={"granted": True, "policy_version": "prototype-v1"},
             headers=elder_hdrs,

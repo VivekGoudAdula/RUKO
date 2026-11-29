@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import threading
 
+from app.core.features import is_phase3_enabled
 from app.database.models.protection_session import ProtectionSession
 from app.database.session import get_session_factory
 from app.guardian.alert_service import create_guardian_alert
@@ -27,6 +28,8 @@ class RukoGuardianEngine:
         self._unsub_interrupt = None
 
     def start(self) -> None:
+        if not is_phase3_enabled():
+            return
         with self._lock:
             if self._unsub_sense is None:
                 self._unsub_sense = sense_events.subscribe(self._on_risk_event)
@@ -43,6 +46,8 @@ class RukoGuardianEngine:
                 self._unsub_interrupt = None
 
     def _on_risk_event(self, event: RiskEvent) -> None:
+        if not is_phase3_enabled():
+            return
         assessment = event.assessment
         if assessment.risk_level != RiskLevel.HIGH or not assessment.signals:
             return
@@ -88,6 +93,8 @@ class RukoGuardianEngine:
             db.close()
 
     def _on_interrupt_event(self, event: InterruptEvent) -> None:
+        if not is_phase3_enabled():
+            return
         ps_id = event.protection_session_id
         if event.event_type not in (
             "intervention.requested",

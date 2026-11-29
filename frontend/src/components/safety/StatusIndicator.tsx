@@ -28,6 +28,11 @@ const STATUS_META: Record<
     variant: 'success',
     icon: <CheckCircle2 className="w-3.5 h-3.5" />,
   },
+  disabled: {
+    defaultLabel: 'Round 3 (Disabled)',
+    variant: 'neutral',
+    icon: <Clock className="w-3.5 h-3.5" />,
+  },
   unavailable: {
     defaultLabel: 'Unavailable',
     variant: 'danger',

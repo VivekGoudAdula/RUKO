@@ -1,7 +1,11 @@
 import { lazy, Suspense, type ReactElement } from 'react';
 import { createBrowserRouter, RouterProvider, type RouteObject } from 'react-router-dom';
 import { ENABLE_UI_PREVIEW } from '@/config/appConfig';
+import { AuthenticatedShell } from '@/components/layout/AuthenticatedShell';
+import { useAuth } from '@/features/auth/context/AuthContext';
 import { ProtectedRoute } from '@/features/auth/components/ProtectedRoute';
+import { Phase3NoticePage } from '@/features/phase/Phase3NoticePage';
+import { useProductFeatures } from '@/features/phase/ProductPhaseContext';
 
 const LandingPage = lazy(() =>
   import('@/features/landing/pages/LandingPage').then((m) => ({
@@ -98,6 +102,26 @@ const SpeakerphoneListenPage = lazy(() =>
     default: m.SpeakerphoneListenPage,
   })),
 );
+const IncidentsListPage = lazy(() =>
+  import('@/features/rescue/pages/IncidentsListPage').then((m) => ({
+    default: m.IncidentsListPage,
+  })),
+);
+const IncidentDetailPage = lazy(() =>
+  import('@/features/rescue/pages/IncidentDetailPage').then((m) => ({
+    default: m.IncidentDetailPage,
+  })),
+);
+const IncidentReportPage = lazy(() =>
+  import('@/features/rescue/pages/IncidentReportPage').then((m) => ({
+    default: m.IncidentReportPage,
+  })),
+);
+const EvaluationLabPage = lazy(() =>
+  import('@/features/evaluation/pages/EvaluationLabPage').then((m) => ({
+    default: m.EvaluationLabPage,
+  })),
+);
 
 function PageLoader(): ReactElement {
   return (
@@ -114,107 +138,139 @@ function withLoader(element: ReactElement): ReactElement {
   return <Suspense fallback={<PageLoader />}>{element}</Suspense>;
 }
 
+function RoleAwareRoute({ element }: { element: ReactElement }): ReactElement {
+  const { user, loading } = useAuth();
+  if (loading) {
+    return <PageLoader />;
+  }
+  if (user) {
+    return <AuthenticatedShell>{withLoader(element)}</AuthenticatedShell>;
+  }
+  return withLoader(element);
+}
+
+function Phase3Route({
+  feature,
+  children,
+}: {
+  feature: 'guardianPairing' | 'guardianDashboard';
+  children: ReactElement;
+}): ReactElement {
+  const { features } = useProductFeatures();
+  if (!features[feature]) {
+    return <Phase3NoticePage />;
+  }
+  return children;
+}
+
 const routes: RouteObject[] = [
   { path: '/', element: withLoader(<LandingPage />) },
   { path: '/login', element: withLoader(<LoginPage />) },
   { path: '/register', element: withLoader(<RegisterPage />) },
-  { path: '/system', element: withLoader(<SystemPage />) },
-  { path: '/settings/accessibility', element: withLoader(<AccessibilitySettingsPage />) },
+  { path: '/system', element: <RoleAwareRoute element={<SystemPage />} /> },
+  { path: '/evaluation', element: <RoleAwareRoute element={<EvaluationLabPage />} /> },
+  { path: '/settings/accessibility', element: <RoleAwareRoute element={<AccessibilitySettingsPage />} /> },
   {
-    path: '/settings/profile',
-    element: withLoader(
+    element: (
       <ProtectedRoute>
-        <ProfileSettingsPage />
-      </ProtectedRoute>,
+        <AuthenticatedShell />
+      </ProtectedRoute>
     ),
-  },
-  {
-    path: '/settings/privacy',
-    element: withLoader(
-      <ProtectedRoute>
-        <PrivacySettingsPage />
-      </ProtectedRoute>,
-    ),
-  },
-  {
-    path: '/protect',
-    element: withLoader(
-      <ProtectedRoute requiredRole="elder">
-        <ElderProtectHomePage />
-      </ProtectedRoute>,
-    ),
-  },
-  {
-    path: '/protect/listen',
-    element: withLoader(
-      <ProtectedRoute requiredRole="elder">
-        <SpeakerphoneListenPage />
-      </ProtectedRoute>,
-    ),
-  },
-  {
-    path: '/protect/family',
-    element: withLoader(
-      <ProtectedRoute requiredRole="elder">
-        <ElderFamilyPage />
-      </ProtectedRoute>,
-    ),
-  },
-  {
-    path: '/protect/contacts',
-    element: withLoader(
-      <ProtectedRoute requiredRole="elder">
-        <TrustedContactsPage />
-      </ProtectedRoute>,
-    ),
-  },
-  {
-    path: '/protect/sessions/:sessionId',
-    element: withLoader(
-      <ProtectedRoute>
-        <ProtectionSessionPage />
-      </ProtectedRoute>,
-    ),
-  },
-  {
-    path: '/guardian',
-    element: withLoader(
-      <ProtectedRoute requiredRole="guardian">
-        <GuardianDashboardPage />
-      </ProtectedRoute>,
-    ),
-  },
-  {
-    path: '/guardian/connect',
-    element: withLoader(
-      <ProtectedRoute requiredRole="guardian">
-        <GuardianConnectPage />
-      </ProtectedRoute>,
-    ),
-  },
-  {
-    path: '/guardian/alerts/:alertId',
-    element: withLoader(
-      <ProtectedRoute requiredRole="guardian">
-        <GuardianAlertDetailPage />
-      </ProtectedRoute>,
-    ),
-  },
-  {
-    path: '/caller',
-    element: withLoader(
-      <ProtectedRoute>
-        <CallerConsolePage />
-      </ProtectedRoute>,
-    ),
-  },
-  {
-    path: '/call/:callId',
-    element: withLoader(
-      <ProtectedRoute>
-        <LiveCallPage />
-      </ProtectedRoute>,
-    ),
+    children: [
+      { path: '/settings/profile', element: withLoader(<ProfileSettingsPage />) },
+      { path: '/settings/privacy', element: withLoader(<PrivacySettingsPage />) },
+      { path: '/protect/sessions/:sessionId', element: withLoader(<ProtectionSessionPage />) },
+      { path: '/caller', element: withLoader(<CallerConsolePage />) },
+      { path: '/call/:callId', element: withLoader(<LiveCallPage />) },
+      {
+        path: '/protect',
+        element: withLoader(
+          <ProtectedRoute requiredRole="elder">
+            <ElderProtectHomePage />
+          </ProtectedRoute>,
+        ),
+      },
+      {
+        path: '/protect/listen',
+        element: withLoader(
+          <ProtectedRoute requiredRole="elder">
+            <SpeakerphoneListenPage />
+          </ProtectedRoute>,
+        ),
+      },
+      {
+        path: '/protect/incidents',
+        element: withLoader(
+          <ProtectedRoute requiredRole="elder">
+            <IncidentsListPage />
+          </ProtectedRoute>,
+        ),
+      },
+      {
+        path: '/protect/incidents/:incidentId',
+        element: withLoader(
+          <ProtectedRoute requiredRole="elder">
+            <IncidentDetailPage />
+          </ProtectedRoute>,
+        ),
+      },
+      {
+        path: '/protect/incidents/:incidentId/report',
+        element: withLoader(
+          <ProtectedRoute requiredRole="elder">
+            <IncidentReportPage />
+          </ProtectedRoute>,
+        ),
+      },
+      {
+        path: '/protect/family',
+        element: withLoader(
+          <ProtectedRoute requiredRole="elder">
+            <Phase3Route feature="guardianPairing">
+              <ElderFamilyPage />
+            </Phase3Route>
+          </ProtectedRoute>,
+        ),
+      },
+      {
+        path: '/protect/contacts',
+        element: withLoader(
+          <ProtectedRoute requiredRole="elder">
+            <TrustedContactsPage />
+          </ProtectedRoute>,
+        ),
+      },
+      {
+        path: '/guardian',
+        element: withLoader(
+          <ProtectedRoute requiredRole="guardian">
+            <Phase3Route feature="guardianDashboard">
+              <GuardianDashboardPage />
+            </Phase3Route>
+          </ProtectedRoute>,
+        ),
+      },
+      {
+        path: '/guardian/connect',
+        element: withLoader(
+          <ProtectedRoute requiredRole="guardian">
+            <Phase3Route feature="guardianPairing">
+              <GuardianConnectPage />
+            </Phase3Route>
+          </ProtectedRoute>,
+        ),
+      },
+      {
+        path: '/guardian/alerts/:alertId',
+        element: withLoader(
+          <ProtectedRoute requiredRole="guardian">
+            <Phase3Route feature="guardianDashboard">
+              <GuardianAlertDetailPage />
+            </Phase3Route>
+          </ProtectedRoute>,
+        ),
+      },
+    ],
   },
 ];
 

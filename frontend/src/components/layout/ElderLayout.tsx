@@ -5,6 +5,7 @@ import { RukoLogo } from '@/components/brand/RukoLogo';
 import { LanguageSelector } from '@/components/navigation/LanguageSelector';
 import { SkipLink } from '@/components/navigation/SkipLink';
 import { cn } from '@/lib/cn';
+import { useIsInsideAuthenticatedShell } from './ShellContext';
 
 export interface ElderLayoutProps {
   title: string;
@@ -27,6 +28,22 @@ export function ElderLayout({
   previewMode = false,
   headerActions,
 }: ElderLayoutProps): ReactElement {
+  const insideAuthShell = useIsInsideAuthenticatedShell();
+
+  if (insideAuthShell && !previewMode) {
+    return (
+      <div className="mx-auto w-full max-w-4xl px-4 sm:px-8 py-6 sm:py-8 space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h1 className="font-display text-3xl font-bold text-text-primary leading-tight">
+            {title}
+          </h1>
+          {headerActions && <div className="flex items-center gap-2 flex-wrap">{headerActions}</div>}
+        </div>
+        {children}
+      </div>
+    );
+  }
+
   return (
     <div
       className={cn(

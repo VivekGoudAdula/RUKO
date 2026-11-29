@@ -2,7 +2,6 @@ import type { ReactElement } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, PhoneIncoming, Shield, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent } from '@/components/ui/Card';
 import { PageContainer } from '@/components/layout/PageContainer';
@@ -19,8 +18,6 @@ export function HeroSection(): ReactElement {
       <PageContainer>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-7 space-y-6">
-            <Badge variant="warning">{t('hero.badge')}</Badge>
-
             <h1 className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-text-primary leading-[1.12]">
               {t('hero.title')}
             </h1>
