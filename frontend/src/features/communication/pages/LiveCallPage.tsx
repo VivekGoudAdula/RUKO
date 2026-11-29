@@ -239,14 +239,16 @@ export function LiveCallPage(): ReactElement {
     activeIntervention: intervention.activeIntervention,
   });
 
+  // Recipients see the caller as "Unknown Caller" to preserve anonymity —
+  // RUKO's detection works on what is said, not who is calling.
   const peerName = call
     ? isRecipient
-      ? call.caller_display_name
+      ? 'Unknown Caller'
       : call.recipient_display_name
     : '';
   const peerUsername = call
     ? isRecipient
-      ? call.caller_username
+      ? 'unknown'
       : call.recipient_username
     : '';
 

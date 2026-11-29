@@ -58,10 +58,10 @@ export function IncomingCallOverlay(): ReactElement | null {
               id="incoming-call-heading"
               className="font-display text-2xl font-bold text-text-primary"
             >
-              {incomingCall.caller_display_name}
+              Unknown Caller
             </h2>
             <p className="text-sm text-text-secondary">
-              {t('incoming.accountLabel')}: @{incomingCall.caller_username}
+              {t('incoming.screeningNoticeTitle')}
             </p>
           </div>
           {screeningBadge}
