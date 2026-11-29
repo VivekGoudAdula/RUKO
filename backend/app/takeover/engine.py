@@ -93,7 +93,9 @@ class RukoTakeoverEngine:
         for existing_seg in transcript_store.get_window(ps.id):
             data.consumed_segment_ids.add(existing_seg.segment_id)
 
-        timer = threading.Timer(MAX_TAKEOVER_DURATION_SECONDS, self._on_timeout, args=(call.id, takeover_id))
+        timer = threading.Timer(
+            MAX_TAKEOVER_DURATION_SECONDS, self._on_timeout, args=(call.id, takeover_id)
+        )
         timer.daemon = True
         data.timer = timer
         takeover_registry.set_session(data)
@@ -107,7 +109,9 @@ class RukoTakeoverEngine:
         )
         return self.get_snapshot(call_id=call.id, protection_session_id=ps.id, eligible=True), None
 
-    def cancel_takeover(self, *, call_id: str, reason: str = "user_cancelled") -> TakeoverSessionSnapshot | None:
+    def cancel_takeover(
+        self, *, call_id: str, reason: str = "user_cancelled"
+    ) -> TakeoverSessionSnapshot | None:
         data = takeover_registry.get_by_call(call_id)
         if data is None:
             return None
@@ -115,9 +119,13 @@ class RukoTakeoverEngine:
         takeover_registry.transition(call_id, TakeoverState.CANCELLED)
         data.state = TakeoverState.CANCELLED
         self._publish("takeover.cancelled", data, extra={"reason": reason}, authorized=False)
-        return self.get_snapshot(call_id=call_id, protection_session_id=data.protection_session_id, eligible=True)
+        return self.get_snapshot(
+            call_id=call_id, protection_session_id=data.protection_session_id, eligible=True
+        )
 
-    def clear_for_protection_session(self, protection_session_id: str, reason: str = "session_ended") -> None:
+    def clear_for_protection_session(
+        self, protection_session_id: str, reason: str = "session_ended"
+    ) -> None:
         data = takeover_registry.get_by_protection_session(protection_session_id)
         if data is not None and data.state not in (
             TakeoverState.COMPLETED,
@@ -145,15 +153,21 @@ class RukoTakeoverEngine:
             return
 
         if ev.type == "takeover.track_replaced":
-            if takeover_registry.transition(data.call_id, TakeoverState.ACTIVE, expected_generation=gen):
+            if takeover_registry.transition(
+                data.call_id, TakeoverState.ACTIVE, expected_generation=gen
+            ):
                 self._publish("takeover.started", data)
                 self._request_response(data, DialogueIntent.ASSISTANT_DISCLOSURE)
         elif ev.type == "takeover.track_replace_failed":
             takeover_registry.cancel_timer(data.call_id)
             data.state = TakeoverState.FAILED
-            self._publish("takeover.failed", data, extra={"reason": ev.reason or "track_replace_failed"})
+            self._publish(
+                "takeover.failed", data, extra={"reason": ev.reason or "track_replace_failed"}
+            )
         elif ev.type == "takeover.response_playing":
-            takeover_registry.transition(data.call_id, TakeoverState.SPEAKING, expected_generation=gen)
+            takeover_registry.transition(
+                data.call_id, TakeoverState.SPEAKING, expected_generation=gen
+            )
             self._publish(
                 "takeover.response_playing",
                 data,
@@ -177,7 +191,9 @@ class RukoTakeoverEngine:
             elif data.contextual_responses_used >= MAX_CONTEXTUAL_RESPONSES:
                 self._begin_disengage(data)
             else:
-                takeover_registry.transition(data.call_id, TakeoverState.ACTIVE, expected_generation=gen)
+                takeover_registry.transition(
+                    data.call_id, TakeoverState.ACTIVE, expected_generation=gen
+                )
         elif ev.type == "takeover.restored":
             takeover_registry.cancel_timer(data.call_id)
             data.state = TakeoverState.COMPLETED
@@ -201,7 +217,10 @@ class RukoTakeoverEngine:
             return
         data.consumed_segment_ids.add(segment.segment_id)
 
-        if session_lifecycle.current_generation(data.protection_session_id) != data.session_generation:
+        if (
+            session_lifecycle.current_generation(data.protection_session_id)
+            != data.session_generation
+        ):
             return
         if time.monotonic() >= data.expires_at_mono:
             self._begin_disengage(data)

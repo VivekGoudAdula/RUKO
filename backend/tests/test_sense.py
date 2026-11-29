@@ -18,7 +18,9 @@ from app.voice.transcript_store import transcript_store
 from fastapi.testclient import TestClient
 
 
-def _register_and_login(client: TestClient, username: str, role: str, display_name: str) -> dict[str, str]:
+def _register_and_login(
+    client: TestClient, username: str, role: str, display_name: str
+) -> dict[str, str]:
     reg = client.post(
         "/api/auth/register",
         json={
@@ -86,7 +88,9 @@ def test_classifier_loaded_and_holdout_examples_with_fp_safeguards() -> None:
     assert results["ho_018"].risk_level == RiskLevel.UNCERTAIN
 
 
-def test_temporal_progression_transcript_dispatch_and_privacy_suppression(client: TestClient) -> None:
+def test_temporal_progression_transcript_dispatch_and_privacy_suppression(
+    client: TestClient,
+) -> None:
     elder = TestClient(client.app)
     hdrs = _register_and_login(elder, "sense_elder_1", "elder", "Sense Elder")
     elder.patch(

@@ -61,7 +61,9 @@ def can_guardian_access_alert(
     guardian_id: str,
     alert_id: str,
     required_permission: GuardianPermission = GuardianPermission.receive_risk_alerts,
-) -> tuple[bool, GuardianAlert | None, GuardianAlertDelivery | None, GuardianLink | None, str | None]:
+) -> tuple[
+    bool, GuardianAlert | None, GuardianAlertDelivery | None, GuardianLink | None, str | None
+]:
     """
     Revalidate that the alert exists, a delivery record is assigned to this guardian,
     the elder-guardian link is still active, and the required permission holds.
@@ -100,13 +102,14 @@ def can_guardian_access_alert(
 
 def can_guardian_view_timeline(db: Session, *, elder_id: str, link: GuardianLink) -> bool:
     """Detailed timeline requires both view_incident_summary permission and consent."""
-    return (
-        GuardianPermission.view_incident_summary.value in (link.permissions or [])
-        and is_consent_granted(db, elder_id, ConsentScope.guardian_incident_summary)
-    )
+    return GuardianPermission.view_incident_summary.value in (
+        link.permissions or []
+    ) and is_consent_granted(db, elder_id, ConsentScope.guardian_incident_summary)
 
 
-def validate_session_owner(db: Session, *, elder_id: str, session_id: str) -> ProtectionSession | None:
+def validate_session_owner(
+    db: Session, *, elder_id: str, session_id: str
+) -> ProtectionSession | None:
     return (
         db.query(ProtectionSession)
         .filter(ProtectionSession.id == session_id, ProtectionSession.owner_id == elder_id)

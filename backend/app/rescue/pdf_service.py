@@ -105,7 +105,10 @@ def generate_incident_pdf_bytes(
         ["Incident Date/Time", incident.started_at.strftime("%Y-%m-%d %H:%M:%S UTC")],
         ["Suspected Category", incident.incident_category.replace("_", " ")],
         ["Peak Heuristic Risk", f"{incident.peak_risk_score}/100 ({incident.peak_risk_level})"],
-        ["Caller Identity Verified", "No (unverified)" if not incident.caller_identity_verified else "Yes"],
+        [
+            "Caller Identity Verified",
+            "No (unverified)" if not incident.caller_identity_verified else "Yes",
+        ],
         ["Review Status", f"{report.review_status} (v{report.report_version})"],
     ]
     tbl = Table(info_rows, colWidths=[48 * mm, 124 * mm])
@@ -156,7 +159,11 @@ def generate_incident_pdf_bytes(
 
     story.append(Paragraph("C. Observed Warning Indicators & Protective Actions", h2_style))
     sig_text = ", ".join(incident.signal_codes) if incident.signal_codes else "None recorded"
-    act_text = "; ".join(incident.protective_actions) if incident.protective_actions else "Monitoring active"
+    act_text = (
+        "; ".join(incident.protective_actions)
+        if incident.protective_actions
+        else "Monitoring active"
+    )
     story.append(Paragraph(f"<b>Detected Signals:</b> {_safe_para_text(sig_text)}", body_style))
     story.append(Paragraph(f"<b>Protective Actions:</b> {_safe_para_text(act_text)}", body_style))
 

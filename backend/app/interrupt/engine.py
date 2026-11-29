@@ -120,11 +120,15 @@ class RukoInterruptEngine:
                 )
         elif assessment.risk_level == RiskLevel.ELEVATED:
             if not prev_high:
-                intervention_registry.transition(ps_id, InterventionState.CAUTION, expected_generation=current_gen)
+                intervention_registry.transition(
+                    ps_id, InterventionState.CAUTION, expected_generation=current_gen
+                )
         elif assessment.risk_level == RiskLevel.LOW:
             session.consecutive_low_count += 1
             if not prev_high and session.consecutive_low_count >= 3:
-                intervention_registry.transition(ps_id, InterventionState.MONITORING, expected_generation=current_gen)
+                intervention_registry.transition(
+                    ps_id, InterventionState.MONITORING, expected_generation=current_gen
+                )
         elif assessment.risk_level == RiskLevel.UNAVAILABLE:
             intervention_registry.transition(
                 ps_id, InterventionState.MONITORING_UNAVAILABLE, expected_generation=current_gen
@@ -254,7 +258,9 @@ class RukoInterruptEngine:
         }
         if client_event.type == "intervention.playing":
             session.playback_status = "playing"
-            intervention_registry.transition(ps_id, InterventionState.INTERVENTION_PLAYING, expected_generation=current_gen)
+            intervention_registry.transition(
+                ps_id, InterventionState.INTERVENTION_PLAYING, expected_generation=current_gen
+            )
         elif client_event.type == "intervention.completed":
             session.playback_status = "completed"
         elif client_event.type == "intervention.failed":

@@ -257,9 +257,7 @@ def get_session_family_status(
         "elder_responded_unsure",
     ):
         mapped = (
-            "safety_check_requested"
-            if latest_check.state == "requested"
-            else latest_check.state
+            "safety_check_requested" if latest_check.state == "requested" else latest_check.state
         )
         return FamilyStatusResponse(
             protection_session_id=protection_session_id,

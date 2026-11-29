@@ -105,7 +105,9 @@ def test_rescue_incident_redaction_review_pdf_export_auth_and_purge(client: Test
             explanation_codes=["risk_high"],
             dedup_key="high:credential_request|money_demand:bank_otp_impersonation",
         )
-        sense_events.publish(RiskEvent(event_type="risk.escalated", assessment=assessment, authorized=True))
+        sense_events.publish(
+            RiskEvent(event_type="risk.escalated", assessment=assessment, authorized=True)
+        )
 
         # Create incident from session events.
         inc_res = elder.post(

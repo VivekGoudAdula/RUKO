@@ -30,9 +30,13 @@ class SignalHistoryEntry:
 @dataclass
 class SessionRiskState:
     protection_session_id: str
-    seen_segment_ids: deque[str] = field(default_factory=lambda: deque(maxlen=MAX_SEGMENTS_PER_SESSION))
+    seen_segment_ids: deque[str] = field(
+        default_factory=lambda: deque(maxlen=MAX_SEGMENTS_PER_SESSION)
+    )
     signal_history: dict[str, SignalHistoryEntry] = field(default_factory=dict)
-    evidence_ring: deque[SignalEvidence] = field(default_factory=lambda: deque(maxlen=MAX_EVIDENCE_ITEMS))
+    evidence_ring: deque[SignalEvidence] = field(
+        default_factory=lambda: deque(maxlen=MAX_EVIDENCE_ITEMS)
+    )
     previous_risk_level: RiskLevel = RiskLevel.LOW
     current_assessment: RiskAssessment | None = None
     last_emitted_dedup_key: str = ""
@@ -121,7 +125,9 @@ class TemporalMemoryStore:
                         last_seen_mono=now,
                         peak_strength=item.strength,
                         occurrence_count=1,
-                        active_from_caller_or_mixed=(is_non_elder and not item.negated_or_educational),
+                        active_from_caller_or_mixed=(
+                            is_non_elder and not item.negated_or_educational
+                        ),
                         negated_only=item.negated_or_educational,
                     )
                 else:
@@ -163,7 +169,9 @@ class TemporalMemoryStore:
                 state.previous_risk_level = state.current_assessment.risk_level
             state.current_assessment = assessment
 
-    def should_emit_event(self, protection_session_id: str, assessment: RiskAssessment) -> tuple[bool, bool]:
+    def should_emit_event(
+        self, protection_session_id: str, assessment: RiskAssessment
+    ) -> tuple[bool, bool]:
         """
         Deduplicate redundant risk updates.
         Returns (should_emit, is_escalation).

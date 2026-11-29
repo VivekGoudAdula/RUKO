@@ -24,7 +24,9 @@ class TakeoverEventBus:
     def __init__(self) -> None:
         self._lock = threading.Lock()
         self._subscribers: list[TakeoverSubscriber] = []
-        self._ws_listeners: dict[str, tuple[asyncio.AbstractEventLoop, Callable[[str, dict[str, Any]], None]]] = {}
+        self._ws_listeners: dict[
+            str, tuple[asyncio.AbstractEventLoop, Callable[[str, dict[str, Any]], None]]
+        ] = {}
 
     def subscribe(self, listener: TakeoverSubscriber) -> Callable[[], None]:
         with self._lock:

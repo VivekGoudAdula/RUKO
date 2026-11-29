@@ -177,7 +177,9 @@ def post_request_family_support(
     elder = require_elder(auth)
     ps = validate_session_owner(db, elder_id=elder.id, session_id=session_id)
     if ps is None:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Protection session not found.")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Protection session not found."
+        )
 
     links = get_authorized_alert_guardians(db, elder_id=elder.id, require_consent=False)
     if not links:
@@ -236,7 +238,9 @@ def get_family_status(
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Elder role required.")
     ps = validate_session_owner(db, elder_id=user.id, session_id=session_id)
     if ps is None:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Protection session not found.")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Protection session not found."
+        )
     response.headers["Cache-Control"] = "no-store"
     return get_session_family_status(db, elder_id=user.id, protection_session_id=session_id)
 

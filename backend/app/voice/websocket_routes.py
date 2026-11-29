@@ -122,7 +122,10 @@ async def audio_stream_websocket(websocket: WebSocket, protection_session_id: st
         )
 
     def _on_risk_event(event: RiskEvent) -> None:
-        if stopped or session_lifecycle.current_generation(protection_session_id) != stream_generation:
+        if (
+            stopped
+            or session_lifecycle.current_generation(protection_session_id) != stream_generation
+        ):
             return
         if not event.authorized:
             return
@@ -215,7 +218,9 @@ async def audio_stream_websocket(websocket: WebSocket, protection_session_id: st
 
             if text_data is not None:
                 if len(text_data.encode("utf-8")) > 8192:
-                    await _send_voice_error(websocket, "VALIDATION_ERROR", "Control message too large.")
+                    await _send_voice_error(
+                        websocket, "VALIDATION_ERROR", "Control message too large."
+                    )
                     continue
                 try:
                     raw = json.loads(text_data)
@@ -270,7 +275,9 @@ async def audio_stream_websocket(websocket: WebSocket, protection_session_id: st
                                 "protection_session_id": protection_session_id,
                                 "source": source.value,
                                 "model_status": readiness.status,
-                                "vad_mode": "silero" if vad.vad_available else "degraded_fixed_window",
+                                "vad_mode": "silero"
+                                if vad.vad_available
+                                else "degraded_fixed_window",
                             },
                         }
                     )
@@ -293,7 +300,9 @@ async def audio_stream_websocket(websocket: WebSocket, protection_session_id: st
                     try:
                         t_ev = TakeoverClientEvent.model_validate(raw)
                     except ValidationError:
-                        await _send_voice_error(websocket, "VALIDATION_ERROR", "Invalid takeover event.")
+                        await _send_voice_error(
+                            websocket, "VALIDATION_ERROR", "Invalid takeover event."
+                        )
                         continue
                     takeover_engine.handle_client_event(protection_session_id, t_ev)
                     continue
@@ -302,7 +311,9 @@ async def audio_stream_websocket(websocket: WebSocket, protection_session_id: st
                     try:
                         client_ev = InterventionClientEvent.model_validate(raw)
                     except ValidationError:
-                        await _send_voice_error(websocket, "VALIDATION_ERROR", "Invalid intervention event.")
+                        await _send_voice_error(
+                            websocket, "VALIDATION_ERROR", "Invalid intervention event."
+                        )
                         continue
                     interrupt_engine.handle_client_event(protection_session_id, client_ev)
                     continue
@@ -347,7 +358,9 @@ async def audio_stream_websocket(websocket: WebSocket, protection_session_id: st
                     stopped = True
                     sense_engine.clear_session_state(protection_session_id)
                     interrupt_engine.clear_session(protection_session_id)
-                    takeover_engine.clear_for_protection_session(protection_session_id, reason="user_stop")
+                    takeover_engine.clear_for_protection_session(
+                        protection_session_id, reason="user_stop"
+                    )
                     buffer.clear()
                     vad.reset()
                     for t in list(active_tasks):
@@ -369,7 +382,9 @@ async def audio_stream_websocket(websocket: WebSocket, protection_session_id: st
                 ok, reason = _check_auth()
                 if not ok:
                     stopped = True
-                    await _send_voice_error(websocket, "FORBIDDEN", reason or "Authorization revoked.")
+                    await _send_voice_error(
+                        websocket, "FORBIDDEN", reason or "Authorization revoked."
+                    )
                     await websocket.close(code=4403, reason="Authorization revoked")
                     break
 

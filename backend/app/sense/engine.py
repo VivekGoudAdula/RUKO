@@ -82,7 +82,10 @@ class RukoSenseEngine:
         t0 = time.monotonic()
         ps_id = segment.protection_session_id
 
-        if expected_generation is not None and session_lifecycle.current_generation(ps_id) != expected_generation:
+        if (
+            expected_generation is not None
+            and session_lifecycle.current_generation(ps_id) != expected_generation
+        ):
             return None
 
         db = get_session_factory()()
@@ -118,7 +121,10 @@ class RukoSenseEngine:
         sem_support = evaluate_semantic_similarity(context_text)
 
         # Re-check generation & authorization before mutating memory or publishing events.
-        if expected_generation is not None and session_lifecycle.current_generation(ps_id) != expected_generation:
+        if (
+            expected_generation is not None
+            and session_lifecycle.current_generation(ps_id) != expected_generation
+        ):
             return None
 
         decayed_signals, recent_evidence = temporal_memory.record_segment_signals(
@@ -145,17 +151,24 @@ class RukoSenseEngine:
         )
 
         # Final generation guard so stale inference cannot overwrite newer state or emit.
-        if expected_generation is not None and session_lifecycle.current_generation(ps_id) != expected_generation:
+        if (
+            expected_generation is not None
+            and session_lifecycle.current_generation(ps_id) != expected_generation
+        ):
             return None
 
         temporal_memory.update_assessment(ps_id, assessment)
         should_emit, escalated = temporal_memory.should_emit_event(ps_id, assessment)
         if should_emit:
             event_type = "risk.escalated" if escalated else "risk.updated"
-            sense_events.publish(RiskEvent(event_type=event_type, assessment=assessment, authorized=True))
+            sense_events.publish(
+                RiskEvent(event_type=event_type, assessment=assessment, authorized=True)
+            )
         return assessment
 
-    def analyze_stateless(self, *, text: str, language: str = "auto", speaker: str = "caller") -> RiskAssessment:
+    def analyze_stateless(
+        self, *, text: str, language: str = "auto", speaker: str = "caller"
+    ) -> RiskAssessment:
         """Stateless single-utterance evaluation helper (dev/eval only)."""
         t0 = time.monotonic()
         norm = normalize_text(text)
@@ -175,7 +188,9 @@ class RukoSenseEngine:
             if item.negated_or_educational:
                 continue
             spk_factor = 1.0 if speaker in ("caller", "mixed") else 0.35
-            str_factor = 1.0 if item.strength == "strong" else (0.75 if item.strength == "moderate" else 0.4)
+            str_factor = (
+                1.0 if item.strength == "strong" else (0.75 if item.strength == "moderate" else 0.4)
+            )
             decayed[item.signal.value] = round(spk_factor * str_factor, 3)
 
         clf_support = classifier_predictor.predict(text)

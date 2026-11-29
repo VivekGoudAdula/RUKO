@@ -134,7 +134,9 @@ class RukoGuardianEngine:
                     elder_id=ps.owner_id,
                     event_type=event.event_type,
                     summary_code=event.event_type.replace(".", "_"),
-                    detail_code=str(event.payload.get("message_id") or event.payload.get("reason") or ""),
+                    detail_code=str(
+                        event.payload.get("message_id") or event.payload.get("reason") or ""
+                    ),
                 )
                 db.commit()
         finally:

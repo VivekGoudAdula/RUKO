@@ -186,7 +186,9 @@ def test_takeover_authorization_lifecycle_response_limits_and_cancel(client: Tes
                 ),
             )
 
-        intents = [e.payload["intent"] for e in events if e.event_type == "takeover.response_requested"]
+        intents = [
+            e.payload["intent"] for e in events if e.event_type == "takeover.response_requested"
+        ]
         assert intents == [
             "assistant_disclosure",
             "credential_request_refusal",

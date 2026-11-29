@@ -64,7 +64,9 @@ def test_ice_config_requires_auth(client: TestClient) -> None:
 def test_call_screening_signaling_isolation_and_consent(client: TestClient) -> None:
     elder_hdrs, elder_cookie = _register_and_login(client, "asha_m03", "elder", "Asha Devi")
     caller_hdrs, caller_cookie = _register_and_login(client, "meera_m03", "guardian", "Meera")
-    stranger_hdrs, stranger_cookie = _register_and_login(client, "stranger_m03", "guardian", "Stranger")
+    stranger_hdrs, stranger_cookie = _register_and_login(
+        client, "stranger_m03", "guardian", "Stranger"
+    )
 
     # Add Meera's demo phone to Asha's trusted contacts.
     contact = client.post(
@@ -79,9 +81,15 @@ def test_call_screening_signaling_isolation_and_consent(client: TestClient) -> N
     assert contact.status_code == 201
 
     with (
-        client.websocket_connect("/ws/communication", headers={"Cookie": f"ruko_session={elder_cookie}"}) as elder_ws,
-        client.websocket_connect("/ws/communication", headers={"Cookie": f"ruko_session={caller_cookie}"}) as caller_ws,
-        client.websocket_connect("/ws/communication", headers={"Cookie": f"ruko_session={stranger_cookie}"}) as stranger_ws,
+        client.websocket_connect(
+            "/ws/communication", headers={"Cookie": f"ruko_session={elder_cookie}"}
+        ) as elder_ws,
+        client.websocket_connect(
+            "/ws/communication", headers={"Cookie": f"ruko_session={caller_cookie}"}
+        ) as caller_ws,
+        client.websocket_connect(
+            "/ws/communication", headers={"Cookie": f"ruko_session={stranger_cookie}"}
+        ) as stranger_ws,
     ):
         # 1. Caller initiates call -> Elder receives call.incoming with familiar_contact screening.
         call_res = client.post(

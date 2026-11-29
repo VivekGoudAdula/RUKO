@@ -116,9 +116,7 @@ async def handle_ws_event(
                 target=target,
                 request_id=envelope.request_id,
             )
-            out_type = (
-                "call.connected" if target == CallStatus.CONNECTED else "call.ended"
-            )
+            out_type = "call.connected" if target == CallStatus.CONNECTED else "call.ended"
             event = {
                 "type": out_type,
                 "call_id": call_id,
@@ -156,9 +154,7 @@ async def handle_ws_event(
                 validated = CallIceCandidatePayload.model_validate(envelope.payload).model_dump()
 
             peer_id = (
-                call.recipient_user_id
-                if user.id == call.caller_user_id
-                else call.caller_user_id
+                call.recipient_user_id if user.id == call.caller_user_id else call.caller_user_id
             )
             await connection_manager.send_to_user(
                 peer_id,

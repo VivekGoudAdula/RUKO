@@ -77,11 +77,7 @@ def schedule_ring_timeout(call_id: str) -> None:
 
 
 def _to_call_response(db: Session, call: CallRecord) -> CallResponse:
-    users = (
-        db.query(User)
-        .filter(User.id.in_([call.caller_user_id, call.recipient_user_id]))
-        .all()
-    )
+    users = db.query(User).filter(User.id.in_([call.caller_user_id, call.recipient_user_id])).all()
     by_id = {u.id: u for u in users}
     caller = by_id.get(call.caller_user_id)
     recipient = by_id.get(call.recipient_user_id)
@@ -118,9 +114,7 @@ def get_call_for_participant(db: Session, *, call_id: str, user_id: str) -> Call
     return call
 
 
-def get_call_response_for_participant(
-    db: Session, *, call_id: str, user_id: str
-) -> CallResponse:
+def get_call_response_for_participant(db: Session, *, call_id: str, user_id: str) -> CallResponse:
     call = get_call_for_participant(db, call_id=call_id, user_id=user_id)
     return _to_call_response(db, call)
 
@@ -128,9 +122,7 @@ def get_call_response_for_participant(
 def list_calls_for_user(db: Session, *, user_id: str, limit: int = 25) -> list[CallResponse]:
     rows = (
         db.query(CallRecord)
-        .filter(
-            (CallRecord.caller_user_id == user_id) | (CallRecord.recipient_user_id == user_id)
-        )
+        .filter((CallRecord.caller_user_id == user_id) | (CallRecord.recipient_user_id == user_id))
         .order_by(CallRecord.created_at.desc())
         .limit(limit)
         .all()

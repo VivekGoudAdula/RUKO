@@ -185,7 +185,9 @@ def post_review_report(
     if not ok:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=err or "Not authorized.")
     if not payload.confirmed:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Confirmation required.")
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST, detail="Confirmation required."
+        )
     response.headers["Cache-Control"] = "no-store"
     return mark_report_reviewed(db, incident=inc)
 

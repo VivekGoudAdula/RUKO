@@ -239,7 +239,10 @@ def get_capabilities_response() -> CapabilitiesResponse:
                     for p in Path(__file__).resolve().parents
                     if (p / "evaluation" / "results" / "transcript_metrics.json").is_file()
                 ),
-                Path(__file__).resolve().parents[2] / "evaluation" / "results" / "transcript_metrics.json",
+                Path(__file__).resolve().parents[2]
+                / "evaluation"
+                / "results"
+                / "transcript_metrics.json",
             )
             if metrics_file.is_file():
                 resolved.append(

@@ -31,9 +31,7 @@ def can_access_incident(
     if require_write or user_role != "guardian":
         return False, "Only the incident owner can perform this action."
 
-    link = get_active_guardian_link_for_pair(
-        db, elder_id=incident.elder_id, guardian_id=user_id
-    )
+    link = get_active_guardian_link_for_pair(db, elder_id=incident.elder_id, guardian_id=user_id)
     if link is None:
         return False, "Not authorized to access this incident."
     if GuardianPermission.view_incident_summary.value not in (link.permissions or []):
@@ -62,9 +60,7 @@ def can_create_incident_for_session(
         return True, ps, None
 
     if user_role == "guardian":
-        link = get_active_guardian_link_for_pair(
-            db, elder_id=ps.owner_id, guardian_id=user_id
-        )
+        link = get_active_guardian_link_for_pair(db, elder_id=ps.owner_id, guardian_id=user_id)
         if (
             link is not None
             and GuardianPermission.view_incident_summary.value in (link.permissions or [])

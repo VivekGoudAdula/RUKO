@@ -16,7 +16,11 @@ from fastapi import APIRouter
 router = APIRouter(prefix="/evaluation", tags=["evaluation"])
 
 _RESULTS_DIR = next(
-    (p / "evaluation" / "results" for p in Path(__file__).resolve().parents if (p / "evaluation" / "results").is_dir()),
+    (
+        p / "evaluation" / "results"
+        for p in Path(__file__).resolve().parents
+        if (p / "evaluation" / "results").is_dir()
+    ),
     Path(__file__).resolve().parents[3] / "evaluation" / "results",
 )
 

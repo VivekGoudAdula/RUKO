@@ -74,12 +74,16 @@ class SenseFeaturePipeline:
         norm_texts = [normalize_text(t).normalized for t in texts]
         x_char = self.char_vec.fit_transform(norm_texts)
         x_word = self.word_vec.fit_transform(norm_texts)
-        x_struct = csr_matrix(np.array([extract_structured_row(t) for t in texts], dtype=np.float32))
+        x_struct = csr_matrix(
+            np.array([extract_structured_row(t) for t in texts], dtype=np.float32)
+        )
         return hstack([x_char, x_word, x_struct]).tocsr()
 
     def transform(self, texts: list[str]):
         norm_texts = [normalize_text(t).normalized for t in texts]
         x_char = self.char_vec.transform(norm_texts)
         x_word = self.word_vec.transform(norm_texts)
-        x_struct = csr_matrix(np.array([extract_structured_row(t) for t in texts], dtype=np.float32))
+        x_struct = csr_matrix(
+            np.array([extract_structured_row(t) for t in texts], dtype=np.float32)
+        )
         return hstack([x_char, x_word, x_struct]).tocsr()

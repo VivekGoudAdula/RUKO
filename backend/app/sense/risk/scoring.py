@@ -54,12 +54,19 @@ def fuse_risk_assessment(
     if classifier_support.available:
         if classifier_support.predicted_label == "suspected_scam":
             raw_score += round(12.0 * classifier_support.scam_score, 1)
-        elif classifier_support.predicted_label == "genuine" and not combo_codes and len(decayed_signals) <= 1:
+        elif (
+            classifier_support.predicted_label == "genuine"
+            and not combo_codes
+            and len(decayed_signals) <= 1
+        ):
             raw_score -= round(10.0 * classifier_support.genuine_score, 1)
 
     # Optional ONNX semantic similarity provides small bounded support (+/- 8 points).
     if semantic_support.available:
-        if semantic_support.top_risk_similarity >= 0.72 and semantic_support.top_risk_similarity > semantic_support.top_benign_similarity:
+        if (
+            semantic_support.top_risk_similarity >= 0.72
+            and semantic_support.top_risk_similarity > semantic_support.top_benign_similarity
+        ):
             raw_score += 8.0
         elif semantic_support.top_benign_similarity >= 0.75 and not combo_codes:
             raw_score -= 6.0
@@ -91,14 +98,11 @@ def fuse_risk_assessment(
         risk_level = RiskLevel.HIGH
     elif bounded_score >= THRESHOLD_ELEVATED:
         risk_level = RiskLevel.ELEVATED
-    elif (
-        (quality == "insufficient" and not decayed_signals)
-        or (
-            classifier_support.available
-            and classifier_support.predicted_label == "ambiguous"
-            and not decayed_signals
-            and not context_codes
-        )
+    elif (quality == "insufficient" and not decayed_signals) or (
+        classifier_support.available
+        and classifier_support.predicted_label == "ambiguous"
+        and not decayed_signals
+        and not context_codes
     ):
         risk_level = RiskLevel.UNCERTAIN
     else:
@@ -122,7 +126,9 @@ def fuse_risk_assessment(
     )
 
     sorted_signals = [SignalCategory(s) for s in sorted(decayed_signals.keys())]
-    dedup_key = f"{risk_level.value}:{'|'.join(s.value for s in sorted_signals)}:{suspected_category}"
+    dedup_key = (
+        f"{risk_level.value}:{'|'.join(s.value for s in sorted_signals)}:{suspected_category}"
+    )
 
     return RiskAssessment(
         assessment_id=str(uuid.uuid4()),

@@ -107,9 +107,7 @@ def create_guardian_alert(
     if existing is not None:
         return None
 
-    links = get_authorized_alert_guardians(
-        db, elder_id=elder_id, require_consent=require_consent
-    )
+    links = get_authorized_alert_guardians(db, elder_id=elder_id, require_consent=require_consent)
     if not links:
         return None
 

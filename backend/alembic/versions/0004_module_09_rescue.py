@@ -15,8 +15,19 @@ def upgrade() -> None:
     op.create_table(
         "incidents",
         sa.Column("id", sa.String(length=36), primary_key=True),
-        sa.Column("elder_id", sa.String(length=36), sa.ForeignKey("users.id", ondelete="CASCADE"), nullable=False),
-        sa.Column("protection_session_id", sa.String(length=36), sa.ForeignKey("protection_sessions.id", ondelete="CASCADE"), nullable=False, unique=True),
+        sa.Column(
+            "elder_id",
+            sa.String(length=36),
+            sa.ForeignKey("users.id", ondelete="CASCADE"),
+            nullable=False,
+        ),
+        sa.Column(
+            "protection_session_id",
+            sa.String(length=36),
+            sa.ForeignKey("protection_sessions.id", ondelete="CASCADE"),
+            nullable=False,
+            unique=True,
+        ),
         sa.Column("call_id", sa.String(length=36), nullable=True),
         sa.Column("incident_category", sa.String(length=64), nullable=False),
         sa.Column("peak_risk_score", sa.Integer(), nullable=False),
@@ -36,7 +47,12 @@ def upgrade() -> None:
     op.create_table(
         "incident_evidence",
         sa.Column("id", sa.String(length=36), primary_key=True),
-        sa.Column("incident_id", sa.String(length=36), sa.ForeignKey("incidents.id", ondelete="CASCADE"), nullable=False),
+        sa.Column(
+            "incident_id",
+            sa.String(length=36),
+            sa.ForeignKey("incidents.id", ondelete="CASCADE"),
+            nullable=False,
+        ),
         sa.Column("source_event_id", sa.String(length=64), nullable=False),
         sa.Column("evidence_type", sa.String(length=32), nullable=False),
         sa.Column("redacted_content", sa.Text(), nullable=False),
@@ -51,7 +67,13 @@ def upgrade() -> None:
     op.create_table(
         "incident_reports",
         sa.Column("id", sa.String(length=36), primary_key=True),
-        sa.Column("incident_id", sa.String(length=36), sa.ForeignKey("incidents.id", ondelete="CASCADE"), nullable=False, unique=True),
+        sa.Column(
+            "incident_id",
+            sa.String(length=36),
+            sa.ForeignKey("incidents.id", ondelete="CASCADE"),
+            nullable=False,
+            unique=True,
+        ),
         sa.Column("complainant_name", sa.String(length=120), nullable=False),
         sa.Column("contact_details", sa.String(length=160), nullable=False),
         sa.Column("location_city_state", sa.String(length=120), nullable=False),

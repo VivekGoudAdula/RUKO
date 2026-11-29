@@ -36,7 +36,9 @@ class SessionLifecycleRegistry:
 session_lifecycle = SessionLifecycleRegistry()
 
 
-def can_read_session_risk(db: Session, *, user_id: str, protection_session_id: str) -> tuple[bool, str | None]:
+def can_read_session_risk(
+    db: Session, *, user_id: str, protection_session_id: str
+) -> tuple[bool, str | None]:
     """
     Verify user is the protection session owner and holds monitoring consent.
     Permission-filtered guardian risk summaries belong to Module 07.

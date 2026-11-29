@@ -41,14 +41,28 @@ def analyze_context(normalized_text: str) -> ContextAssessment:
 
     # Check if a negation precedes credential/money terms without coercive demand framing.
     neg_near_cred = False
-    if any(tok in normalized_text for tok in ("otp", "pin", "password", "ओटीपी", "ఓటీపీ", "ஓடிபி", "ওটিপি")):
+    if any(
+        tok in normalized_text
+        for tok in ("otp", "pin", "password", "ओटीपी", "ఓటీపీ", "ஓடிபி", "ওটিপি")
+    ):
         for neg in cues.get("negation_prefixes", []):
             idx_neg = normalized_text.find(neg)
             if idx_neg != -1:
                 window = normalized_text[idx_neg : idx_neg + 48]
                 if any(
                     w in window
-                    for w in ("share", "give", "tell", "otp", "pin", "बताना", "शेयर", "చెప్ప", "பகிர", "শেয়ার")
+                    for w in (
+                        "share",
+                        "give",
+                        "tell",
+                        "otp",
+                        "pin",
+                        "बताना",
+                        "शेयर",
+                        "చెప్ప",
+                        "பகிர",
+                        "শেয়ার",
+                    )
                 ):
                     neg_near_cred = True
                     break

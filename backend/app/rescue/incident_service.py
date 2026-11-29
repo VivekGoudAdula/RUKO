@@ -79,11 +79,7 @@ def create_or_get_incident(
     ps: ProtectionSession,
     source_mode: str = "webrtc",
 ) -> Incident:
-    existing = (
-        db.query(Incident)
-        .filter(Incident.protection_session_id == ps.id)
-        .one_or_none()
-    )
+    existing = db.query(Incident).filter(Incident.protection_session_id == ps.id).one_or_none()
     if existing is not None:
         return existing
 
@@ -163,9 +159,7 @@ def list_incidents_for_elder(db: Session, *, elder_id: str) -> list[IncidentResp
 def update_incident_report(
     db: Session, *, incident: Incident, payload: IncidentPatchRequest
 ) -> IncidentResponse:
-    report = (
-        db.query(IncidentReport).filter(IncidentReport.incident_id == incident.id).one()
-    )
+    report = db.query(IncidentReport).filter(IncidentReport.incident_id == incident.id).one()
     data = payload.model_dump(exclude_none=True)
     for field, val in data.items():
         if isinstance(val, str):
@@ -229,9 +223,7 @@ def patch_incident_evidence(
 
 
 def regenerate_complaint(db: Session, *, incident: Incident) -> IncidentResponse:
-    report = (
-        db.query(IncidentReport).filter(IncidentReport.incident_id == incident.id).one()
-    )
+    report = db.query(IncidentReport).filter(IncidentReport.incident_id == incident.id).one()
     report.complaint_narrative = generate_complaint_narrative(incident=incident, report=report)
     report.review_status = "draft"
     report.reviewed_at = None
@@ -243,9 +235,7 @@ def regenerate_complaint(db: Session, *, incident: Incident) -> IncidentResponse
 
 
 def mark_report_reviewed(db: Session, *, incident: Incident) -> IncidentResponse:
-    report = (
-        db.query(IncidentReport).filter(IncidentReport.incident_id == incident.id).one()
-    )
+    report = db.query(IncidentReport).filter(IncidentReport.incident_id == incident.id).one()
     report.review_status = "reviewed"
     report.reviewed_at = utcnow()
     incident.lifecycle_state = "reviewed"

@@ -47,7 +47,9 @@ def resolve_takeover_audio_url(intent: DialogueIntent, locale: str) -> str | Non
     return None
 
 
-def get_takeover_response(intent: DialogueIntent, locale: str | None = None) -> TakeoverResponseAsset:
+def get_takeover_response(
+    intent: DialogueIntent, locale: str | None = None
+) -> TakeoverResponseAsset:
     lib = _load_responses()
     norm_loc = normalize_takeover_locale(locale)
     intent_map = lib.get(intent.value) or lib[DialogueIntent.UNKNOWN_REQUEST_RESPONSE.value]

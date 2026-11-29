@@ -88,7 +88,9 @@ def test_sense_event_triggers_localized_interrupt_dedup_and_stop_cancellation(
             dedup_key="high:arrest_threat|money_demand:digital_arrest",
             preferred_warning_language="te-IN",
         )
-        sense_events.publish(RiskEvent(event_type="risk.escalated", assessment=assessment, authorized=True))
+        sense_events.publish(
+            RiskEvent(event_type="risk.escalated", assessment=assessment, authorized=True)
+        )
 
         requested = [e for e in received if e.event_type == "intervention.requested"]
         assert len(requested) == 1
@@ -101,7 +103,9 @@ def test_sense_event_triggers_localized_interrupt_dedup_and_stop_cancellation(
         )
 
         # Duplicate risk event within cooldown must NOT trigger a second warning.
-        sense_events.publish(RiskEvent(event_type="risk.updated", assessment=assessment, authorized=True))
+        sense_events.publish(
+            RiskEvent(event_type="risk.updated", assessment=assessment, authorized=True)
+        )
         requested_after_dup = [e for e in received if e.event_type == "intervention.requested"]
         assert len(requested_after_dup) == 1
 
@@ -125,7 +129,9 @@ def test_sense_event_triggers_localized_interrupt_dedup_and_stop_cancellation(
         cancelled = [e for e in received if e.event_type == "intervention.cancelled"]
         assert len(cancelled) >= 1
 
-        sense_events.publish(RiskEvent(event_type="risk.escalated", assessment=assessment, authorized=True))
+        sense_events.publish(
+            RiskEvent(event_type="risk.escalated", assessment=assessment, authorized=True)
+        )
         assert len([e for e in received if e.event_type == "intervention.requested"]) == 1
     finally:
         unsub()

@@ -83,7 +83,9 @@ def extract_behavioural_signals(
 
         # Suppress false-positive credential_request when user gives safety advice like "never share OTP".
         negated_or_edu = softened
-        if sig_name == "credential_request" and (ctx.is_safety_advice or ctx.has_negation_near_credential):
+        if sig_name == "credential_request" and (
+            ctx.is_safety_advice or ctx.has_negation_near_credential
+        ):
             negated_or_edu = True
             strength = SignalStrength.WEAK
 

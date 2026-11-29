@@ -60,6 +60,7 @@ export function ProductPhaseProvider({ children }: { children: ReactNode }): Rea
  * Read active product phase and feature flags.
  * Safely falls back to default Phase 2 flags when rendered outside ProductPhaseProvider.
  */
+// eslint-disable-next-line react-refresh/only-export-components
 export function useProductFeatures(): ProductPhaseContextValue {
   return useContext(ProductPhaseContext);
 }

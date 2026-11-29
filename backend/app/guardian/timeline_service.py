@@ -64,8 +64,7 @@ def list_alert_timeline(
     filtered = [
         r
         for r in rows
-        if (r.alert_id in (None, alert_id))
-        and (full_detail or r.event_type in alert_only_types)
+        if (r.alert_id in (None, alert_id)) and (full_detail or r.event_type in alert_only_types)
     ]
     return [
         TimelineEventResponse(

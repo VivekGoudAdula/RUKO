@@ -86,9 +86,7 @@ def dispatch_delivery_to_guardian(
         return False
 
     payload = serialize_alert(db, alert=alert, delivery=delivery).model_dump(mode="json")
-    sent = guardian_events.send_to_guardian(
-        delivery.guardian_id, "guardian.alert.created", payload
-    )
+    sent = guardian_events.send_to_guardian(delivery.guardian_id, "guardian.alert.created", payload)
     if sent:
         delivery.attempt_count += 1
         if delivery.delivery_state == "pending":
@@ -199,5 +197,9 @@ def cancel_active_alerts_for_elder(db: Session, *, elder_id: str, reason: str) -
     db.commit()
 
 
-def get_authorized_guardian_count(db: Session, *, elder_id: str, require_consent: bool = True) -> int:
-    return len(get_authorized_alert_guardians(db, elder_id=elder_id, require_consent=require_consent))
+def get_authorized_guardian_count(
+    db: Session, *, elder_id: str, require_consent: bool = True
+) -> int:
+    return len(
+        get_authorized_alert_guardians(db, elder_id=elder_id, require_consent=require_consent)
+    )

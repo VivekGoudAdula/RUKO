@@ -103,6 +103,4 @@ def get_call(
     db: Session = Depends(get_db),
 ) -> CallResponse:
     """Get a single call record (caller or recipient only)."""
-    return get_call_response_for_participant(
-        db, call_id=call_id, user_id=auth.user.id
-    )
+    return get_call_response_for_participant(db, call_id=call_id, user_id=auth.user.id)

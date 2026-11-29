@@ -97,7 +97,9 @@ def get_feature_flags() -> FeatureFlags:
 def require_phase3_feature(feature_name: str) -> None:
     """FastAPI dependency / guard that blocks access when Phase 3 is disabled."""
     if not is_phase3_enabled():
-        raise PhaseFeatureDisabledError(feature_name=feature_name, required_phase=PRODUCT_PHASE_ADVANCED)
+        raise PhaseFeatureDisabledError(
+            feature_name=feature_name, required_phase=PRODUCT_PHASE_ADVANCED
+        )
 
 
 def phase3_dependency(feature_name: str):

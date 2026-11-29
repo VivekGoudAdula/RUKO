@@ -93,7 +93,11 @@ def test_guardian_alert_ws_delivery_ack_isolation_and_safety_check(client: TestC
             risk_score=88,
             risk_level=RiskLevel.HIGH,
             suspected_category="digital_arrest",
-            signals=[SignalCategory.AUTHORITY_CLAIM, SignalCategory.SECRECY, SignalCategory.MONEY_DEMAND],
+            signals=[
+                SignalCategory.AUTHORITY_CLAIM,
+                SignalCategory.SECRECY,
+                SignalCategory.MONEY_DEMAND,
+            ],
             analysis_quality="usable",
             speaker_attribution="caller",
             recommended_action="avoid_action_and_verify",
@@ -102,7 +106,9 @@ def test_guardian_alert_ws_delivery_ack_isolation_and_safety_check(client: TestC
             dedup_key="high:authority_claim|money_demand|secrecy:digital_arrest",
             preferred_warning_language="en-IN",
         )
-        sense_events.publish(RiskEvent(event_type="risk.escalated", assessment=assessment, authorized=True))
+        sense_events.publish(
+            RiskEvent(event_type="risk.escalated", assessment=assessment, authorized=True)
+        )
 
         alert_msg = g_ws.receive_json()
         assert alert_msg["type"] == "guardian.alert.created"
@@ -113,7 +119,10 @@ def test_guardian_alert_ws_delivery_ack_isolation_and_safety_check(client: TestC
 
     # Unrelated guardian cannot read or acknowledge the alert.
     assert stranger.get(f"/api/guardian/alerts/{alert_id}").status_code == 403
-    assert stranger.post(f"/api/guardian/alerts/{alert_id}/acknowledge", headers=s_hdrs).status_code == 403
+    assert (
+        stranger.post(f"/api/guardian/alerts/{alert_id}/acknowledge", headers=s_hdrs).status_code
+        == 403
+    )
 
     # Authorized guardian acknowledges; elder family-status reflects acknowledgement.
     ack_res = guardian.post(f"/api/guardian/alerts/{alert_id}/acknowledge", headers=g_hdrs)

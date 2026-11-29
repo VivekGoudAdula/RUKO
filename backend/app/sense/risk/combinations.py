@@ -31,13 +31,17 @@ def evaluate_combinations(active_signals: dict[str, float]) -> tuple[int, str, l
         matches.append(CombinationMatch("combo_secrecy_pressure", 10, "coercive_isolation"))
 
     if {"credential_request", "urgency"} <= present:
-        matches.append(CombinationMatch("combo_urgent_credential_request", 18, "bank_otp_impersonation"))
+        matches.append(
+            CombinationMatch("combo_urgent_credential_request", 18, "bank_otp_impersonation")
+        )
 
     if {"impersonation_claim", "emotional_manipulation", "money_demand"} <= present:
         matches.append(CombinationMatch("combo_relative_emergency", 20, "relative_emergency"))
 
     if {"remote_access_request", "verification_blocking"} <= present:
-        matches.append(CombinationMatch("combo_remote_access_obstruction", 20, "remote_access_scam"))
+        matches.append(
+            CombinationMatch("combo_remote_access_obstruction", 20, "remote_access_scam")
+        )
 
     if not matches:
         if "remote_access_request" in present:

@@ -75,7 +75,9 @@ def test_phase_2_blocks_guardian_registration_and_phase3_routes(client: TestClie
     assert client.post("/api/guardians/invites", headers=headers).status_code == 503
     assert client.get("/api/guardian/alerts").status_code == 503
     assert (
-        client.post(f"/api/sessions/{session_id}/request-family-support", headers=headers).status_code
+        client.post(
+            f"/api/sessions/{session_id}/request-family-support", headers=headers
+        ).status_code
         == 503
     )
     assert client.get("/api/takeover/status").status_code == 503

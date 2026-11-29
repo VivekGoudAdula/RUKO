@@ -43,11 +43,17 @@ def should_schedule_intervention(
 
     last_sev = session.last_warning_by_severity.get(severity.value)
     if last_sev is not None:
-        if severity == InterventionSeverity.ELEVATED and (now - last_sev) < ELEVATED_COOLDOWN_SECONDS:
+        if (
+            severity == InterventionSeverity.ELEVATED
+            and (now - last_sev) < ELEVATED_COOLDOWN_SECONDS
+        ):
             return False, "elevated_cooldown"
         if severity == InterventionSeverity.INFO and (now - last_sev) < UNCERTAIN_COOLDOWN_SECONDS:
             return False, "info_cooldown"
-        if severity == InterventionSeverity.HIGH and (now - last_sev) < HIGH_PERSISTENT_REPEAT_SECONDS:
+        if (
+            severity == InterventionSeverity.HIGH
+            and (now - last_sev) < HIGH_PERSISTENT_REPEAT_SECONDS
+        ):
             # Allow immediate escalation if previous high warning was for a different category/message
             if session.active_intervention and session.active_intervention.message_id == message_id:
                 return False, "high_cooldown"

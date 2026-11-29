@@ -43,9 +43,9 @@ def test_capabilities_implemented_modules_registered(client: TestClient) -> None
     valid_statuses = {"available", "disabled", "initializing", "degraded", "unavailable"}
     for cap_id in expected_registered:
         assert cap_id in caps, f"Capability '{cap_id}' missing from registry"
-        assert caps[cap_id]["status"] in valid_statuses, (
-            f"Capability '{cap_id}' has unexpected status: {caps[cap_id]['status']}"
-        )
+        assert (
+            caps[cap_id]["status"] in valid_statuses
+        ), f"Capability '{cap_id}' has unexpected status: {caps[cap_id]['status']}"
 
 
 def test_capabilities_all_have_required_fields(client: TestClient) -> None:
@@ -74,7 +74,9 @@ def test_provider_key_does_not_alter_local_capability_status(
     before = {c["id"]: c["status"] for c in client.get("/api/capabilities").json()["capabilities"]}
     os.environ["OPENAI_API_KEY"] = "sk-fake-key-for-test"
     try:
-        after = {c["id"]: c["status"] for c in client.get("/api/capabilities").json()["capabilities"]}
+        after = {
+            c["id"]: c["status"] for c in client.get("/api/capabilities").json()["capabilities"]
+        }
         assert after["coercion_detection"] == before["coercion_detection"]
         assert after["backend_api"] == before["backend_api"]
     finally:
