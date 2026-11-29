@@ -51,8 +51,8 @@ export function LoginPage(): ReactElement {
   };
 
   return (
-    <PublicLayout hideFooter>
-      <PageContainer size="narrow" className="py-10 sm:py-16">
+    <PublicLayout hideFooter logoOnlyHeader centerMain>
+      <PageContainer size="narrow" className="max-w-md px-0">
         <Card>
           <CardHeader>
             <div className="inline-flex items-center gap-2 text-primary-strong text-sm font-semibold mb-1">

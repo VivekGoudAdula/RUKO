@@ -7,13 +7,20 @@ import { useIsInsideAuthenticatedShell } from './ShellContext';
 export interface PublicLayoutProps {
   children: ReactNode;
   hideFooter?: boolean;
+  logoOnlyHeader?: boolean;
+  centerMain?: boolean;
 }
 
 /**
  * Public application shell with skip link, responsive header, main landmark, and footer.
  * When rendered inside AuthenticatedShell (e.g. shared settings routes), passes children through.
  */
-export function PublicLayout({ children, hideFooter = false }: PublicLayoutProps): ReactElement {
+export function PublicLayout({
+  children,
+  hideFooter = false,
+  logoOnlyHeader = false,
+  centerMain = false,
+}: PublicLayoutProps): ReactElement {
   const insideAuthShell = useIsInsideAuthenticatedShell();
   if (insideAuthShell) {
     return <div className="px-4 sm:px-8 py-6 sm:py-8">{children}</div>;
@@ -22,8 +29,16 @@ export function PublicLayout({ children, hideFooter = false }: PublicLayoutProps
   return (
     <div className="min-h-screen flex flex-col bg-background text-text-primary">
       <SkipLink targetId="main-content" />
-      <Header />
-      <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
+      <Header logoOnly={logoOnlyHeader} />
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className={
+          centerMain
+            ? 'flex-1 flex items-center justify-center px-4 py-6 focus:outline-none'
+            : 'flex-1 focus:outline-none'
+        }
+      >
         {children}
       </main>
       {!hideFooter && <Footer />}

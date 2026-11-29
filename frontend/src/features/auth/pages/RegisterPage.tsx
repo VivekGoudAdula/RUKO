@@ -73,8 +73,8 @@ export function RegisterPage(): ReactElement {
   };
 
   return (
-    <PublicLayout hideFooter>
-      <PageContainer size="narrow" className="py-10 sm:py-14">
+    <PublicLayout hideFooter logoOnlyHeader centerMain>
+      <PageContainer size="narrow" className="max-w-lg px-0">
         <Card>
           <CardHeader>
             <h1 className="text-2xl font-display font-bold leading-none tracking-tight text-text-primary">
