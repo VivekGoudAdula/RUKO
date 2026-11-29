@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Alert } from '@/components/ui/Alert';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
+import { unlockWarningAudio } from '@/features/interrupt/services/warningAudioService';
 import { useCall } from '../context/CallContext';
 
 /**
@@ -91,6 +92,7 @@ export function IncomingCallOverlay(): ReactElement | null {
                 size="lg"
                 fullWidth
                 onClick={() => {
+                  void unlockWarningAudio();
                   void grantConsentAndAnswer();
                 }}
               >
@@ -107,6 +109,7 @@ export function IncomingCallOverlay(): ReactElement | null {
             fullWidth
             leftIcon={<Shield className="w-5 h-5" />}
             onClick={() => {
+              void unlockWarningAudio();
               void answerCall(true);
             }}
           >

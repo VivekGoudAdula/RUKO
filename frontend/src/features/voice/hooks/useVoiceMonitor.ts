@@ -46,6 +46,7 @@ export function useVoiceMonitor(
   const ownedMicStreamRef = useRef<MediaStream | null>(null);
   const echoGateRef = useRef(false);
   const activeSourceRef = useRef<AudioSourceType | null>(null);
+  const intentionalStopRef = useRef(false);
   const onInterventionRef = useRef(onInterventionEvent);
   onInterventionRef.current = onInterventionEvent;
   const onTakeoverRef = useRef(onTakeoverEvent);
@@ -63,6 +64,7 @@ export function useVoiceMonitor(
   }, []);
 
   const stopMonitoring = useCallback(() => {
+    intentionalStopRef.current = true;
     captureRef.current.stop();
     socketRef.current.disconnect();
     stopMediaStream(ownedMicStreamRef.current);
@@ -79,6 +81,7 @@ export function useVoiceMonitor(
   const startMonitoring = useCallback(
     async (opts: StartVoiceMonitorOptions): Promise<boolean> => {
       stopMonitoring();
+      intentionalStopRef.current = false;
       setError(null);
       setBackpressureCount(0);
 
@@ -181,6 +184,10 @@ export function useVoiceMonitor(
             captureRef.current.stop();
             stopMediaStream(ownedMicStreamRef.current);
             ownedMicStreamRef.current = null;
+            if (!intentionalStopRef.current) {
+              setError('Audio monitoring connection disconnected.');
+              setState('unavailable');
+            }
           },
         },
       );

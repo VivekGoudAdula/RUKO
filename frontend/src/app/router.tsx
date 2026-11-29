@@ -181,7 +181,6 @@ const routes: RouteObject[] = [
       { path: '/settings/privacy', element: withLoader(<PrivacySettingsPage />) },
       { path: '/protect/sessions/:sessionId', element: withLoader(<ProtectionSessionPage />) },
       { path: '/caller', element: withLoader(<CallerConsolePage />) },
-      { path: '/call/:callId', element: withLoader(<LiveCallPage />) },
       {
         path: '/protect',
         element: withLoader(
@@ -271,6 +270,14 @@ const routes: RouteObject[] = [
         ),
       },
     ],
+  },
+  {
+    path: '/call/:callId',
+    element: withLoader(
+      <ProtectedRoute>
+        <LiveCallPage />
+      </ProtectedRoute>,
+    ),
   },
 ];
 

@@ -1,95 +1,61 @@
 import type { ReactElement } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, PhoneIncoming, Shield, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@/components/ui/Button';
-import { Card, CardContent } from '@/components/ui/Card';
-import { PageContainer } from '@/components/layout/PageContainer';
 
 /**
- * Hero section with clear value proposition, real CTA destinations,
- * and an explicitly labelled illustrative product concept card.
+ * Clean full-bleed hero section with /bg.png background, top-left green wordmark,
+ * top-right Sign in pill, centered headline, and Create account CTA.
  */
 export function HeroSection(): ReactElement {
   const { t } = useTranslation('landing');
+  const { t: tNav } = useTranslation('navigation');
 
   return (
-    <section className="py-12 sm:py-16 lg:py-20 border-b border-border bg-surface">
-      <PageContainer>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div className="lg:col-span-7 space-y-6">
-            <h1 className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-text-primary leading-[1.12]">
-              {t('hero.title')}
-            </h1>
+    <section
+      className="relative min-h-[560px] sm:min-h-[660px] lg:min-h-[740px] flex flex-col justify-between bg-cover bg-center bg-no-repeat border-b border-border overflow-hidden"
+      style={{ backgroundImage: "url('/bg.png')" }}
+    >
+      {/* Subtle readability wash over center while keeping perimeter imagery crisp */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/25 via-transparent to-transparent"
+      />
 
-            <p className="text-lg sm:text-xl text-text-secondary max-w-2xl leading-relaxed">
-              {t('hero.subtitle')}
-            </p>
+      <header className="relative z-10 mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8 pt-5 flex items-center justify-between gap-4">
+        <Link
+          to="/"
+          aria-label="RUKO Home"
+          className="inline-flex items-center min-h-[44px] rounded-md px-1"
+        >
+          <span className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[#064e3b]">
+            ruko.
+          </span>
+        </Link>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
-              <Link to="/system" className="inline-flex">
-                <Button
-                  size="lg"
-                  fullWidth
-                  rightIcon={<ArrowRight className="w-4 h-4" />}
-                >
-                  {t('hero.primaryCta')}
-                </Button>
-              </Link>
-              <a href="#workflow" className="inline-flex">
-                <Button variant="outline" size="lg" fullWidth>
-                  {t('hero.secondaryCta')}
-                </Button>
-              </a>
-            </div>
-          </div>
+        <Link
+          to="/login"
+          className="min-h-[42px] inline-flex items-center justify-center rounded-full border border-slate-300 bg-white/95 px-6 py-2 text-sm font-semibold text-slate-900 shadow-xs hover:bg-white transition-colors"
+        >
+          {tNav('links.login', { defaultValue: 'Sign in' })}
+        </Link>
+      </header>
 
-          {/* Restrained, explicitly labelled product concept visual */}
-          <div className="lg:col-span-5">
-            <Card className="border-primary-border bg-primary-soft/35">
-              <CardContent className="p-6 space-y-5">
-                <p className="text-xs font-semibold uppercase tracking-wide text-primary-strong">
-                  {t('hero.conceptLabel')}
-                </p>
+      <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-4 sm:px-6 pb-24 sm:pb-32 pt-8 text-center">
+        <div className="max-w-2xl space-y-6">
+          <h1 className="font-display text-3xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight text-slate-900 leading-[1.12]">
+            {t('hero.title')}
+          </h1>
 
-                <div className="rounded-lg border border-border bg-surface p-4 flex items-center gap-3.5 shadow-xs">
-                  <div
-                    aria-hidden="true"
-                    className="w-11 h-11 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0"
-                  >
-                    <PhoneIncoming className="w-5 h-5" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="font-display text-base font-bold text-text-primary">
-                      {t('hero.conceptCallTitle')}
-                    </p>
-                    <p className="text-xs text-text-secondary">
-                      Detect &rarr; Intervene &rarr; Connect
-                    </p>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-lg border border-border bg-surface p-3.5 space-y-1">
-                    <Shield className="w-5 h-5 text-primary" aria-hidden="true" />
-                    <p className="text-sm font-semibold text-text-primary">Voice Guidance</p>
-                    <p className="text-xs text-text-muted">Available now</p>
-                  </div>
-                  <div className="rounded-lg border border-border bg-surface p-3.5 space-y-1">
-                    <Users className="w-5 h-5 text-primary" aria-hidden="true" />
-                    <p className="text-sm font-semibold text-text-primary">Family Alerts</p>
-                    <p className="text-xs text-text-muted">Coming in Round 3</p>
-                  </div>
-                </div>
-
-                <p className="text-sm text-text-secondary leading-relaxed">
-                  {t('hero.conceptCallNote')}
-                </p>
-              </CardContent>
-            </Card>
+          <div className="flex justify-center">
+            <Link
+              to="/register"
+              className="min-h-[48px] inline-flex items-center justify-center rounded-full bg-[#064e3b] hover:bg-[#053e2f] px-8 py-3 text-base font-semibold text-white shadow-sm transition-colors"
+            >
+              {tNav('links.register', { defaultValue: 'Create account' })}
+            </Link>
           </div>
         </div>
-      </PageContainer>
+      </div>
     </section>
   );
 }

@@ -118,12 +118,8 @@ export function useIntervention({
           volume,
           onStart: start,
           onEnd: finish,
-          onError: (reason, blocked) => {
-            if (blocked) {
-              fail(reason, true);
-            } else {
-              trySpeechFallback();
-            }
+          onError: (_reason, _blocked) => {
+            trySpeechFallback();
           },
         });
       } else {

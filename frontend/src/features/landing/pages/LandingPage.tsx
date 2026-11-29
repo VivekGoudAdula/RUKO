@@ -17,7 +17,7 @@ export function LandingPage(): ReactElement {
   const { features } = useProductFeatures();
 
   return (
-    <PublicLayout>
+    <PublicLayout hideHeader>
       <HeroSection />
       <ProblemSection />
       <WorkflowSection />

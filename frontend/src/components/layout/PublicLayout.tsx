@@ -6,6 +6,7 @@ import { useIsInsideAuthenticatedShell } from './ShellContext';
 
 export interface PublicLayoutProps {
   children: ReactNode;
+  hideHeader?: boolean;
   hideFooter?: boolean;
   logoOnlyHeader?: boolean;
   centerMain?: boolean;
@@ -17,6 +18,7 @@ export interface PublicLayoutProps {
  */
 export function PublicLayout({
   children,
+  hideHeader = false,
   hideFooter = false,
   logoOnlyHeader = false,
   centerMain = false,
@@ -29,7 +31,7 @@ export function PublicLayout({
   return (
     <div className="min-h-screen flex flex-col bg-background text-text-primary">
       <SkipLink targetId="main-content" />
-      <Header logoOnly={logoOnlyHeader} />
+      {!hideHeader && <Header logoOnly={logoOnlyHeader} />}
       <main
         id="main-content"
         tabIndex={-1}
